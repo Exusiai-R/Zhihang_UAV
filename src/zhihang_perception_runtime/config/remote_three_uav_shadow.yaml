@@ -1,0 +1,35 @@
+sources:
+  - uav_id: uav0
+    image_topic: /standard_vtol_0/camera/image_raw
+    camera_info_topic: /standard_vtol_0/camera/camera_info
+    detections_topic: /team/perception_remote/uav0/detections
+    ready_topic: /team/perception_remote/uav0/ready
+    status_topic: /team/perception_remote/uav0/status
+    expected_camera_frame: camera_link
+  - uav_id: uav1
+    image_topic: /standard_vtol_1/camera/image_raw
+    camera_info_topic: /standard_vtol_1/camera/camera_info
+    detections_topic: /team/perception_remote/uav1/detections
+    ready_topic: /team/perception_remote/uav1/ready
+    status_topic: /team/perception_remote/uav1/status
+    expected_camera_frame: camera_link
+  - uav_id: uav2
+    image_topic: /standard_vtol_2/camera/image_raw
+    camera_info_topic: /standard_vtol_2/camera/camera_info
+    detections_topic: /team/perception_remote/uav2/detections
+    ready_topic: /team/perception_remote/uav2/ready
+    status_topic: /team/perception_remote/uav2/status
+    expected_camera_frame: camera_link
+
+global_ready_topic: /team/perception_remote/ready
+global_status_topic: /team/perception_remote/status
+request_timeout_sec: 0.30
+health_check_interval_sec: 2.0
+jpeg_quality: 90
+max_inference_hz: 15.0
+max_frame_age_sec: 0.50
+max_result_age_sec: 0.50
+future_tolerance_sec: 0.10
+liveness_timeout_sec: 2.0
+max_starvation_sec: 0.75
+shutdown_join_sec: 2.0

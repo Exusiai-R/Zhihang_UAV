@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!--
+  Deliberately separate from three_uav_coordination_shadow.launch.
+  Default invocation cannot dispatch.  Authorized per-UAV adapters providing
+  the zhihang_fleet_msgs services must be launched and qualified separately.
+-->
+<launch>
+  <arg name="fleet_authorization" default=""/>
+  <include file="$(find zhihang_fleet_manager)/launch/fleet_control.launch">
+    <arg name="fleet_authorization" value="$(arg fleet_authorization)"/>
+  </include>
+</launch>

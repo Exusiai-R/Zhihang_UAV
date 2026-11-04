@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<launch>
+  <node pkg="zhihang_target_fusion"
+        type="target_localizer_node.py"
+        name="target_localizer_uav0"
+        output="screen"
+        respawn="false"
+        required="false">
+    <rosparam command="load"
+              file="$(find zhihang_target_fusion)/config/localizer_uav0.yaml"/>
+    <param name="detections_topic" value="/test/perception/detections"/>
+    <param name="camera_info_topic" value="/test/camera/camera_info"/>
+    <param name="pose_topic" value="/test/mavros/local_position/pose"/>
+    <param name="observations_topic" value="/test/localization/observations"/>
+    <param name="observation_batches_topic"
+           value="/test/localization/observation_batches"/>
+    <param name="status_topic" value="/test/localization/status"/>
+    <param name="enable_world_from_local_calibration" value="false"/>
+  </node>
+
+  <test pkg="zhihang_target_fusion"
+        type="test_localizer_ros.py"
+        test-name="localizer_ros_contract"
+        time-limit="25"/>
+</launch>

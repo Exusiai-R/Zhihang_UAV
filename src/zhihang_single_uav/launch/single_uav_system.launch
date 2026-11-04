@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!--
+  Full uav0 stack: detector, localizer, fusion, pipeline health, independent
+  watchdog, mission controller and interface probe.  It never autostarts a
+  mission.  All actuator gates default closed and must be opened explicitly.
+-->
+<launch>
+  <arg name="config" default="$(find zhihang_single_uav)/config/single_uav.yaml"/>
+  <arg name="python_executable"
+       default="$(optenv ZH_RUNTIME_PYTHON /home/exusiai/zhihang_envs/dataset_py38/bin/python3)"/>
+  <arg name="model_path"
+       default="$(optenv ZH_PERCEPTION_MODEL /home/exusiai/Desktop/zhihang_team_ws/train_result/models/yolo26n_best_fp32_960.onnx)"/>
+  <arg name="run_probe" default="true"/>
+  <arg name="launch_path"
+       default="$(find zhihang_single_uav)/launch/single_uav_system.launch"/>
+
+  <arg name="enable_watchdog" default="false"/>
+  <arg name="watchdog_authorization" default=""/>
+  <arg name="enable_control" default="false"/>
+  <arg name="allow_arm" default="false"/>
+  <arg name="control_authorization" default=""/>
+
+  <include file="$(find zhihang_single_uav)/launch/perception_stack_uav0.launch">
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="model_path" value="$(arg model_path)"/>
+    <arg name="mission_team_ns" value="/team/single_uav"/>
+  </include>
+
+  <include file="$(find zhihang_single_uav)/launch/safety_watchdog.launch">
+    <arg name="uav_id" value="0"/>
+    <arg name="team_ns" value="/team/single_uav"/>
+    <arg name="vehicle_ns" value="/standard_vtol_0"/>
+    <arg name="node_name" value="zhihang_single_uav_safety_watchdog"/>
+    <arg name="enable_watchdog" value="$(arg enable_watchdog)"/>
+    <arg name="watchdog_authorization" value="$(arg watchdog_authorization)"/>
+  </include>
+
+  <include file="$(find zhihang_single_uav)/launch/single_uav.launch">
+    <arg name="config" value="$(arg config)"/>
+    <arg name="uav_id" value="0"/>
+    <arg name="team_ns" value="/team/single_uav"/>
+    <arg name="vehicle_ns" value="/standard_vtol_0"/>
+    <arg name="command_ns" value="/xtdrone/standard_vtol_0"/>
+    <arg name="mission_node_name" value="zhihang_single_uav"/>
+    <arg name="probe_node_name" value="zhihang_single_uav_interface_probe"/>
+    <arg name="run_probe" value="$(arg run_probe)"/>
+    <arg name="enable_control" value="$(arg enable_control)"/>
+    <arg name="allow_arm" value="$(arg allow_arm)"/>
+    <arg name="control_authorization" value="$(arg control_authorization)"/>
+    <arg name="model_path" value="$(arg model_path)"/>
+    <arg name="launch_path" value="$(arg launch_path)"/>
+    <!-- An integrated search is never allowed to silently fall back to the
+         camera-only flight-qualification health profile. -->
+    <arg name="require_pipeline_health" value="true"/>
+    <arg name="pipeline_ready_topic" value="/team/perception/uav0/pipeline_ready"/>
+    <arg name="pipeline_health_topic" value="/team/perception/uav0/pipeline_health"/>
+  </include>
+</launch>

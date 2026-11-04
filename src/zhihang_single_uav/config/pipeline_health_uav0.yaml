@@ -1,0 +1,30 @@
+# Wall-clock safety policy.  ROS simulation time is deliberately not used for
+# process and heartbeat liveness because Gazebo may pause or run slower than 1x.
+freshness_timeout_sec: 2.5
+preflight_stable_sec: 2.0
+# Runtime health declares a missing detector output after 1.0 wall second.  A
+# GUI qualification bag measured otherwise healthy CPU scheduling stalls up to
+# 5.646 s (P95 2.034 s), while the 20260811T143706Z remote-GPU qualification
+# recovered cleanly after 5.9 s of detector silence caused by two HTTP timeouts.
+# Keep an airborne route alive through a very long VM scheduling, virtual
+# network, or upper-host GPU pause. Raw dependency state remains observable.
+# This grace is airborne-only; preflight still requires continuous readiness.
+flight_grace_sec: 300.0
+mission_timeout_sec: 1.0
+publish_rate_hz: 5.0
+subscribe_status_topics: true
+
+# Grace applies only after the vehicle is commanded to leave the ground.
+in_flight_states:
+  - ARM_ACK_HOLD
+  - TAKEOFF
+  - MISSION
+  - HOLDING
+  - RETURN_TO_HOLD
+  - WAIT_LAND_CLEARANCE
+  - RETURNING
+  - LANDING
+  - LANDED_WAIT
+  - DISARMING
+  - FAILSAFE_LATCHED
+  - EMERGENCY_LAND

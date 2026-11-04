@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="flight_log_root" default="/tmp/$(anon zhihang_single_uav_e2e_logs)"/>
+  <param name="/use_sim_time" type="bool" value="true"/>
+
+  <node pkg="zhihang_single_uav"
+        type="fake_vtol_bridge.py"
+        name="standard_vtol_0_communication"
+        output="screen"
+        required="true">
+    <param name="vehicle_ns" value="/standard_vtol_0"/>
+    <param name="command_ns" value="/xtdrone/standard_vtol_0"/>
+    <!-- Exercise the real asynchronous boundary: a dependency becomes
+         unavailable after ARM publication, aggregate health enters its
+         bounded DEGRADED grace, and only then does armed feedback arrive. -->
+    <param name="arm_ack_delay_wall_sec" value="1.0"/>
+    <param name="perception_drop_after_arm_wall_sec" value="0.05"/>
+    <param name="perception_drop_duration_wall_sec" value="0.65"/>
+  </node>
+
+  <include file="$(find zhihang_single_uav)/launch/safety_watchdog.launch">
+    <arg name="vehicle_ns" value="/standard_vtol_0"/>
+    <arg name="uav_id" value="0"/>
+    <arg name="team_ns" value="/team/single_uav_e2e"/>
+    <arg name="node_name" value="zhihang_single_uav_e2e_watchdog"/>
+    <arg name="enable_watchdog" value="true"/>
+    <arg name="watchdog_authorization" value="GUARD_STANDARD_VTOL_0"/>
+    <arg name="heartbeat_timeout_sec" value="2.0"/>
+    <arg name="land_delay_sec" value="0.5"/>
+    <arg name="retry_interval_sec" value="0.1"/>
+    <arg name="state_timeout_sec" value="3.0"/>
+    <arg name="trip_log_error" value="false"/>
+  </include>
+
+  <include file="$(find zhihang_single_uav)/launch/pipeline_health.launch">
+    <arg name="config" value="$(find zhihang_single_uav)/test/support/pipeline_health_e2e.yaml"/>
+    <arg name="uav_id" value="0"/>
+    <arg name="team_ns" value="/team"/>
+    <arg name="mission_team_ns" value="/team/single_uav_e2e"/>
+    <arg name="node_name" value="zhihang_single_uav_e2e_pipeline_health"/>
+  </include>
+
+  <node pkg="zhihang_single_uav"
+        type="single_uav_mission_node.py"
+        name="zhihang_single_uav_e2e"
+        output="screen"
+        required="true">
+    <rosparam command="load"
+              file="$(find zhihang_single_uav)/test/support/single_uav_e2e.yaml"/>
+    <param name="enable_control" type="bool" value="true"/>
+    <param name="allow_arm" type="bool" value="true"/>
+    <param name="control_authorization" value="ARM_STANDARD_VTOL_0"/>
+    <param name="require_pipeline_health" type="bool" value="true"/>
+    <param name="pipeline_health_timeout_sec" value="2.0"/>
+    <param name="pipeline_ready_topic" value="/team/perception/uav0/pipeline_ready"/>
+    <param name="pipeline_health_topic" value="/team/perception/uav0/pipeline_health"/>
+    <param name="flight_log_root" value="$(arg flight_log_root)"/>
+    <param name="flight_manifest_allowed_root" value="$(arg flight_log_root)"/>
+    <!-- The synthetic flight lasts only a few wall seconds; production keeps
+         the three-second timing warm-up, while this test needs armed samples. -->
+    <param name="flight_record_armed_warmup_sec" value="0.0"/>
+  </node>
+
+  <test pkg="zhihang_single_uav"
+        type="single_uav_e2e_ros.py"
+        test-name="single_uav_e2e"
+        time-limit="30">
+    <param name="flight_log_root" value="$(arg flight_log_root)"/>
+  </test>
+</launch>

@@ -1,0 +1,63 @@
+uav_id: 0
+vehicle_ns: /standard_vtol_0
+command_ns: /xtdrone/standard_vtol_0
+team_ns: /team/single_uav_e2e
+
+setpoint_rate_hz: 20.0
+
+# Tight test-only freshness bounds.  The fake bridge publishes every 20 ms of
+# wall time while advancing simulation time monotonically from t=1 s.
+state_timeout_sec: 3.0
+pose_timeout_sec: 2.0
+image_timeout_sec: 0.5
+camera_info_timeout_sec: 1.0
+extended_state_timeout_sec: 3.0
+stamp_future_tolerance_sec: 0.50
+clock_timeout_sec: 2.0
+graph_timeout_sec: 3.0
+watchdog_timeout_sec: 2.0
+prearm_health_loss_grace_sec: 1.0
+preflight_stable_sec: 0.25
+preflight_position_tolerance: 0.1
+preflight_yaw_tolerance: 0.1
+require_image: false
+require_camera_info: true
+max_target_step: 10.0
+
+enable_flight_recording: true
+require_clean_git_for_control: false
+flight_record_queue_capacity: 256
+flight_record_fsync_interval_sec: 0.05
+
+mission:
+  waypoints_relative: true
+  prestream_duration: 0.30
+  takeoff_altitude: 2.0
+  return_altitude: 2.0
+  position_tolerance: 0.12
+  altitude_tolerance: 0.10
+  yaw_tolerance: 0.10
+  takeoff_hold: 0.15
+  return_hold: 0.15
+  landed_hold: 0.20
+  landed_altitude_tolerance: 0.12
+  landing_rate: 8.0
+  command_retry_interval: 0.05
+  mode_timeout: 3.0
+  arm_timeout: 4.0
+  takeoff_timeout: 5.0
+  waypoint_timeout: 5.0
+  progress_timeout: 2.0
+  progress_min_delta: 0.05
+  return_timeout: 5.0
+  landing_timeout: 5.0
+  disarm_timeout: 3.0
+  failsafe_land_delay: 0.5
+  takeoff_radius: 10.0
+  max_mission_radius: 10.0
+  max_altitude: 5.0
+  geofence_margin: 1.0
+  max_command_attempts: 5
+  waypoints:
+    - {x: 2.0, y: 0.0, z: 2.0, yaw: 0.0, hold: 0.15}
+    - {x: 2.0, y: 2.0, z: 2.0, yaw: 1.5708, hold: 0.15}

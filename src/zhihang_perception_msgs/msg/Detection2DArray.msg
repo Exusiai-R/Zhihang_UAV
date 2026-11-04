@@ -1,0 +1,11 @@
+std_msgs/Header header
+uint32 image_width
+uint32 image_height
+string uav_id
+string model_name
+string model_sha256
+float32 preprocess_ms
+float32 inference_ms
+float32 postprocess_ms
+float32 frame_age_ms
+Detection2D[] detections

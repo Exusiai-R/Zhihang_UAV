@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<launch>
+  <param name="/use_sim_time" type="bool" value="true"/>
+
+  <include file="$(find zhihang_single_uav)/launch/safety_watchdog.launch">
+    <arg name="enable_watchdog" value="true"/>
+    <arg name="watchdog_authorization" value="GUARD_STANDARD_VTOL_0"/>
+    <arg name="heartbeat_timeout_sec" value="0.3"/>
+    <arg name="land_delay_sec" value="0.3"/>
+    <arg name="retry_interval_sec" value="0.1"/>
+    <arg name="trip_log_error" value="false"/>
+  </include>
+
+  <test pkg="zhihang_single_uav"
+        type="watchdog_failover_ros.py"
+        test-name="watchdog_failover"
+        time-limit="20"/>
+</launch>

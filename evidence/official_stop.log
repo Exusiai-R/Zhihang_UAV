@@ -1,0 +1,3 @@
+[06:48:49] [OK] 三架无人机均已确认 connected=true、armed=false、ON_GROUND
+[06:48:49] 清理旧的比赛仿真进程（ROS → TERM → 必要时 KILL）
+[06:48:53] [OK] 旧进程已清空，ROS/Gazebo master 端口可用

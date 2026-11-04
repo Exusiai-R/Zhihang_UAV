@@ -1,0 +1,10 @@
+std_msgs/Header header
+string plan_id
+string plan_hash
+uint8 uav_index
+uint16 lane_id
+uint16 segment_id
+uint32 generation
+float32 transit_altitude_m
+float64 estimated_length_m
+RoutePoint[] points

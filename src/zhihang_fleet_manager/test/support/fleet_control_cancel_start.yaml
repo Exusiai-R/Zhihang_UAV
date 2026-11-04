@@ -1,0 +1,12 @@
+fleet_authorization: ""
+publish_rate_hz: 10.0
+status_timeout_sec: 2.5
+service_timeout_sec: 4.0
+start_transaction_timeout_sec: 20.0
+prearm_perception_hold_sec: 8.0
+
+status_topic_template: "/team/uav{uav}/fleet/status"
+stage_service_template: "/team/uav{uav}/fleet/stage_plan"
+commit_service_template: "/team/uav{uav}/fleet/commit_plan"
+release_service_template: "/team/uav{uav}/fleet/release"
+directive_service_template: "/team/uav{uav}/fleet/directive"

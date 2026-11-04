@@ -1,0 +1,27 @@
+schema_version: 1
+cases:
+  - name: historical_best
+    run_id: 20260811T234458Z
+    static: true
+    dynamic: true
+    require_static_pass: true
+    require_dynamic_classes: [suv_camo, person_red]
+  - name: person_and_suv_true_tracks
+    run_id: 20260812T161148Z
+    dynamic: true
+    # This historical pass contains only ten red-person detector frames, below
+    # the motion-confirmation window; it is the SUV continuity positive case.
+    require_dynamic_classes: [suv_camo]
+  - name: suv_tree_hard_negative
+    run_id: 20260812T184709Z
+    dynamic: true
+    forbid_dynamic_classes: [suv_camo]
+  - name: fire_truck_distractor
+    run_id: 20260812T200653Z
+    static: true
+    require_static_pass: true
+  - name: latest_complete_flight
+    run_id: 20260813T160113Z
+    static: true
+    dynamic: true
+    require_static_pass: true

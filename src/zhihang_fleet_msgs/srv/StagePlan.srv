@@ -1,0 +1,8 @@
+string plan_id
+string plan_hash
+uint8 uav_index
+CoverageSegment[] segments
+---
+bool accepted
+string reason
+string staged_plan_hash

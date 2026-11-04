@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- Read-only observer. It publishes only /team/fleet_shadow/* JSON topics. -->
+<launch>
+  <arg name="config" default="$(find zhihang_fleet_manager)/config/fleet_shadow.yaml"/>
+  <node pkg="zhihang_fleet_manager"
+        type="fleet_shadow_node.py"
+        name="zhihang_fleet_shadow"
+        output="screen"
+        required="true">
+    <rosparam command="load" file="$(arg config)"/>
+  </node>
+</launch>

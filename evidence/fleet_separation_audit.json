@@ -1,0 +1,27 @@
+{
+  "airborne_pair_samples": 35628,
+  "critical_samples_horizontal_below_15m_vertical_below_3m": 0,
+  "hold_samples_horizontal_below_30m_vertical_below_3m": 0,
+  "minimum_horizontal_any_altitude": {
+    "horizontal_m": 7.901441885681688,
+    "phase": "RELEASING",
+    "sim_time_sec": 1190.378,
+    "uav_pair": [
+      0,
+      1
+    ],
+    "vertical_m": 29.296571862883866
+  },
+  "minimum_horizontal_with_vertical_below_3m": {
+    "horizontal_m": 41.95912990699467,
+    "phase": "ACTIVE",
+    "sim_time_sec": 2360.11,
+    "uav_pair": [
+      1,
+      2
+    ],
+    "vertical_m": 0.8749494776129723
+  },
+  "passed_without_warning": false,
+  "warning_samples_horizontal_below_50m_vertical_below_3m": 17
+}

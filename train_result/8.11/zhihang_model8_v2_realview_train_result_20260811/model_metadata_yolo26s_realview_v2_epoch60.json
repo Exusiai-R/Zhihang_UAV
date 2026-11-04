@@ -1,0 +1,33 @@
+{
+  "tag": "yolo26s_realview_v2_epoch60",
+  "source_checkpoint": "work_v2\\runs\\yolo26s_realview_v2\\weights\\epoch60.pt",
+  "export_date": "2026-08-11T09:18:23",
+  "imgsz": 960,
+  "format": "onnx_fp32_static",
+  "opset": 12,
+  "input_shape": [
+    1,
+    3,
+    960,
+    960
+  ],
+  "letterbox": "scale to fit, pad to square, pad value 114",
+  "class_order": {
+    "0": "prius_hybrid",
+    "1": "car_lexus",
+    "2": "car_opel",
+    "3": "person_white",
+    "4": "prius_hybrid_camo",
+    "5": "fire_truck",
+    "6": "suv_camo",
+    "7": "person_red"
+  },
+  "dynamic_targets": {
+    "suv_camo": 6,
+    "person_red": 7
+  },
+  "sha256": {
+    "yolo26s_realview_v2_epoch60.pt": "077299fa6d8786a90a83f87851ae7935765128c02ff3edb95e9eb0f40c388c8d",
+    "yolo26s_realview_v2_epoch60.onnx": "d17a08d93d28d7f988d4f548f2a65ea3ec8ec3013013361132a771577d435fc9"
+  }
+}

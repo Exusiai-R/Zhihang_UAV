@@ -1,0 +1,15 @@
+<launch>
+  <arg name="python_executable"
+       default="$(optenv ZH_RUNTIME_PYTHON /home/exusiai/zhihang_envs/dataset_py38/bin/python3)"/>
+  <arg name="config"
+       default="$(find zhihang_target_fusion)/config/fusion_three_uav.yaml"/>
+  <node pkg="zhihang_target_fusion"
+        type="target_fusion_node.py"
+        name="target_fusion_three_uav"
+        output="screen"
+        launch-prefix="$(arg python_executable)"
+        respawn="false"
+        required="false">
+    <rosparam command="load" file="$(arg config)"/>
+  </node>
+</launch>

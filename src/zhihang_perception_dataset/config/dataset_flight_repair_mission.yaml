@@ -1,0 +1,54 @@
+uav_id: 0
+vehicle_ns: /standard_vtol_0
+command_ns: /xtdrone/standard_vtol_0
+enable_control: false
+allow_arm: false
+control_authorization: ""
+setpoint_rate_hz: 15.0
+state_timeout_sec: 10.0
+pose_timeout_sec: 2.0
+image_timeout_sec: 2.0
+camera_info_timeout_sec: 4.0
+extended_state_timeout_sec: 6.0
+clock_timeout_sec: 3.0
+graph_timeout_sec: 8.0
+watchdog_timeout_sec: 2.0
+prearm_health_loss_grace_sec: 8.0
+preflight_stable_sec: 2.0
+preflight_position_tolerance: 0.5
+preflight_yaw_tolerance: 0.2
+require_image: false
+require_camera_info: true
+max_target_step: 60.0
+
+mission:
+  waypoints_relative: true
+  prestream_duration: 2.0
+  takeoff_altitude: 10.0
+  return_altitude: 10.0
+  position_tolerance: 1.0
+  altitude_tolerance: 0.6
+  takeoff_hold: 1.0
+  return_hold: 1.0
+  landed_hold: 3.0
+  landed_altitude_tolerance: 0.35
+  landing_rate: 0.5
+  command_retry_interval: 1.0
+  mode_timeout: 20.0
+  arm_timeout: 20.0
+  takeoff_timeout: 120.0
+  waypoint_timeout: 180.0
+  return_timeout: 180.0
+  landing_timeout: 180.0
+  disarm_timeout: 30.0
+  failsafe_land_delay: 5.0
+  takeoff_radius: 100.0
+  max_mission_radius: 60.0
+  max_altitude: 20.0
+  max_command_attempts: 5
+  waypoints:
+    - {x: 15.0, y: 0.0, z: 10.0, yaw: 0.0, hold: 1.0}
+    - {x: 15.0, y: 15.0, z: 12.0, yaw: 1.5708, hold: 1.0}
+    - {x: 35.0, y: 15.0, z: 14.0, yaw: 0.0, hold: 1.0}
+    - {x: 35.0, y: -15.0, z: 12.0, yaw: -1.5708, hold: 1.0}
+    - {x: 15.0, y: -15.0, z: 10.0, yaw: 3.1416, hold: 1.0}

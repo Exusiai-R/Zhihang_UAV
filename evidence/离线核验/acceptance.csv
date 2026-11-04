@@ -1,0 +1,11 @@
+check,passed
+dynamic_classes,False
+dynamic_fragments,True
+dynamic_switches,True
+pose_gap_p95,True
+static_count,True
+static_duplicates,True
+static_median,True
+static_p90,True
+static_wrong_merge,True
+sync_valid_rate,True

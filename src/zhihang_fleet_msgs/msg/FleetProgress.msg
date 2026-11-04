@@ -1,0 +1,16 @@
+std_msgs/Header header
+string plan_id
+string plan_hash
+string phase
+bool authorized
+bool started
+bool failure_latched
+string reason
+float32 mission_elapsed_sec
+float32 search_remaining_sec
+float32 route_remaining_sec
+float32 optional_task_budget_sec
+float32 landing_reserve_sec
+uint8[] takeoff_order
+uint8[] landing_order
+FleetUavStatus[] vehicles

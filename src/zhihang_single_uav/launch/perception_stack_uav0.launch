@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+  Complete single-UAV perception shadow plus its fail-closed health aggregator.
+  No flight-control or official scoring publisher is created here.
+-->
+<launch>
+  <arg name="python_executable"
+       default="$(optenv ZH_RUNTIME_PYTHON /home/exusiai/zhihang_envs/dataset_py38/bin/python3)"/>
+  <arg name="model_path"
+       default="$(optenv ZH_PERCEPTION_MODEL /home/exusiai/Desktop/zhihang_team_ws/train_result/models/yolo26n_best_fp32_960.onnx)"/>
+  <arg name="mission_team_ns" default="/team/single_uav"/>
+
+  <include file="$(find zhihang_perception_runtime)/launch/perception_shadow_uav0.launch">
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="model_path" value="$(arg model_path)"/>
+  </include>
+
+  <include file="$(find zhihang_single_uav)/launch/pipeline_health.launch">
+    <arg name="uav_id" value="0"/>
+    <arg name="team_ns" value="/team"/>
+    <arg name="mission_team_ns" value="$(arg mission_team_ns)"/>
+    <arg name="node_name" value="zhihang_pipeline_health_uav0"/>
+  </include>
+</launch>

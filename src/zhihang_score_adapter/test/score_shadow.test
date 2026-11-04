@@ -1,0 +1,7 @@
+<launch>
+  <include file="$(find zhihang_score_adapter)/launch/score_shadow.launch">
+    <arg name="enable_completion_fallback" value="true"/>
+  </include>
+  <test test-name="score_shadow_ros" pkg="zhihang_score_adapter"
+        type="score_shadow_ros.py" time-limit="30"/>
+</launch>

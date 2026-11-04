@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="config" default="$(find zhihang_single_uav)/config/pipeline_health_uav0.yaml"/>
+  <arg name="uav_id" default="0"/>
+  <arg name="team_ns" default="/team"/>
+  <arg name="mission_team_ns" default="/team/single_uav"/>
+  <arg name="node_name" default="zhihang_pipeline_health_uav0"/>
+
+  <arg name="runtime_ready_topic" default="$(arg team_ns)/perception/uav$(arg uav_id)/ready"/>
+  <arg name="localizer_ready_topic" default="$(arg team_ns)/localization/uav$(arg uav_id)/ready"/>
+  <arg name="fusion_ready_topic" default="$(arg team_ns)/fusion/ready"/>
+  <arg name="mission_state_topic" default="$(arg mission_team_ns)/mission_state"/>
+  <arg name="health_topic" default="$(arg team_ns)/perception/uav$(arg uav_id)/pipeline_health"/>
+  <arg name="aggregate_ready_topic" default="$(arg team_ns)/perception/uav$(arg uav_id)/pipeline_ready"/>
+
+  <node pkg="zhihang_single_uav"
+        type="pipeline_health_node.py"
+        name="$(arg node_name)"
+        output="screen"
+        respawn="false">
+    <rosparam command="load" file="$(arg config)"/>
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="team_ns" value="$(arg team_ns)"/>
+    <param name="runtime_ready_topic" value="$(arg runtime_ready_topic)"/>
+    <param name="localizer_ready_topic" value="$(arg localizer_ready_topic)"/>
+    <param name="fusion_ready_topic" value="$(arg fusion_ready_topic)"/>
+    <param name="mission_state_topic" value="$(arg mission_state_topic)"/>
+    <param name="health_topic" value="$(arg health_topic)"/>
+    <param name="aggregate_ready_topic" value="$(arg aggregate_ready_topic)"/>
+  </node>
+</launch>

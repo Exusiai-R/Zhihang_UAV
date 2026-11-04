@@ -1,0 +1,99 @@
+{
+  "parameter_pulls": [
+    {
+      "parameter_count": 908,
+      "success": true,
+      "uav_index": 0
+    },
+    {
+      "parameter_count": 907,
+      "success": true,
+      "uav_index": 1
+    },
+    {
+      "parameter_count": 908,
+      "success": true,
+      "uav_index": 2
+    }
+  ],
+  "readbacks": [
+    {
+      "parameter": "MPC_XY_VEL_ALL",
+      "readback": 18.0,
+      "target": 18.0,
+      "uav_index": 0
+    },
+    {
+      "parameter": "MPC_XY_CRUISE",
+      "readback": 18.0,
+      "target": 18.0,
+      "uav_index": 0
+    },
+    {
+      "parameter": "MPC_XY_VEL_MAX",
+      "readback": 18.0,
+      "target": 18.0,
+      "uav_index": 0
+    },
+    {
+      "parameter": "MPC_XY_VEL_ALL",
+      "readback": 18.0,
+      "target": 18.0,
+      "uav_index": 1
+    },
+    {
+      "parameter": "MPC_XY_CRUISE",
+      "readback": 18.0,
+      "target": 18.0,
+      "uav_index": 1
+    },
+    {
+      "parameter": "MPC_XY_VEL_MAX",
+      "readback": 18.0,
+      "target": 18.0,
+      "uav_index": 1
+    },
+    {
+      "parameter": "MPC_XY_VEL_ALL",
+      "readback": 18.0,
+      "target": 18.0,
+      "uav_index": 2
+    },
+    {
+      "parameter": "MPC_XY_CRUISE",
+      "readback": 18.0,
+      "target": 18.0,
+      "uav_index": 2
+    },
+    {
+      "parameter": "MPC_XY_VEL_MAX",
+      "readback": 18.0,
+      "target": 18.0,
+      "uav_index": 2
+    }
+  ],
+  "verified": true,
+  "writes": [
+    {
+      "parameter": "MPC_XY_VEL_ALL",
+      "set_reply": 18.0,
+      "target": 18.0,
+      "uav_index": 0,
+      "volatile_runtime_only": true
+    },
+    {
+      "parameter": "MPC_XY_VEL_ALL",
+      "set_reply": 18.0,
+      "target": 18.0,
+      "uav_index": 1,
+      "volatile_runtime_only": true
+    },
+    {
+      "parameter": "MPC_XY_VEL_ALL",
+      "set_reply": 18.0,
+      "target": 18.0,
+      "uav_index": 2,
+      "volatile_runtime_only": true
+    }
+  ]
+}

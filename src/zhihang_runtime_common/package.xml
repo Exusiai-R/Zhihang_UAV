@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>zhihang_runtime_common</name>
+  <version>0.1.0</version>
+  <description>ROS-independent wall-clock runtime primitives for the Zhihang team stack.</description>
+  <maintainer email="team@example.invalid">Zhihang Team</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <test_depend>python3-nose</test_depend>
+  <export/>
+</package>

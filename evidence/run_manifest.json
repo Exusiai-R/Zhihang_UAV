@@ -1,0 +1,474 @@
+{
+  "campaign_mode": "p2_full_qualification",
+  "capacity_forecast": {
+    "accepted": true,
+    "byte_rate_per_sec": 29252.110495769084,
+    "campaign_forecast_sim_sec": 2100.0,
+    "predicted_remaining_bytes": 254144675.72528353,
+    "predicted_remaining_wall_sec": 6435.614803905873,
+    "real_time_factor": 0.32630915056095,
+    "remaining_after_forecast_bytes": 18059001692.274715,
+    "reserve_bytes": 8589934592.0
+  },
+  "collection_label": "",
+  "dataset_collection_passed": false,
+  "development_dirty_smoke": false,
+  "dispatch_health_gate": {
+    "completed_wall_time": 1786795384.2779717,
+    "mission_preflight_stable_sec": 4.0,
+    "mission_status_max_age_sec": 2.0,
+    "observations": 26,
+    "observed_wall_sec": 5.014700373998494,
+    "passed": true,
+    "required_wall_sec": 5.0,
+    "resets": 0,
+    "started_wall_time": 1786795379.263159
+  },
+  "environment_started": true,
+  "error": "CampaignError: disk fell below the 8 GiB airborne reserve",
+  "evidence_bytes": {
+    "team_bag": 202757853,
+    "truth_bag": 2181168
+  },
+  "evidence_sha256": {
+    "team_bag": "60c1dc4237199f1061324605d2c6dab62d29607be290d26e5efd7843aced7f82",
+    "truth_bag": "28e7d5ed59058e62187b2b2242b0aa34548f020c856a14004ec51fec1e36b47b"
+  },
+  "fleet_separation_audit": {
+    "airborne_pair_samples": 35628,
+    "critical_samples_horizontal_below_15m_vertical_below_3m": 0,
+    "hold_samples_horizontal_below_30m_vertical_below_3m": 0,
+    "minimum_horizontal_any_altitude": {
+      "horizontal_m": 7.901441885681688,
+      "phase": "RELEASING",
+      "sim_time_sec": 1190.378,
+      "uav_pair": [
+        0,
+        1
+      ],
+      "vertical_m": 29.296571862883866
+    },
+    "minimum_horizontal_with_vertical_below_3m": {
+      "horizontal_m": 41.95912990699467,
+      "phase": "ACTIVE",
+      "sim_time_sec": 2360.11,
+      "uav_pair": [
+        1,
+        2
+      ],
+      "vertical_m": 0.8749494776129723
+    },
+    "passed_without_warning": false,
+    "warning_samples_horizontal_below_50m_vertical_below_3m": 17
+  },
+  "fleet_start_attempted": true,
+  "fleet_start_explicitly_rejected": false,
+  "fleet_started": true,
+  "fleet_terminal_complete": false,
+  "flight_runs": [
+    {
+      "manifest_present": true,
+      "manifest_sha256": "e47b7d8bd3fc6b2817ac7cf83b0bec9857850d64d75dde51237407734f2756db",
+      "path": "/home/exusiai/Desktop/zhihang_team_ws/output/flight_qualification/20260815T120131Z_uav0_200248",
+      "summary_present": true,
+      "summary_sha256": "906df6aa169aceb97af4c0fa17384f4f032a7332dda3a7c226b37d8c101d2ae3"
+    },
+    {
+      "manifest_present": true,
+      "manifest_sha256": "8baf52023dbe8173122b28bd8aa3039a058e987f935ad8a272d334a9a16cbd4b",
+      "path": "/home/exusiai/Desktop/zhihang_team_ws/output/flight_qualification/20260815T120131Z_uav1_200319",
+      "summary_present": true,
+      "summary_sha256": "24ed73c01b9881b2dd9fd6bd2f2dea60b9a5b07c63aa436f18def7d54db3ee41"
+    },
+    {
+      "manifest_present": true,
+      "manifest_sha256": "af4fd9ff7f493303be44fec90d946655ee8d03dd9f64f642a3a2e63c6465f6d1",
+      "path": "/home/exusiai/Desktop/zhihang_team_ws/output/flight_qualification/20260815T120131Z_uav2_200333",
+      "summary_present": true,
+      "summary_sha256": "42f1668dcf13c4e18f1a7f1cae494b389d4165be932733a49e59cffe91d1f7a3"
+    }
+  ],
+  "full_flight_validation": {
+    "accepted": false,
+    "artifacts": [
+      {
+        "manifest_present": true,
+        "manifest_sha256": "e47b7d8bd3fc6b2817ac7cf83b0bec9857850d64d75dde51237407734f2756db",
+        "path": "/home/exusiai/Desktop/zhihang_team_ws/output/flight_qualification/20260815T120131Z_uav0_200248",
+        "summary_present": true,
+        "summary_sha256": "906df6aa169aceb97af4c0fa17384f4f032a7332dda3a7c226b37d8c101d2ae3"
+      },
+      {
+        "manifest_present": true,
+        "manifest_sha256": "8baf52023dbe8173122b28bd8aa3039a058e987f935ad8a272d334a9a16cbd4b",
+        "path": "/home/exusiai/Desktop/zhihang_team_ws/output/flight_qualification/20260815T120131Z_uav1_200319",
+        "summary_present": true,
+        "summary_sha256": "24ed73c01b9881b2dd9fd6bd2f2dea60b9a5b07c63aa436f18def7d54db3ee41"
+      },
+      {
+        "manifest_present": true,
+        "manifest_sha256": "af4fd9ff7f493303be44fec90d946655ee8d03dd9f64f642a3a2e63c6465f6d1",
+        "path": "/home/exusiai/Desktop/zhihang_team_ws/output/flight_qualification/20260815T120131Z_uav2_200333",
+        "summary_present": true,
+        "summary_sha256": "42f1668dcf13c4e18f1a7f1cae494b389d4165be932733a49e59cffe91d1f7a3"
+      }
+    ],
+    "failures": [
+      "fleet terminal, ground, and error-free prerequisites were not met"
+    ],
+    "vehicles": []
+  },
+  "git_commit": "7010fa6c6e76218d9e2a38683c02187592a66bde",
+  "grounded_cleanup_proof": true,
+  "model_sha256": "d17a08d93d28d7f988d4f548f2a65ea3ec8ec3013013361132a771577d435fc9",
+  "official_environment_cleanup_uncertain": false,
+  "official_environment_may_exist": false,
+  "official_score_bag": {
+    "bytes": 8274783250,
+    "duration_sec": 2068.919,
+    "end_sec": 3200.925,
+    "passed": true,
+    "path": "/home/exusiai/Desktop/zhihang_team_ws/output/p2_campaigns/20260815T120025Z/score1.bag",
+    "required": true,
+    "sha256": "85911a57afe99b4b80f273456dfccd8f8a97bd8ab318e75106ca613004db66d1",
+    "source_path": "/home/exusiai/Desktop/zhihang_team_ws/output/simulation/runs/20260815_050036_196307/bag/score1.bag",
+    "start_sec": 1132.006,
+    "topic_counts": {
+      "/gazebo/model_states": 2068907,
+      "/standard_vtol_0/mavros/state": 2069,
+      "/standard_vtol_1/mavros/state": 2070,
+      "/standard_vtol_2/mavros/state": 2070,
+      "/xtdrone/standard_vtol_0/cmd": 9,
+      "/xtdrone/standard_vtol_1/cmd": 8,
+      "/xtdrone/standard_vtol_2/cmd": 10,
+      "/zhihang2026/dynamic_targets/pose": 1,
+      "/zhihang2026/static_targets/pose": 1
+    }
+  },
+  "official_score_bag_required": true,
+  "official_score_live_gate": {
+    "passed": false,
+    "required": true
+  },
+  "official_score_topics": [
+    "/standard_vtol_0/mavros/state",
+    "/standard_vtol_1/mavros/state",
+    "/standard_vtol_2/mavros/state",
+    "/gazebo/model_states",
+    "/xtdrone/standard_vtol_0/cmd",
+    "/xtdrone/standard_vtol_1/cmd",
+    "/xtdrone/standard_vtol_2/cmd",
+    "/zhihang2026/static_targets/pose",
+    "/zhihang2026/dynamic_targets/pose"
+  ],
+  "official_start_attempts": [
+    {
+      "attempt": 1,
+      "cleanup_log": "/home/exusiai/Desktop/zhihang_team_ws/output/p2_campaigns/20260815T120025Z/official_failed_attempt_cleanup_01.log",
+      "cleanup_returncode": 0,
+      "log": "/home/exusiai/Desktop/zhihang_team_ws/output/p2_campaigns/20260815T120025Z/official_start_attempt_01.log",
+      "returncode": 1,
+      "timed_out": false
+    },
+    {
+      "attempt": 2,
+      "lingering_model_spawn_nodes": [],
+      "log": "/home/exusiai/Desktop/zhihang_team_ws/output/p2_campaigns/20260815T120025Z/official_start_attempt_02.log",
+      "returncode": 0,
+      "timed_out": false
+    }
+  ],
+  "official_start_mode": "competition",
+  "passed": false,
+  "perception_backend": "remote",
+  "perception_required_for_flight": true,
+  "phase_history": [
+    {
+      "failure_latched": false,
+      "phase": "WAITING_READY",
+      "reason": "waiting for three healthy grounded vehicles",
+      "sim_time": 1142.657,
+      "wall_time": 1786795291.4073577
+    },
+    {
+      "failure_latched": false,
+      "phase": "RELEASING",
+      "reason": "sequential takeoff release started",
+      "sim_time": 1173.591,
+      "wall_time": 1786795384.8962445
+    },
+    {
+      "failure_latched": false,
+      "phase": "PREARM_HOLD",
+      "reason": "grounded prearm readiness hold for uav2; elapsed=0.000s remaining=60.000s deadline=39620.396937",
+      "sim_time": 1194.588,
+      "wall_time": 1786795448.907738
+    },
+    {
+      "failure_latched": false,
+      "phase": "ACTIVE",
+      "reason": "all three vehicles released in the audited order",
+      "sim_time": 1203.304,
+      "wall_time": 1786795475.6564624
+    },
+    {
+      "failure_latched": false,
+      "phase": "RETURNING",
+      "reason": "search budget reached at 1850.1s; preserving 250.0s for return and landing",
+      "sim_time": 3023.734,
+      "wall_time": 1786801193.9245934
+    },
+    {
+      "failure_latched": false,
+      "phase": "COMPLETE",
+      "reason": "all three vehicles landed and disarmed",
+      "sim_time": 3194.267,
+      "wall_time": 1786801714.407919
+    }
+  ],
+  "plan_hash": "972779cf5b315bf6ab047f73e2ceaa4d65c8c9cec5b12feaf0c79f9f82e4c877",
+  "plan_id": "p2-crosshatch-v5-972779cf5b315bf6",
+  "px4_speed_profile": {
+    "parameter_pulls": [
+      {
+        "parameter_count": 908,
+        "success": true,
+        "uav_index": 0
+      },
+      {
+        "parameter_count": 907,
+        "success": true,
+        "uav_index": 1
+      },
+      {
+        "parameter_count": 908,
+        "success": true,
+        "uav_index": 2
+      }
+    ],
+    "readbacks": [
+      {
+        "parameter": "MPC_XY_VEL_ALL",
+        "readback": 18.0,
+        "target": 18.0,
+        "uav_index": 0
+      },
+      {
+        "parameter": "MPC_XY_CRUISE",
+        "readback": 18.0,
+        "target": 18.0,
+        "uav_index": 0
+      },
+      {
+        "parameter": "MPC_XY_VEL_MAX",
+        "readback": 18.0,
+        "target": 18.0,
+        "uav_index": 0
+      },
+      {
+        "parameter": "MPC_XY_VEL_ALL",
+        "readback": 18.0,
+        "target": 18.0,
+        "uav_index": 1
+      },
+      {
+        "parameter": "MPC_XY_CRUISE",
+        "readback": 18.0,
+        "target": 18.0,
+        "uav_index": 1
+      },
+      {
+        "parameter": "MPC_XY_VEL_MAX",
+        "readback": 18.0,
+        "target": 18.0,
+        "uav_index": 1
+      },
+      {
+        "parameter": "MPC_XY_VEL_ALL",
+        "readback": 18.0,
+        "target": 18.0,
+        "uav_index": 2
+      },
+      {
+        "parameter": "MPC_XY_CRUISE",
+        "readback": 18.0,
+        "target": 18.0,
+        "uav_index": 2
+      },
+      {
+        "parameter": "MPC_XY_VEL_MAX",
+        "readback": 18.0,
+        "target": 18.0,
+        "uav_index": 2
+      }
+    ],
+    "verified": true,
+    "writes": [
+      {
+        "parameter": "MPC_XY_VEL_ALL",
+        "set_reply": 18.0,
+        "target": 18.0,
+        "uav_index": 0,
+        "volatile_runtime_only": true
+      },
+      {
+        "parameter": "MPC_XY_VEL_ALL",
+        "set_reply": 18.0,
+        "target": 18.0,
+        "uav_index": 1,
+        "volatile_runtime_only": true
+      },
+      {
+        "parameter": "MPC_XY_VEL_ALL",
+        "set_reply": 18.0,
+        "target": 18.0,
+        "uav_index": 2,
+        "volatile_runtime_only": true
+      }
+    ]
+  },
+  "qualification_eligible": true,
+  "qualification_scope": "integrated",
+  "record_dataset_images": false,
+  "record_inference_images": false,
+  "remote_inference_health": {
+    "model_name": "yolo26s_realview_v2_epoch60.onnx",
+    "model_sha256": "d17a08d93d28d7f988d4f548f2a65ea3ec8ec3013013361132a771577d435fc9",
+    "provider": "CUDAExecutionProvider",
+    "ready": true,
+    "server_url": "http://192.168.52.1:8765"
+  },
+  "remote_model_name": "yolo26s_realview_v2_epoch60.onnx",
+  "remote_model_sha256": "d17a08d93d28d7f988d4f548f2a65ea3ec8ec3013013361132a771577d435fc9",
+  "remote_runtime_config": "/home/exusiai/Desktop/zhihang_team_ws/src/zhihang_perception_runtime/config/remote_three_uav_active.yaml",
+  "run_id": "20260815T120025Z",
+  "safety_first_shutdown": {
+    "errors": [],
+    "events": [
+      {
+        "event": "return_home_attempt",
+        "wall_time": 1786801505.883687
+      },
+      {
+        "event": "stop_team_bag",
+        "wall_time": 1786801507.0437028
+      },
+      {
+        "event": "stop_truth_bag",
+        "wall_time": 1786801507.5138593
+      },
+      {
+        "event": "stop_offline_truth_sampler",
+        "wall_time": 1786801507.7810647
+      }
+    ],
+    "return_home": {
+      "accepted": true,
+      "attempted": true,
+      "completed_wall_time": 1786801507.0436957,
+      "message": "operator requested fleet return",
+      "reason": "CampaignError: disk fell below the 8 GiB airborne reserve",
+      "required": true,
+      "started_wall_time": 1786801505.883687
+    }
+  },
+  "scene_fingerprint": {
+    "algorithm": "sha256(first_offline_truth_snapshot_canonical_json)",
+    "independence_rule": "holdout fingerprint must differ from every training run",
+    "official_seed_control_available": false,
+    "schema_version": 1,
+    "sha256": "378f21db6800acac07adefc2f8e9eec7d3d90e752ce8c4cb29ec0bdd5d0d8195",
+    "target_count": 8
+  },
+  "schema_version": 2,
+  "simulation_run_id": "20260815_050036_196307",
+  "smoke_airborne_uavs": [],
+  "smoke_all_airborne_at_sim_sec": null,
+  "smoke_missing_airborne_uavs": [
+    0,
+    1,
+    2
+  ],
+  "smoke_operational_passed": false,
+  "smoke_return_accepted": false,
+  "smoke_return_after_sim_sec": null,
+  "smoke_return_requested": false,
+  "status": "EVIDENCE_CLOSED_PENDING_EVALUATION",
+  "team_started": true,
+  "team_topics": [
+    "/standard_vtol_0/mavros/state",
+    "/standard_vtol_0/mavros/extended_state",
+    "/standard_vtol_0/mavros/local_position/pose",
+    "/standard_vtol_0/mavros/local_position/velocity_local",
+    "/standard_vtol_0/camera/camera_info",
+    "/standard_vtol_1/mavros/state",
+    "/standard_vtol_1/mavros/extended_state",
+    "/standard_vtol_1/mavros/local_position/pose",
+    "/standard_vtol_1/mavros/local_position/velocity_local",
+    "/standard_vtol_1/camera/camera_info",
+    "/standard_vtol_2/mavros/state",
+    "/standard_vtol_2/mavros/extended_state",
+    "/standard_vtol_2/mavros/local_position/pose",
+    "/standard_vtol_2/mavros/local_position/velocity_local",
+    "/standard_vtol_2/camera/camera_info",
+    "/team/perception/ready",
+    "/team/perception/status",
+    "/team/perception/uav0/detections",
+    "/team/perception/uav0/ready",
+    "/team/perception/uav0/status",
+    "/team/perception/uav1/detections",
+    "/team/perception/uav1/ready",
+    "/team/perception/uav1/status",
+    "/team/perception/uav2/detections",
+    "/team/perception/uav2/ready",
+    "/team/perception/uav2/status",
+    "/team/localization/uav0/observation_batches",
+    "/team/localization/uav0/ready",
+    "/team/localization/uav0/status",
+    "/team/localization/uav0/world_from_local",
+    "/team/localization/uav1/observation_batches",
+    "/team/localization/uav1/ready",
+    "/team/localization/uav1/status",
+    "/team/localization/uav1/world_from_local",
+    "/team/localization/uav2/observation_batches",
+    "/team/localization/uav2/ready",
+    "/team/localization/uav2/status",
+    "/team/localization/uav2/world_from_local",
+    "/team/fusion/ready",
+    "/team/fusion/status",
+    "/team/fusion/static_targets",
+    "/team/fusion/dynamic_tracks",
+    "/team/fusion/uav0/ready",
+    "/team/fusion/uav0/status",
+    "/team/fusion/uav1/ready",
+    "/team/fusion/uav1/status",
+    "/team/fusion/uav2/ready",
+    "/team/fusion/uav2/status",
+    "/team/score/static_final",
+    "/team/score/dynamic_final",
+    "/team/perception/uav0/pipeline_health",
+    "/team/perception/uav1/pipeline_health",
+    "/team/perception/uav2/pipeline_health",
+    "/team/uav0/mission_state",
+    "/team/uav0/status",
+    "/team/uav0/watchdog/status",
+    "/team/uav0/watchdog/tripped",
+    "/team/uav0/fleet/status",
+    "/team/uav1/mission_state",
+    "/team/uav1/status",
+    "/team/uav1/watchdog/status",
+    "/team/uav1/watchdog/tripped",
+    "/team/uav1/fleet/status",
+    "/team/uav2/mission_state",
+    "/team/uav2/status",
+    "/team/uav2/watchdog/status",
+    "/team/uav2/watchdog/tripped",
+    "/team/uav2/fleet/status",
+    "/team/fleet/progress"
+  ],
+  "truth_topics": [
+    "/team/offline_eval/target_truth"
+  ],
+  "verdict_source": "campaign_report.json",
+  "worktree_dirty": false
+}

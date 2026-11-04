@@ -1,0 +1,103 @@
+{
+  "bounds_m": [
+    0.0,
+    2000.0,
+    -1000.0,
+    1000.0
+  ],
+  "complete": true,
+  "dynamic_classes": [
+    "person_red",
+    "suv_camo"
+  ],
+  "dynamic_map": "dynamic_situation_map.png",
+  "dynamic_tracks": [
+    {
+      "class_id": 7,
+      "class_name": "person_red",
+      "points": [
+        [
+          1358553000000,
+          1260.86572265625,
+          -300.2178039550781
+        ],
+        [
+          1360221000000,
+          1259.937255859375,
+          -303.3380432128906
+        ]
+      ],
+      "track_id": 8
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "points": [
+        [
+          1281945000000,
+          377.11700439453125,
+          374.96856689453125
+        ],
+        [
+          2937743000000,
+          1399.461669921875,
+          -133.0304412841797
+        ]
+      ],
+      "track_id": 2000006
+    }
+  ],
+  "full_map": "full_situation_map.png",
+  "schema_version": 1,
+  "static_count": 6,
+  "static_targets": [
+    {
+      "class_id": 0,
+      "class_name": "prius_hybrid",
+      "confidence": null,
+      "first_seen_ns": 2015415000000,
+      "x": 454.0079650878906,
+      "y": 732.9691772460938
+    },
+    {
+      "class_id": 1,
+      "class_name": "car_lexus",
+      "confidence": null,
+      "first_seen_ns": 1594545000000,
+      "x": 1587.4390869140625,
+      "y": -76.94087219238281
+    },
+    {
+      "class_id": 2,
+      "class_name": "car_opel",
+      "confidence": null,
+      "first_seen_ns": 1321848000000,
+      "x": 663.7560424804688,
+      "y": -296.2449645996094
+    },
+    {
+      "class_id": 3,
+      "class_name": "person_white",
+      "confidence": null,
+      "first_seen_ns": 1791029000000,
+      "x": 511.4266052246094,
+      "y": -223.64337158203125
+    },
+    {
+      "class_id": 4,
+      "class_name": "prius_hybrid_camo",
+      "confidence": null,
+      "first_seen_ns": 1437934000000,
+      "x": 1549.0068359375,
+      "y": -379.0592346191406
+    },
+    {
+      "class_id": 5,
+      "class_name": "fire_truck",
+      "confidence": null,
+      "first_seen_ns": 1823106000000,
+      "x": 513.4581909179688,
+      "y": 894.4171142578125
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<launch>
+  <arg name="python_executable"
+       default="$(optenv ZH_RUNTIME_PYTHON /home/exusiai/zhihang_envs/dataset_py38/bin/python3)"/>
+  <arg name="config"
+       default="$(find zhihang_target_fusion)/config/localizer_uav0.yaml"/>
+  <arg name="uav_id"/>
+  <arg name="uav_index"/>
+  <arg name="spawn_y"/>
+  <arg name="expected_model_sha256"
+       default="82bdf80ce6744205f6b7316ba2709c7e5a9a24d5bb722d5cca4f89e1a3c1f42b"/>
+
+  <node pkg="zhihang_target_fusion"
+        type="target_localizer_node.py"
+        name="target_localizer_$(arg uav_id)"
+        output="screen"
+        launch-prefix="$(arg python_executable)"
+        respawn="false"
+        required="false">
+    <rosparam command="load" file="$(arg config)"/>
+    <param name="expected_model_sha256" value="$(arg expected_model_sha256)"/>
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="detections_topic"
+           value="/team/perception/$(arg uav_id)/detections"/>
+    <param name="camera_info_topic"
+           value="/standard_vtol_$(arg uav_index)/camera/camera_info"/>
+    <param name="pose_topic"
+           value="/standard_vtol_$(arg uav_index)/mavros/local_position/pose"/>
+    <param name="observations_topic"
+           value="/team/localization/$(arg uav_id)/observations"/>
+    <param name="observation_batches_topic"
+           value="/team/localization/$(arg uav_id)/observation_batches"/>
+    <param name="status_topic"
+           value="/team/localization/$(arg uav_id)/status"/>
+    <param name="ready_topic"
+           value="/team/localization/$(arg uav_id)/ready"/>
+    <param name="transform_topic"
+           value="/team/localization/$(arg uav_id)/world_from_local"/>
+    <param name="local_frame" value="$(arg uav_id)_local_enu"/>
+    <param name="state_topic"
+           value="/standard_vtol_$(arg uav_index)/mavros/state"/>
+    <param name="extended_state_topic"
+           value="/standard_vtol_$(arg uav_index)/mavros/extended_state"/>
+    <rosparam param="world_spawn_position" subst_value="true">
+      [2.3, $(arg spawn_y), 0.0]
+    </rosparam>
+  </node>
+</launch>

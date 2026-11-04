@@ -1,0 +1,170 @@
+uav_id: 0
+vehicle_ns: /standard_vtol_0
+command_ns: /xtdrone/standard_vtol_0
+team_ns: /team/single_uav
+
+# All three controls remain false/empty in the checked-in configuration.
+enable_control: false
+allow_arm: false
+control_authorization: ""
+
+setpoint_rate_hz: 15.0
+
+# Simulation-endurance profile: tolerate long VM scheduling stalls and virtual
+# network pauses. These values govern continuation after launch; strict
+# preflight stability below still prevents arming during a settling transient.
+state_timeout_sec: 60.0
+pose_timeout_sec: 10.0
+image_timeout_sec: 30.0
+camera_info_timeout_sec: 60.0
+extended_state_timeout_sec: 60.0
+# ROS topics and /clock use independent transport connections; permit a bounded
+# scheduling skew while still rejecting genuinely future-dated telemetry.
+stamp_future_tolerance_sec: 0.25
+clock_timeout_sec: 30.0
+graph_timeout_sec: 60.0
+watchdog_timeout_sec: 30.0
+# Grounded-only bounded hold for low-compute scheduling jitter.  No OFFBOARD or
+# ARM command is emitted during this interval; hard safety guards bypass it.
+prearm_health_loss_grace_sec: 60.0
+# The official VTOL is spawned at z=0 and can settle by several decimetres
+# while Gazebo finishes initialising.  A loose 0.5 m gate previously accepted
+# that transient, anchored the home/takeoff setpoint inside the terrain and
+# produced an armed OFFBOARD vehicle with no measurable climb.  Require a
+# genuinely stationary ground pose before accepting the one-shot start call.
+preflight_stable_sec: 4.0
+preflight_position_tolerance: 0.05
+# After the strict dwell latches, tolerate the bounded 18.3 cm vertical pose
+# oscillation measured while another VTOL launches. This remains a 3-D limit;
+# crossing it requires a fresh strict dwell.
+preflight_position_exit_tolerance: 0.20
+preflight_yaw_tolerance: 0.2
+# PX4's VTOL takeoff ramp only starts when its land detector still reports
+# landed at the end of motor spool-up.  The Gazebo model can oscillate while
+# settling; never arm during that transient.
+prearm_velocity_timeout_sec: 1.0
+prearm_velocity_stable_sec: 2.0
+prearm_velocity_xy_tolerance_mps: 0.05
+prearm_velocity_z_tolerance_mps: 0.03
+# Schmitt exit band used only after the strict entry band has remained valid
+# for the full dwell above.  Crossing either exit threshold clears the latch;
+# freshness, stamp, or finite-value failure does the same.
+prearm_velocity_xy_exit_tolerance_mps: 0.10
+prearm_velocity_z_exit_tolerance_mps: 0.10
+# Exit-only allowance for the measured PX4 vertical-estimator oscillation. It
+# is usable only after strict velocity qualification while the independent
+# landed flag and 0.20 m pose Schmitt envelope both remain valid.
+prearm_velocity_z_pose_corroborated_exit_tolerance_mps: 0.15
+# Sequential launch may proceed once the previous aircraft is in TAKEOFF or
+# MISSION and this far above home. The fleet's independent 3 m collision
+# envelope and HOLD/RETURN logic remain active for every armed aircraft.
+fleet_origin_clear_vertical_m: 12.0
+# The flight controller does not perform perception.  Avoid deserializing every
+# full-resolution frame here; the future detector owns the image subscription.
+require_image: false
+require_camera_info: true
+# Flight-only qualification leaves this false.  The integrated single-UAV
+# launch overrides it and requires runtime + localizer + fusion health.
+require_pipeline_health: false
+# The aggregate publishes periodically and on each real dependency heartbeat.
+# A stale aggregate remains visible in status but receives the same generous
+# continuation policy as other resource-starvation signals in simulation.
+pipeline_health_timeout_sec: 60.0
+pipeline_ready_topic: /team/perception/uav0/pipeline_ready
+pipeline_health_topic: /team/perception/uav0/pipeline_health
+max_target_step: 60.0
+require_clean_git_for_control: true
+follow_max_step_m: 300.0
+follow_min_budget_sec: 10.0
+follow_max_covariance_std_m: 5.0
+# A source-specific, two-frame person candidate gets only a short second look.
+# It never bypasses the public dynamic-track motion gates.
+provisional_follow_duration_sec: 20.0
+provisional_follow_min_hits: 2
+# Final competition priority: the static sweep is already complete; reserve
+# optional time for retaining dynamic targets instead of revisiting static ones.
+static_revisit_enabled: false
+static_revisit_duration_sec: 15.0
+static_revisit_cooldown_sec: 600.0
+
+# Small structured qualification logs only; no image/video payloads are ever
+# written here.  The asynchronous writer cannot block the 15 Hz control loop.
+enable_flight_recording: true
+flight_log_root: /home/exusiai/Desktop/zhihang_team_ws/output/flight_qualification
+flight_manifest_allowed_root: /home/exusiai/Desktop/zhihang_team_ws/output
+flight_record_queue_capacity: 2048
+flight_record_fsync_interval_sec: 1.0
+# Constant-memory streaming timing evidence.  Every sample contributes to an
+# exact count/max; P50/P95 are conservative upper edges of 0.1 ms bins.  The
+# final overflow bucket covers intervals above 2 s without a sample-count cap.
+flight_record_interval_bin_width_ms: 0.1
+flight_record_interval_max_tracked_ms: 2000.0
+
+mission:
+  waypoints_relative: true
+  prestream_duration: 2.0
+  takeoff_altitude: 10.0
+  return_altitude: 10.0
+  # Reactive dynamic-target follow: after fusion confirms a mover in this
+  # aircraft's y-band, the mission interrupts the route and shadows it at low
+  # altitude for up to follow_max_sec, then resumes.  Time budget is bounded
+  # so the 35-minute fleet limit is preserved.
+  follow_enabled: true
+  follow_altitude: 15.0
+  follow_cruise_altitude: 26.0
+  follow_descend_after_sec: 5.0
+  follow_radius: 8.0
+  follow_max_sec: 60.0
+  follow_stale_sec: 5.0
+  follow_hold: 0.5
+  position_tolerance: 1.0
+  # Collinear fleet route points may hand over within this radius instead of
+  # braking to a stop at every 50 m resampling point. Turns and the route end
+  # still use the strict 1 m tolerance above.
+  # At the 16 m/s v5 cruise setting PX4 starts braking well before each 50 m
+  # resampling point.  Handing a collinear point over within 25 m keeps the
+  # next command 50--75 m ahead and maintains cruise speed.  This never cuts a
+  # turn: corners use the separate, smaller radius below.
+  fly_through_radius: 25.0
+  # The audited endpoints retain over 20 m margin to the official boundary;
+  # handing a 90-degree corner over within 10 m avoids a full stop while still
+  # remaining well inside the 50 m static-target coverage requirement.
+  corner_fly_through_radius: 10.0
+  altitude_tolerance: 0.6
+  # A waypoint is complete only after position, altitude and yaw all remain
+  # inside tolerance for the configured hold time.
+  yaw_tolerance: 0.35
+  takeoff_hold: 1.0
+  return_hold: 1.0
+  landed_hold: 3.0
+  landed_altitude_tolerance: 0.35
+  # Three aircraft land sequentially from 30/34/38 m.  0.8 m/s keeps the
+  # combined descent inside the audited 300 s recovery reserve while remaining
+  # conservative for PX4 position-setpoint landing in Gazebo.
+  landing_rate: 0.8
+  command_retry_interval: 1.0
+  mode_timeout: 60.0
+  arm_timeout: 60.0
+  takeoff_timeout: 300.0
+  waypoint_timeout: 900.0
+  # Simulation-time progress watchdog. A five-minute no-progress window avoids
+  # abandoning a route during extreme PX4/Gazebo scheduling stalls.
+  progress_timeout: 300.0
+  progress_min_delta: 0.5
+  return_timeout: 1800.0
+  landing_timeout: 600.0
+  disarm_timeout: 120.0
+  failsafe_land_delay: 60.0
+  takeoff_radius: 100.0
+  max_mission_radius: 60.0
+  max_altitude: 20.0
+  geofence_margin: 5.0
+  max_command_attempts: 3
+
+  # Conservative local rectangle used only for the first single-UAV flight test.
+  waypoints:
+    - {x: 15.0, y: 0.0, z: 10.0, yaw: 0.0, hold: 1.0}
+    - {x: 15.0, y: 15.0, z: 10.0, yaw: 1.5708, hold: 1.0}
+    - {x: 35.0, y: 15.0, z: 10.0, yaw: 0.0, hold: 1.0}
+    - {x: 35.0, y: -15.0, z: 10.0, yaw: 0.0, hold: 1.0}
+    - {x: 15.0, y: -15.0, z: 10.0, yaw: 3.1416, hold: 1.0}

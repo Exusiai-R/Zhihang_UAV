@@ -1,0 +1,1429 @@
+... logging to /home/exusiai/Desktop/zhihang_team_ws/output/p2_campaigns/20260815T120025Z/ros_home/log/ed6ae2d4-98a0-11f1-b6f8-8fd20b69a2c9/roslaunch-ubuntu-200182.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/exusiai/Desktop/zhihang_team_ws/src/zhihang_single_uav/launch/three_uav_system.launch
+[1mstarted roslaunch server http://ubuntu:41067/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /remote_perception_runtime/debug_authorization: 
+ * /remote_perception_runtime/expected_model_filename: yolo26s_realview_...
+ * /remote_perception_runtime/expected_model_sha256: d17a08d93d28d7f98...
+ * /remote_perception_runtime/future_tolerance_sec: 0.1
+ * /remote_perception_runtime/global_ready_topic: /team/perception/...
+ * /remote_perception_runtime/global_status_topic: /team/perception/...
+ * /remote_perception_runtime/health_check_interval_sec: 2.0
+ * /remote_perception_runtime/jpeg_quality: 90
+ * /remote_perception_runtime/liveness_timeout_sec: 2.0
+ * /remote_perception_runtime/max_frame_age_sec: 0.5
+ * /remote_perception_runtime/max_inference_hz: 15.0
+ * /remote_perception_runtime/max_result_age_sec: 0.5
+ * /remote_perception_runtime/max_starvation_sec: 0.75
+ * /remote_perception_runtime/person_scan_backend: remote
+ * /remote_perception_runtime/person_scan_confidence_threshold: 0.05
+ * /remote_perception_runtime/person_scan_cross_class_iou_threshold: 0.9
+ * /remote_perception_runtime/person_scan_enabled: False
+ * /remote_perception_runtime/person_scan_every_n_frames: 1
+ * /remote_perception_runtime/person_scan_intra_op_threads: 2
+ * /remote_perception_runtime/person_scan_iou_threshold: 0.5
+ * /remote_perception_runtime/person_scan_max_box_height_px: 90.0
+ * /remote_perception_runtime/person_scan_max_box_width_px: 70.0
+ * /remote_perception_runtime/person_scan_min_red_fraction: 0.0
+ * /remote_perception_runtime/person_scan_model_path: /home/exusiai/Des...
+ * /remote_perception_runtime/person_scan_vehicle_area_ratio: 2.0
+ * /remote_perception_runtime/person_scan_vehicle_confidence: 0.25
+ * /remote_perception_runtime/publish_debug_image: False
+ * /remote_perception_runtime/request_timeout_sec: 0.3
+ * /remote_perception_runtime/server_url: http://192.168.52...
+ * /remote_perception_runtime/shutdown_join_sec: 2.0
+ * /remote_perception_runtime/sources: [{'uav_id': 'uav0...
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /target_fusion_three_uav/accepted_uav_ids: ['uav0', 'uav1', ...
+ * /target_fusion_three_uav/confirm_hits: 3
+ * /target_fusion_three_uav/dynamic_initial_velocity_std: 5.0
+ * /target_fusion_three_uav/dynamic_mahalanobis_gate_sq: 9.21
+ * /target_fusion_three_uav/dynamic_max_coast_sec: 3.0
+ * /target_fusion_three_uav/dynamic_max_misses: 3
+ * /target_fusion_three_uav/dynamic_output_max_average_speed_by_class_mps/suv_camo: 2.0
+ * /target_fusion_three_uav/dynamic_output_max_average_speed_mps: 2.5
+ * /target_fusion_three_uav/dynamic_output_max_instantaneous_speed_by_class_mps/suv_camo: 2.0
+ * /target_fusion_three_uav/dynamic_output_max_instantaneous_speed_mps: 3.0
+ * /target_fusion_three_uav/dynamic_output_maximum_reentry_speed_mps: 1.5
+ * /target_fusion_three_uav/dynamic_output_min_average_speed_by_class_mps/person_red: 0.3
+ * /target_fusion_three_uav/dynamic_output_min_average_speed_by_class_mps/suv_camo: 0.3
+ * /target_fusion_three_uav/dynamic_output_min_average_speed_mps: 0.3
+ * /target_fusion_three_uav/dynamic_output_min_displacement_by_class_m/person_red: 1.5
+ * /target_fusion_three_uav/dynamic_output_min_displacement_by_class_m/suv_camo: 1.5
+ * /target_fusion_three_uav/dynamic_output_min_displacement_m: 5.0
+ * /target_fusion_three_uav/dynamic_output_min_hits_by_class/person_red: 8
+ * /target_fusion_three_uav/dynamic_output_min_hits_by_class/suv_camo: 20
+ * /target_fusion_three_uav/dynamic_output_reentry_slack_m: 12.0
+ * /target_fusion_three_uav/dynamic_output_static_clearance_m: 15.0
+ * /target_fusion_three_uav/dynamic_process_acceleration_std: 1.5
+ * /target_fusion_three_uav/dynamic_tracks_topic: /team/fusion/dyna...
+ * /target_fusion_three_uav/event_time_max_wait_sec: 1.5
+ * /target_fusion_three_uav/liveness_timeout_sec: 2.0
+ * /target_fusion_three_uav/observation_sources: [{'uav_id': 'uav0...
+ * /target_fusion_three_uav/provisional_candidate_association_radius_m: 8.0
+ * /target_fusion_three_uav/provisional_candidate_class_ids: [7]
+ * /target_fusion_three_uav/provisional_candidate_maximum_covariance_std_m: 5.0
+ * /target_fusion_three_uav/provisional_candidate_maximum_gap_sec: 0.8
+ * /target_fusion_three_uav/provisional_candidate_minimum_confidence: 0.25
+ * /target_fusion_three_uav/provisional_candidate_ownership_timeout_sec: 6.0
+ * /target_fusion_three_uav/provisional_candidate_required_hits: 2
+ * /target_fusion_three_uav/provisional_candidate_static_clearance_m: 50.0
+ * /target_fusion_three_uav/publish_tentative: False
+ * /target_fusion_three_uav/ready_topic: /team/fusion/ready
+ * /target_fusion_three_uav/single_scored_target_per_class: True
+ * /target_fusion_three_uav/spatiotemporal_cluster_radius_m: 15.0
+ * /target_fusion_three_uav/spatiotemporal_cluster_timeout_sec: 30.0
+ * /target_fusion_three_uav/spatiotemporal_gate_enabled: True
+ * /target_fusion_three_uav/spatiotemporal_max_latency_sec: 10.0
+ * /target_fusion_three_uav/spatiotemporal_max_speed_mps: 2.5
+ * /target_fusion_three_uav/spatiotemporal_min_duration_by_class_sec/person_red: 1.0
+ * /target_fusion_three_uav/spatiotemporal_min_duration_by_class_sec/suv_camo: 0.5
+ * /target_fusion_three_uav/spatiotemporal_min_duration_sec: 3.0
+ * /target_fusion_three_uav/spatiotemporal_min_speed_mps: 0.3
+ * /target_fusion_three_uav/spatiotemporal_min_straightness: 0.33
+ * /target_fusion_three_uav/static_distance_gate_m: 2.5
+ * /target_fusion_three_uav/static_output_anchor_xy: [2.3, 8.0]
+ * /target_fusion_three_uav/static_output_cluster_radius_m: 10.0
+ * /target_fusion_three_uav/static_revisit_covariance_std_m: 3.0
+ * /target_fusion_three_uav/static_revisit_score_margin: 0.08
+ * /target_fusion_three_uav/static_revisit_topic: /team/fusion/stat...
+ * /target_fusion_three_uav/static_targets_topic: /team/fusion/stat...
+ * /target_fusion_three_uav/status_topic: /team/fusion/status
+ * /target_fusion_three_uav/world_frame: map
+ * /target_localizer_uav0/base_sigma_m: 0.75
+ * /target_localizer_uav0/calibration_max_orientation_spread_deg: 10.0
+ * /target_localizer_uav0/calibration_max_position_spread_m: 0.5
+ * /target_localizer_uav0/calibration_samples: 20
+ * /target_localizer_uav0/calibration_state_timeout_sec: 6.0
+ * /target_localizer_uav0/camera_info_topic: /standard_vtol_0/...
+ * /target_localizer_uav0/camera_mount_rpy: [0.0, 1.5707963, ...
+ * /target_localizer_uav0/camera_mount_xyz: [0.0, 0.0, -0.03]
+ * /target_localizer_uav0/detections_topic: /team/perception/...
+ * /target_localizer_uav0/dynamic_jump_reset_sec: 30.0
+ * /target_localizer_uav0/dynamic_jump_slack_m: 12.0
+ * /target_localizer_uav0/dynamic_maximum_speed_by_class_mps/person_red: 1.5
+ * /target_localizer_uav0/dynamic_maximum_speed_by_class_mps/suv_camo: 1.5
+ * /target_localizer_uav0/enable_world_from_local_calibration: True
+ * /target_localizer_uav0/expected_camera_frame: camera_link
+ * /target_localizer_uav0/expected_model_sha256: d17a08d93d28d7f98...
+ * /target_localizer_uav0/expected_pose_frame: map
+ * /target_localizer_uav0/extended_state_topic: /standard_vtol_0/...
+ * /target_localizer_uav0/ground_z: 0.0
+ * /target_localizer_uav0/local_frame: uav0_local_enu
+ * /target_localizer_uav0/localization_pixel_offset_by_class/person_red: [24.7, 41.1]
+ * /target_localizer_uav0/max_pose_gap_sec: 0.1
+ * /target_localizer_uav0/maximum_ground_range_by_class_m/suv_camo: 120.0
+ * /target_localizer_uav0/maximum_ground_range_m: 90.0
+ * /target_localizer_uav0/minimum_downward_component: 0.2
+ * /target_localizer_uav0/observation_batches_topic: /team/localizatio...
+ * /target_localizer_uav0/observations_topic: /team/localizatio...
+ * /target_localizer_uav0/pixel_sigma: 2.0
+ * /target_localizer_uav0/pose_buffer_sec: 10.0
+ * /target_localizer_uav0/pose_topic: /standard_vtol_0/...
+ * /target_localizer_uav0/pose_wait_wall_sec: 0.25
+ * /target_localizer_uav0/ready_topic: /team/localizatio...
+ * /target_localizer_uav0/require_disarmed_ground_calibration: True
+ * /target_localizer_uav0/rotate_position_axes: False
+ * /target_localizer_uav0/search_bounds_xy: [-25.0, 2025.0, -...
+ * /target_localizer_uav0/state_topic: /standard_vtol_0/...
+ * /target_localizer_uav0/status_topic: /team/localizatio...
+ * /target_localizer_uav0/sync_liveness_sec: 2.0
+ * /target_localizer_uav0/target_center_height_m/car_lexus: 0.682264
+ * /target_localizer_uav0/target_center_height_m/car_opel: 0.7625
+ * /target_localizer_uav0/target_center_height_m/fire_truck: 1.67753
+ * /target_localizer_uav0/target_center_height_m/person_red: 0.965021
+ * /target_localizer_uav0/target_center_height_m/person_white: 0.965021
+ * /target_localizer_uav0/target_center_height_m/prius_hybrid: 0.768478
+ * /target_localizer_uav0/target_center_height_m/prius_hybrid_camo: 0.768478
+ * /target_localizer_uav0/target_center_height_m/suv_camo: 1.078269
+ * /target_localizer_uav0/target_max_apparent_diagonal_m/car_lexus: 8.0
+ * /target_localizer_uav0/target_max_apparent_diagonal_m/car_opel: 9.0
+ * /target_localizer_uav0/target_max_apparent_diagonal_m/fire_truck: 23.0
+ * /target_localizer_uav0/target_max_apparent_diagonal_m/person_red: 3.5
+ * /target_localizer_uav0/target_max_apparent_diagonal_m/person_white: 3.5
+ * /target_localizer_uav0/target_max_apparent_diagonal_m/prius_hybrid: 9.5
+ * /target_localizer_uav0/target_max_apparent_diagonal_m/prius_hybrid_camo: 9.5
+ * /target_localizer_uav0/target_max_apparent_diagonal_m/suv_camo: 11.0
+ * /target_localizer_uav0/transform_topic: /team/localizatio...
+ * /target_localizer_uav0/uav_id: uav0
+ * /target_localizer_uav0/world_frame: map
+ * /target_localizer_uav0/world_spawn_position: [2.3, 8.0, 0.0]
+ * /target_localizer_uav0/world_spawn_rpy: [0.0, 0.0, 0.0]
+ * /target_localizer_uav1/base_sigma_m: 0.75
+ * /target_localizer_uav1/calibration_max_orientation_spread_deg: 10.0
+ * /target_localizer_uav1/calibration_max_position_spread_m: 0.5
+ * /target_localizer_uav1/calibration_samples: 20
+ * /target_localizer_uav1/calibration_state_timeout_sec: 6.0
+ * /target_localizer_uav1/camera_info_topic: /standard_vtol_1/...
+ * /target_localizer_uav1/camera_mount_rpy: [0.0, 1.5707963, ...
+ * /target_localizer_uav1/camera_mount_xyz: [0.0, 0.0, -0.03]
+ * /target_localizer_uav1/detections_topic: /team/perception/...
+ * /target_localizer_uav1/dynamic_jump_reset_sec: 30.0
+ * /target_localizer_uav1/dynamic_jump_slack_m: 12.0
+ * /target_localizer_uav1/dynamic_maximum_speed_by_class_mps/person_red: 1.5
+ * /target_localizer_uav1/dynamic_maximum_speed_by_class_mps/suv_camo: 1.5
+ * /target_localizer_uav1/enable_world_from_local_calibration: True
+ * /target_localizer_uav1/expected_camera_frame: camera_link
+ * /target_localizer_uav1/expected_model_sha256: d17a08d93d28d7f98...
+ * /target_localizer_uav1/expected_pose_frame: map
+ * /target_localizer_uav1/extended_state_topic: /standard_vtol_1/...
+ * /target_localizer_uav1/ground_z: 0.0
+ * /target_localizer_uav1/local_frame: uav1_local_enu
+ * /target_localizer_uav1/localization_pixel_offset_by_class/person_red: [24.7, 41.1]
+ * /target_localizer_uav1/max_pose_gap_sec: 0.1
+ * /target_localizer_uav1/maximum_ground_range_by_class_m/suv_camo: 120.0
+ * /target_localizer_uav1/maximum_ground_range_m: 90.0
+ * /target_localizer_uav1/minimum_downward_component: 0.2
+ * /target_localizer_uav1/observation_batches_topic: /team/localizatio...
+ * /target_localizer_uav1/observations_topic: /team/localizatio...
+ * /target_localizer_uav1/pixel_sigma: 2.0
+ * /target_localizer_uav1/pose_buffer_sec: 10.0
+ * /target_localizer_uav1/pose_topic: /standard_vtol_1/...
+ * /target_localizer_uav1/pose_wait_wall_sec: 0.25
+ * /target_localizer_uav1/ready_topic: /team/localizatio...
+ * /target_localizer_uav1/require_disarmed_ground_calibration: True
+ * /target_localizer_uav1/rotate_position_axes: False
+ * /target_localizer_uav1/search_bounds_xy: [-25.0, 2025.0, -...
+ * /target_localizer_uav1/state_topic: /standard_vtol_1/...
+ * /target_localizer_uav1/status_topic: /team/localizatio...
+ * /target_localizer_uav1/sync_liveness_sec: 2.0
+ * /target_localizer_uav1/target_center_height_m/car_lexus: 0.682264
+ * /target_localizer_uav1/target_center_height_m/car_opel: 0.7625
+ * /target_localizer_uav1/target_center_height_m/fire_truck: 1.67753
+ * /target_localizer_uav1/target_center_height_m/person_red: 0.965021
+ * /target_localizer_uav1/target_center_height_m/person_white: 0.965021
+ * /target_localizer_uav1/target_center_height_m/prius_hybrid: 0.768478
+ * /target_localizer_uav1/target_center_height_m/prius_hybrid_camo: 0.768478
+ * /target_localizer_uav1/target_center_height_m/suv_camo: 1.078269
+ * /target_localizer_uav1/target_max_apparent_diagonal_m/car_lexus: 8.0
+ * /target_localizer_uav1/target_max_apparent_diagonal_m/car_opel: 9.0
+ * /target_localizer_uav1/target_max_apparent_diagonal_m/fire_truck: 23.0
+ * /target_localizer_uav1/target_max_apparent_diagonal_m/person_red: 3.5
+ * /target_localizer_uav1/target_max_apparent_diagonal_m/person_white: 3.5
+ * /target_localizer_uav1/target_max_apparent_diagonal_m/prius_hybrid: 9.5
+ * /target_localizer_uav1/target_max_apparent_diagonal_m/prius_hybrid_camo: 9.5
+ * /target_localizer_uav1/target_max_apparent_diagonal_m/suv_camo: 11.0
+ * /target_localizer_uav1/transform_topic: /team/localizatio...
+ * /target_localizer_uav1/uav_id: uav1
+ * /target_localizer_uav1/world_frame: map
+ * /target_localizer_uav1/world_spawn_position: [2.3, 0.0, 0.0]
+ * /target_localizer_uav1/world_spawn_rpy: [0.0, 0.0, 0.0]
+ * /target_localizer_uav2/base_sigma_m: 0.75
+ * /target_localizer_uav2/calibration_max_orientation_spread_deg: 10.0
+ * /target_localizer_uav2/calibration_max_position_spread_m: 0.5
+ * /target_localizer_uav2/calibration_samples: 20
+ * /target_localizer_uav2/calibration_state_timeout_sec: 6.0
+ * /target_localizer_uav2/camera_info_topic: /standard_vtol_2/...
+ * /target_localizer_uav2/camera_mount_rpy: [0.0, 1.5707963, ...
+ * /target_localizer_uav2/camera_mount_xyz: [0.0, 0.0, -0.03]
+ * /target_localizer_uav2/detections_topic: /team/perception/...
+ * /target_localizer_uav2/dynamic_jump_reset_sec: 30.0
+ * /target_localizer_uav2/dynamic_jump_slack_m: 12.0
+ * /target_localizer_uav2/dynamic_maximum_speed_by_class_mps/person_red: 1.5
+ * /target_localizer_uav2/dynamic_maximum_speed_by_class_mps/suv_camo: 1.5
+ * /target_localizer_uav2/enable_world_from_local_calibration: True
+ * /target_localizer_uav2/expected_camera_frame: camera_link
+ * /target_localizer_uav2/expected_model_sha256: d17a08d93d28d7f98...
+ * /target_localizer_uav2/expected_pose_frame: map
+ * /target_localizer_uav2/extended_state_topic: /standard_vtol_2/...
+ * /target_localizer_uav2/ground_z: 0.0
+ * /target_localizer_uav2/local_frame: uav2_local_enu
+ * /target_localizer_uav2/localization_pixel_offset_by_class/person_red: [24.7, 41.1]
+ * /target_localizer_uav2/max_pose_gap_sec: 0.1
+ * /target_localizer_uav2/maximum_ground_range_by_class_m/suv_camo: 120.0
+ * /target_localizer_uav2/maximum_ground_range_m: 90.0
+ * /target_localizer_uav2/minimum_downward_component: 0.2
+ * /target_localizer_uav2/observation_batches_topic: /team/localizatio...
+ * /target_localizer_uav2/observations_topic: /team/localizatio...
+ * /target_localizer_uav2/pixel_sigma: 2.0
+ * /target_localizer_uav2/pose_buffer_sec: 10.0
+ * /target_localizer_uav2/pose_topic: /standard_vtol_2/...
+ * /target_localizer_uav2/pose_wait_wall_sec: 0.25
+ * /target_localizer_uav2/ready_topic: /team/localizatio...
+ * /target_localizer_uav2/require_disarmed_ground_calibration: True
+ * /target_localizer_uav2/rotate_position_axes: False
+ * /target_localizer_uav2/search_bounds_xy: [-25.0, 2025.0, -...
+ * /target_localizer_uav2/state_topic: /standard_vtol_2/...
+ * /target_localizer_uav2/status_topic: /team/localizatio...
+ * /target_localizer_uav2/sync_liveness_sec: 2.0
+ * /target_localizer_uav2/target_center_height_m/car_lexus: 0.682264
+ * /target_localizer_uav2/target_center_height_m/car_opel: 0.7625
+ * /target_localizer_uav2/target_center_height_m/fire_truck: 1.67753
+ * /target_localizer_uav2/target_center_height_m/person_red: 0.965021
+ * /target_localizer_uav2/target_center_height_m/person_white: 0.965021
+ * /target_localizer_uav2/target_center_height_m/prius_hybrid: 0.768478
+ * /target_localizer_uav2/target_center_height_m/prius_hybrid_camo: 0.768478
+ * /target_localizer_uav2/target_center_height_m/suv_camo: 1.078269
+ * /target_localizer_uav2/target_max_apparent_diagonal_m/car_lexus: 8.0
+ * /target_localizer_uav2/target_max_apparent_diagonal_m/car_opel: 9.0
+ * /target_localizer_uav2/target_max_apparent_diagonal_m/fire_truck: 23.0
+ * /target_localizer_uav2/target_max_apparent_diagonal_m/person_red: 3.5
+ * /target_localizer_uav2/target_max_apparent_diagonal_m/person_white: 3.5
+ * /target_localizer_uav2/target_max_apparent_diagonal_m/prius_hybrid: 9.5
+ * /target_localizer_uav2/target_max_apparent_diagonal_m/prius_hybrid_camo: 9.5
+ * /target_localizer_uav2/target_max_apparent_diagonal_m/suv_camo: 11.0
+ * /target_localizer_uav2/transform_topic: /team/localizatio...
+ * /target_localizer_uav2/uav_id: uav2
+ * /target_localizer_uav2/world_frame: map
+ * /target_localizer_uav2/world_spawn_position: [2.3, -8.0, 0.0]
+ * /target_localizer_uav2/world_spawn_rpy: [0.0, 0.0, 0.0]
+ * /zhihang_fleet_control/commit_service_template: /team/uav{uav}/fl...
+ * /zhihang_fleet_control/directive_service_template: /team/uav{uav}/fl...
+ * /zhihang_fleet_control/fleet_authorization: DISPATCH_STANDARD...
+ * /zhihang_fleet_control/landing_reserve_sec: 250.0
+ * /zhihang_fleet_control/mission_time_limit_sec: 2100.0
+ * /zhihang_fleet_control/optional_task_margin_sec: 60.0
+ * /zhihang_fleet_control/planned_cruise_speed_mps: 13.0
+ * /zhihang_fleet_control/prearm_perception_hold_sec: 30.0
+ * /zhihang_fleet_control/preflight_stable_duration_sec: 4.0
+ * /zhihang_fleet_control/publish_rate_hz: 2.0
+ * /zhihang_fleet_control/release_service_template: /team/uav{uav}/fl...
+ * /zhihang_fleet_control/release_service_timeout_sec: 8.0
+ * /zhihang_fleet_control/sequential_release_prearm_hold_sec: 60.0
+ * /zhihang_fleet_control/service_timeout_sec: 2.0
+ * /zhihang_fleet_control/stage_service_template: /team/uav{uav}/fl...
+ * /zhihang_fleet_control/start_transaction_timeout_sec: 115.0
+ * /zhihang_fleet_control/status_timeout_sec: 60.0
+ * /zhihang_fleet_control/status_topic_template: /team/uav{uav}/fl...
+ * /zhihang_pipeline_health_uav0/aggregate_ready_topic: /team/perception/...
+ * /zhihang_pipeline_health_uav0/flight_grace_sec: 300.0
+ * /zhihang_pipeline_health_uav0/freshness_timeout_sec: 2.5
+ * /zhihang_pipeline_health_uav0/fusion_ready_topic: /team/fusion/uav0...
+ * /zhihang_pipeline_health_uav0/health_topic: /team/perception/...
+ * /zhihang_pipeline_health_uav0/in_flight_states: ['ARM_ACK_HOLD', ...
+ * /zhihang_pipeline_health_uav0/localizer_ready_topic: /team/localizatio...
+ * /zhihang_pipeline_health_uav0/mission_state_topic: /team/uav0/missio...
+ * /zhihang_pipeline_health_uav0/mission_timeout_sec: 1.0
+ * /zhihang_pipeline_health_uav0/preflight_stable_sec: 2.0
+ * /zhihang_pipeline_health_uav0/publish_rate_hz: 5.0
+ * /zhihang_pipeline_health_uav0/runtime_ready_topic: /team/perception/...
+ * /zhihang_pipeline_health_uav0/subscribe_status_topics: True
+ * /zhihang_pipeline_health_uav0/team_ns: /team
+ * /zhihang_pipeline_health_uav0/uav_id: 0
+ * /zhihang_pipeline_health_uav1/aggregate_ready_topic: /team/perception/...
+ * /zhihang_pipeline_health_uav1/flight_grace_sec: 300.0
+ * /zhihang_pipeline_health_uav1/freshness_timeout_sec: 2.5
+ * /zhihang_pipeline_health_uav1/fusion_ready_topic: /team/fusion/uav1...
+ * /zhihang_pipeline_health_uav1/health_topic: /team/perception/...
+ * /zhihang_pipeline_health_uav1/in_flight_states: ['ARM_ACK_HOLD', ...
+ * /zhihang_pipeline_health_uav1/localizer_ready_topic: /team/localizatio...
+ * /zhihang_pipeline_health_uav1/mission_state_topic: /team/uav1/missio...
+ * /zhihang_pipeline_health_uav1/mission_timeout_sec: 1.0
+ * /zhihang_pipeline_health_uav1/preflight_stable_sec: 2.0
+ * /zhihang_pipeline_health_uav1/publish_rate_hz: 5.0
+ * /zhihang_pipeline_health_uav1/runtime_ready_topic: /team/perception/...
+ * /zhihang_pipeline_health_uav1/subscribe_status_topics: True
+ * /zhihang_pipeline_health_uav1/team_ns: /team
+ * /zhihang_pipeline_health_uav1/uav_id: 1
+ * /zhihang_pipeline_health_uav2/aggregate_ready_topic: /team/perception/...
+ * /zhihang_pipeline_health_uav2/flight_grace_sec: 300.0
+ * /zhihang_pipeline_health_uav2/freshness_timeout_sec: 2.5
+ * /zhihang_pipeline_health_uav2/fusion_ready_topic: /team/fusion/uav2...
+ * /zhihang_pipeline_health_uav2/health_topic: /team/perception/...
+ * /zhihang_pipeline_health_uav2/in_flight_states: ['ARM_ACK_HOLD', ...
+ * /zhihang_pipeline_health_uav2/localizer_ready_topic: /team/localizatio...
+ * /zhihang_pipeline_health_uav2/mission_state_topic: /team/uav2/missio...
+ * /zhihang_pipeline_health_uav2/mission_timeout_sec: 1.0
+ * /zhihang_pipeline_health_uav2/preflight_stable_sec: 2.0
+ * /zhihang_pipeline_health_uav2/publish_rate_hz: 5.0
+ * /zhihang_pipeline_health_uav2/runtime_ready_topic: /team/perception/...
+ * /zhihang_pipeline_health_uav2/subscribe_status_topics: True
+ * /zhihang_pipeline_health_uav2/team_ns: /team
+ * /zhihang_pipeline_health_uav2/uav_id: 2
+ * /zhihang_score_adapter/enable_completion_fallback: True
+ * /zhihang_score_adapter/enable_official_publish: True
+ * /zhihang_score_adapter/official_latch_path: /home/exusiai/Des...
+ * /zhihang_score_adapter/official_publish_authorization: PUBLISH_OFFICIAL_...
+ * /zhihang_uav0_interface_probe/command_ns: /xtdrone/standard...
+ * /zhihang_uav0_interface_probe/interval_sec: 2.0
+ * /zhihang_uav0_interface_probe/team_ns: /team/uav0
+ * /zhihang_uav0_interface_probe/vehicle_ns: /standard_vtol_0
+ * /zhihang_uav0_mission/allow_arm: True
+ * /zhihang_uav0_mission/camera_info_timeout_sec: 60.0
+ * /zhihang_uav0_mission/clock_timeout_sec: 15.0
+ * /zhihang_uav0_mission/command_ns: /xtdrone/standard...
+ * /zhihang_uav0_mission/config_path: /home/exusiai/Des...
+ * /zhihang_uav0_mission/control_authorization: ARM_STANDARD_VTOL_0
+ * /zhihang_uav0_mission/enable_control: True
+ * /zhihang_uav0_mission/enable_fleet_interface: True
+ * /zhihang_uav0_mission/enable_flight_recording: True
+ * /zhihang_uav0_mission/extended_state_timeout_sec: 60.0
+ * /zhihang_uav0_mission/fleet_adapter_authorization: ADAPT_STANDARD_VT...
+ * /zhihang_uav0_mission/fleet_origin_clear_vertical_m: 12.0
+ * /zhihang_uav0_mission/flight_log_root: /home/exusiai/Des...
+ * /zhihang_uav0_mission/flight_manifest_allowed_root: /home/exusiai/Des...
+ * /zhihang_uav0_mission/flight_record_fsync_interval_sec: 1.0
+ * /zhihang_uav0_mission/flight_record_interval_bin_width_ms: 0.1
+ * /zhihang_uav0_mission/flight_record_interval_max_tracked_ms: 2000.0
+ * /zhihang_uav0_mission/flight_record_queue_capacity: 2048
+ * /zhihang_uav0_mission/follow_max_covariance_std_m: 5.0
+ * /zhihang_uav0_mission/follow_max_step_m: 300.0
+ * /zhihang_uav0_mission/follow_min_budget_sec: 10.0
+ * /zhihang_uav0_mission/graph_timeout_sec: 60.0
+ * /zhihang_uav0_mission/image_timeout_sec: 30.0
+ * /zhihang_uav0_mission/launch_path: /home/exusiai/Des...
+ * /zhihang_uav0_mission/max_target_step: 60.0
+ * /zhihang_uav0_mission/mission/altitude_tolerance: 0.6
+ * /zhihang_uav0_mission/mission/arm_timeout: 45.0
+ * /zhihang_uav0_mission/mission/command_retry_interval: 1.0
+ * /zhihang_uav0_mission/mission/corner_fly_through_radius: 10.0
+ * /zhihang_uav0_mission/mission/disarm_timeout: 90.0
+ * /zhihang_uav0_mission/mission/failsafe_land_delay: 60.0
+ * /zhihang_uav0_mission/mission/fly_through_radius: 25.0
+ * /zhihang_uav0_mission/mission/follow_altitude: 15.0
+ * /zhihang_uav0_mission/mission/follow_cruise_altitude: 26.0
+ * /zhihang_uav0_mission/mission/follow_descend_after_sec: 5.0
+ * /zhihang_uav0_mission/mission/follow_enabled: True
+ * /zhihang_uav0_mission/mission/follow_hold: 0.5
+ * /zhihang_uav0_mission/mission/follow_max_sec: 60.0
+ * /zhihang_uav0_mission/mission/follow_radius: 8.0
+ * /zhihang_uav0_mission/mission/follow_stale_sec: 5.0
+ * /zhihang_uav0_mission/mission/geofence_margin: 5.0
+ * /zhihang_uav0_mission/mission/landed_altitude_tolerance: 0.35
+ * /zhihang_uav0_mission/mission/landed_hold: 3.0
+ * /zhihang_uav0_mission/mission/landing_rate: 0.8
+ * /zhihang_uav0_mission/mission/landing_timeout: 240.0
+ * /zhihang_uav0_mission/mission/max_altitude: 20.0
+ * /zhihang_uav0_mission/mission/max_command_attempts: 3
+ * /zhihang_uav0_mission/mission/max_mission_radius: 60.0
+ * /zhihang_uav0_mission/mission/mode_timeout: 45.0
+ * /zhihang_uav0_mission/mission/position_tolerance: 1.0
+ * /zhihang_uav0_mission/mission/prestream_duration: 2.0
+ * /zhihang_uav0_mission/mission/progress_min_delta: 0.5
+ * /zhihang_uav0_mission/mission/progress_timeout: 60.0
+ * /zhihang_uav0_mission/mission/return_altitude: 10.0
+ * /zhihang_uav0_mission/mission/return_hold: 1.0
+ * /zhihang_uav0_mission/mission/return_timeout: 300.0
+ * /zhihang_uav0_mission/mission/takeoff_altitude: 10.0
+ * /zhihang_uav0_mission/mission/takeoff_hold: 1.0
+ * /zhihang_uav0_mission/mission/takeoff_radius: 100.0
+ * /zhihang_uav0_mission/mission/takeoff_timeout: 180.0
+ * /zhihang_uav0_mission/mission/waypoint_timeout: 120.0
+ * /zhihang_uav0_mission/mission/waypoints: [{'x': 15.0, 'y':...
+ * /zhihang_uav0_mission/mission/waypoints_relative: True
+ * /zhihang_uav0_mission/mission/yaw_tolerance: 0.35
+ * /zhihang_uav0_mission/model_path: /home/exusiai/Des...
+ * /zhihang_uav0_mission/pipeline_health_timeout_sec: 30.0
+ * /zhihang_uav0_mission/pipeline_health_topic: /team/perception/...
+ * /zhihang_uav0_mission/pipeline_ready_topic: /team/perception/...
+ * /zhihang_uav0_mission/pose_timeout_sec: 5.0
+ * /zhihang_uav0_mission/prearm_health_loss_grace_sec: 60.0
+ * /zhihang_uav0_mission/prearm_velocity_stable_sec: 2.0
+ * /zhihang_uav0_mission/prearm_velocity_timeout_sec: 1.0
+ * /zhihang_uav0_mission/prearm_velocity_xy_exit_tolerance_mps: 0.1
+ * /zhihang_uav0_mission/prearm_velocity_xy_tolerance_mps: 0.05
+ * /zhihang_uav0_mission/prearm_velocity_z_exit_tolerance_mps: 0.1
+ * /zhihang_uav0_mission/prearm_velocity_z_pose_corroborated_exit_tolerance_mps: 0.15
+ * /zhihang_uav0_mission/prearm_velocity_z_tolerance_mps: 0.03
+ * /zhihang_uav0_mission/preflight_position_exit_tolerance: 0.2
+ * /zhihang_uav0_mission/preflight_position_tolerance: 0.05
+ * /zhihang_uav0_mission/preflight_stable_sec: 4.0
+ * /zhihang_uav0_mission/preflight_yaw_tolerance: 0.2
+ * /zhihang_uav0_mission/provisional_follow_duration_sec: 20.0
+ * /zhihang_uav0_mission/provisional_follow_min_hits: 2
+ * /zhihang_uav0_mission/require_camera_info: True
+ * /zhihang_uav0_mission/require_clean_git_for_control: True
+ * /zhihang_uav0_mission/require_image: False
+ * /zhihang_uav0_mission/require_pipeline_health: True
+ * /zhihang_uav0_mission/setpoint_rate_hz: 15.0
+ * /zhihang_uav0_mission/stamp_future_tolerance_sec: 0.25
+ * /zhihang_uav0_mission/state_timeout_sec: 30.0
+ * /zhihang_uav0_mission/static_revisit_cooldown_sec: 600.0
+ * /zhihang_uav0_mission/static_revisit_duration_sec: 15.0
+ * /zhihang_uav0_mission/static_revisit_enabled: False
+ * /zhihang_uav0_mission/team_ns: /team/uav0
+ * /zhihang_uav0_mission/uav_id: 0
+ * /zhihang_uav0_mission/vehicle_ns: /standard_vtol_0
+ * /zhihang_uav0_mission/watchdog_timeout_sec: 30.0
+ * /zhihang_uav0_mission/world_from_local_topic: /team/localizatio...
+ * /zhihang_uav0_safety_watchdog/enable_watchdog: True
+ * /zhihang_uav0_safety_watchdog/heartbeat_timeout_sec: 30.0
+ * /zhihang_uav0_safety_watchdog/land_delay_sec: 60.0
+ * /zhihang_uav0_safety_watchdog/mode_call_timeout_sec: 2.0
+ * /zhihang_uav0_safety_watchdog/retry_interval_sec: 1.0
+ * /zhihang_uav0_safety_watchdog/state_timeout_sec: 60.0
+ * /zhihang_uav0_safety_watchdog/team_ns: /team/uav0
+ * /zhihang_uav0_safety_watchdog/trip_log_error: True
+ * /zhihang_uav0_safety_watchdog/uav_id: 0
+ * /zhihang_uav0_safety_watchdog/vehicle_ns: /standard_vtol_0
+ * /zhihang_uav0_safety_watchdog/watchdog_authorization: GUARD_STANDARD_VT...
+ * /zhihang_uav1_interface_probe/command_ns: /xtdrone/standard...
+ * /zhihang_uav1_interface_probe/interval_sec: 2.0
+ * /zhihang_uav1_interface_probe/team_ns: /team/uav1
+ * /zhihang_uav1_interface_probe/vehicle_ns: /standard_vtol_1
+ * /zhihang_uav1_mission/allow_arm: True
+ * /zhihang_uav1_mission/camera_info_timeout_sec: 60.0
+ * /zhihang_uav1_mission/clock_timeout_sec: 15.0
+ * /zhihang_uav1_mission/command_ns: /xtdrone/standard...
+ * /zhihang_uav1_mission/config_path: /home/exusiai/Des...
+ * /zhihang_uav1_mission/control_authorization: ARM_STANDARD_VTOL_1
+ * /zhihang_uav1_mission/enable_control: True
+ * /zhihang_uav1_mission/enable_fleet_interface: True
+ * /zhihang_uav1_mission/enable_flight_recording: True
+ * /zhihang_uav1_mission/extended_state_timeout_sec: 60.0
+ * /zhihang_uav1_mission/fleet_adapter_authorization: ADAPT_STANDARD_VT...
+ * /zhihang_uav1_mission/fleet_origin_clear_vertical_m: 12.0
+ * /zhihang_uav1_mission/flight_log_root: /home/exusiai/Des...
+ * /zhihang_uav1_mission/flight_manifest_allowed_root: /home/exusiai/Des...
+ * /zhihang_uav1_mission/flight_record_fsync_interval_sec: 1.0
+ * /zhihang_uav1_mission/flight_record_interval_bin_width_ms: 0.1
+ * /zhihang_uav1_mission/flight_record_interval_max_tracked_ms: 2000.0
+ * /zhihang_uav1_mission/flight_record_queue_capacity: 2048
+ * /zhihang_uav1_mission/follow_max_covariance_std_m: 5.0
+ * /zhihang_uav1_mission/follow_max_step_m: 300.0
+ * /zhihang_uav1_mission/follow_min_budget_sec: 10.0
+ * /zhihang_uav1_mission/graph_timeout_sec: 60.0
+ * /zhihang_uav1_mission/image_timeout_sec: 30.0
+ * /zhihang_uav1_mission/launch_path: /home/exusiai/Des...
+ * /zhihang_uav1_mission/max_target_step: 60.0
+ * /zhihang_uav1_mission/mission/altitude_tolerance: 0.6
+ * /zhihang_uav1_mission/mission/arm_timeout: 45.0
+ * /zhihang_uav1_mission/mission/command_retry_interval: 1.0
+ * /zhihang_uav1_mission/mission/corner_fly_through_radius: 10.0
+ * /zhihang_uav1_mission/mission/disarm_timeout: 90.0
+ * /zhihang_uav1_mission/mission/failsafe_land_delay: 60.0
+ * /zhihang_uav1_mission/mission/fly_through_radius: 25.0
+ * /zhihang_uav1_mission/mission/follow_altitude: 15.0
+ * /zhihang_uav1_mission/mission/follow_cruise_altitude: 26.0
+ * /zhihang_uav1_mission/mission/follow_descend_after_sec: 5.0
+ * /zhihang_uav1_mission/mission/follow_enabled: True
+ * /zhihang_uav1_mission/mission/follow_hold: 0.5
+ * /zhihang_uav1_mission/mission/follow_max_sec: 60.0
+ * /zhihang_uav1_mission/mission/follow_radius: 8.0
+ * /zhihang_uav1_mission/mission/follow_stale_sec: 5.0
+ * /zhihang_uav1_mission/mission/geofence_margin: 5.0
+ * /zhihang_uav1_mission/mission/landed_altitude_tolerance: 0.35
+ * /zhihang_uav1_mission/mission/landed_hold: 3.0
+ * /zhihang_uav1_mission/mission/landing_rate: 0.8
+ * /zhihang_uav1_mission/mission/landing_timeout: 240.0
+ * /zhihang_uav1_mission/mission/max_altitude: 20.0
+ * /zhihang_uav1_mission/mission/max_command_attempts: 3
+ * /zhihang_uav1_mission/mission/max_mission_radius: 60.0
+ * /zhihang_uav1_mission/mission/mode_timeout: 45.0
+ * /zhihang_uav1_mission/mission/position_tolerance: 1.0
+ * /zhihang_uav1_mission/mission/prestream_duration: 2.0
+ * /zhihang_uav1_mission/mission/progress_min_delta: 0.5
+ * /zhihang_uav1_mission/mission/progress_timeout: 60.0
+ * /zhihang_uav1_mission/mission/return_altitude: 10.0
+ * /zhihang_uav1_mission/mission/return_hold: 1.0
+ * /zhihang_uav1_mission/mission/return_timeout: 300.0
+ * /zhihang_uav1_mission/mission/takeoff_altitude: 10.0
+ * /zhihang_uav1_mission/mission/takeoff_hold: 1.0
+ * /zhihang_uav1_mission/mission/takeoff_radius: 100.0
+ * /zhihang_uav1_mission/mission/takeoff_timeout: 180.0
+ * /zhihang_uav1_mission/mission/waypoint_timeout: 120.0
+ * /zhihang_uav1_mission/mission/waypoints: [{'x': 15.0, 'y':...
+ * /zhihang_uav1_mission/mission/waypoints_relative: True
+ * /zhihang_uav1_mission/mission/yaw_tolerance: 0.35
+ * /zhihang_uav1_mission/model_path: /home/exusiai/Des...
+ * /zhihang_uav1_mission/pipeline_health_timeout_sec: 30.0
+ * /zhihang_uav1_mission/pipeline_health_topic: /team/perception/...
+ * /zhihang_uav1_mission/pipeline_ready_topic: /team/perception/...
+ * /zhihang_uav1_mission/pose_timeout_sec: 5.0
+ * /zhihang_uav1_mission/prearm_health_loss_grace_sec: 60.0
+ * /zhihang_uav1_mission/prearm_velocity_stable_sec: 2.0
+ * /zhihang_uav1_mission/prearm_velocity_timeout_sec: 1.0
+ * /zhihang_uav1_mission/prearm_velocity_xy_exit_tolerance_mps: 0.1
+ * /zhihang_uav1_mission/prearm_velocity_xy_tolerance_mps: 0.05
+ * /zhihang_uav1_mission/prearm_velocity_z_exit_tolerance_mps: 0.1
+ * /zhihang_uav1_mission/prearm_velocity_z_pose_corroborated_exit_tolerance_mps: 0.15
+ * /zhihang_uav1_mission/prearm_velocity_z_tolerance_mps: 0.03
+ * /zhihang_uav1_mission/preflight_position_exit_tolerance: 0.2
+ * /zhihang_uav1_mission/preflight_position_tolerance: 0.05
+ * /zhihang_uav1_mission/preflight_stable_sec: 4.0
+ * /zhihang_uav1_mission/preflight_yaw_tolerance: 0.2
+ * /zhihang_uav1_mission/provisional_follow_duration_sec: 20.0
+ * /zhihang_uav1_mission/provisional_follow_min_hits: 2
+ * /zhihang_uav1_mission/require_camera_info: True
+ * /zhihang_uav1_mission/require_clean_git_for_control: True
+ * /zhihang_uav1_mission/require_image: False
+ * /zhihang_uav1_mission/require_pipeline_health: True
+ * /zhihang_uav1_mission/setpoint_rate_hz: 15.0
+ * /zhihang_uav1_mission/stamp_future_tolerance_sec: 0.25
+ * /zhihang_uav1_mission/state_timeout_sec: 30.0
+ * /zhihang_uav1_mission/static_revisit_cooldown_sec: 600.0
+ * /zhihang_uav1_mission/static_revisit_duration_sec: 15.0
+ * /zhihang_uav1_mission/static_revisit_enabled: False
+ * /zhihang_uav1_mission/team_ns: /team/uav1
+ * /zhihang_uav1_mission/uav_id: 1
+ * /zhihang_uav1_mission/vehicle_ns: /standard_vtol_1
+ * /zhihang_uav1_mission/watchdog_timeout_sec: 30.0
+ * /zhihang_uav1_mission/world_from_local_topic: /team/localizatio...
+ * /zhihang_uav1_safety_watchdog/enable_watchdog: True
+ * /zhihang_uav1_safety_watchdog/heartbeat_timeout_sec: 30.0
+ * /zhihang_uav1_safety_watchdog/land_delay_sec: 60.0
+ * /zhihang_uav1_safety_watchdog/mode_call_timeout_sec: 2.0
+ * /zhihang_uav1_safety_watchdog/retry_interval_sec: 1.0
+ * /zhihang_uav1_safety_watchdog/state_timeout_sec: 60.0
+ * /zhihang_uav1_safety_watchdog/team_ns: /team/uav1
+ * /zhihang_uav1_safety_watchdog/trip_log_error: True
+ * /zhihang_uav1_safety_watchdog/uav_id: 1
+ * /zhihang_uav1_safety_watchdog/vehicle_ns: /standard_vtol_1
+ * /zhihang_uav1_safety_watchdog/watchdog_authorization: GUARD_STANDARD_VT...
+ * /zhihang_uav2_interface_probe/command_ns: /xtdrone/standard...
+ * /zhihang_uav2_interface_probe/interval_sec: 2.0
+ * /zhihang_uav2_interface_probe/team_ns: /team/uav2
+ * /zhihang_uav2_interface_probe/vehicle_ns: /standard_vtol_2
+ * /zhihang_uav2_mission/allow_arm: True
+ * /zhihang_uav2_mission/camera_info_timeout_sec: 60.0
+ * /zhihang_uav2_mission/clock_timeout_sec: 15.0
+ * /zhihang_uav2_mission/command_ns: /xtdrone/standard...
+ * /zhihang_uav2_mission/config_path: /home/exusiai/Des...
+ * /zhihang_uav2_mission/control_authorization: ARM_STANDARD_VTOL_2
+ * /zhihang_uav2_mission/enable_control: True
+ * /zhihang_uav2_mission/enable_fleet_interface: True
+ * /zhihang_uav2_mission/enable_flight_recording: True
+ * /zhihang_uav2_mission/extended_state_timeout_sec: 60.0
+ * /zhihang_uav2_mission/fleet_adapter_authorization: ADAPT_STANDARD_VT...
+ * /zhihang_uav2_mission/fleet_origin_clear_vertical_m: 12.0
+ * /zhihang_uav2_mission/flight_log_root: /home/exusiai/Des...
+ * /zhihang_uav2_mission/flight_manifest_allowed_root: /home/exusiai/Des...
+ * /zhihang_uav2_mission/flight_record_fsync_interval_sec: 1.0
+ * /zhihang_uav2_mission/flight_record_interval_bin_width_ms: 0.1
+ * /zhihang_uav2_mission/flight_record_interval_max_tracked_ms: 2000.0
+ * /zhihang_uav2_mission/flight_record_queue_capacity: 2048
+ * /zhihang_uav2_mission/follow_max_covariance_std_m: 5.0
+ * /zhihang_uav2_mission/follow_max_step_m: 300.0
+ * /zhihang_uav2_mission/follow_min_budget_sec: 10.0
+ * /zhihang_uav2_mission/graph_timeout_sec: 60.0
+ * /zhihang_uav2_mission/image_timeout_sec: 30.0
+ * /zhihang_uav2_mission/launch_path: /home/exusiai/Des...
+ * /zhihang_uav2_mission/max_target_step: 60.0
+ * /zhihang_uav2_mission/mission/altitude_tolerance: 0.6
+ * /zhihang_uav2_mission/mission/arm_timeout: 45.0
+ * /zhihang_uav2_mission/mission/command_retry_interval: 1.0
+ * /zhihang_uav2_mission/mission/corner_fly_through_radius: 10.0
+ * /zhihang_uav2_mission/mission/disarm_timeout: 90.0
+ * /zhihang_uav2_mission/mission/failsafe_land_delay: 60.0
+ * /zhihang_uav2_mission/mission/fly_through_radius: 25.0
+ * /zhihang_uav2_mission/mission/follow_altitude: 15.0
+ * /zhihang_uav2_mission/mission/follow_cruise_altitude: 26.0
+ * /zhihang_uav2_mission/mission/follow_descend_after_sec: 5.0
+ * /zhihang_uav2_mission/mission/follow_enabled: True
+ * /zhihang_uav2_mission/mission/follow_hold: 0.5
+ * /zhihang_uav2_mission/mission/follow_max_sec: 60.0
+ * /zhihang_uav2_mission/mission/follow_radius: 8.0
+ * /zhihang_uav2_mission/mission/follow_stale_sec: 5.0
+ * /zhihang_uav2_mission/mission/geofence_margin: 5.0
+ * /zhihang_uav2_mission/mission/landed_altitude_tolerance: 0.35
+ * /zhihang_uav2_mission/mission/landed_hold: 3.0
+ * /zhihang_uav2_mission/mission/landing_rate: 0.8
+ * /zhihang_uav2_mission/mission/landing_timeout: 240.0
+ * /zhihang_uav2_mission/mission/max_altitude: 20.0
+ * /zhihang_uav2_mission/mission/max_command_attempts: 3
+ * /zhihang_uav2_mission/mission/max_mission_radius: 60.0
+ * /zhihang_uav2_mission/mission/mode_timeout: 45.0
+ * /zhihang_uav2_mission/mission/position_tolerance: 1.0
+ * /zhihang_uav2_mission/mission/prestream_duration: 2.0
+ * /zhihang_uav2_mission/mission/progress_min_delta: 0.5
+ * /zhihang_uav2_mission/mission/progress_timeout: 60.0
+ * /zhihang_uav2_mission/mission/return_altitude: 10.0
+ * /zhihang_uav2_mission/mission/return_hold: 1.0
+ * /zhihang_uav2_mission/mission/return_timeout: 300.0
+ * /zhihang_uav2_mission/mission/takeoff_altitude: 10.0
+ * /zhihang_uav2_mission/mission/takeoff_hold: 1.0
+ * /zhihang_uav2_mission/mission/takeoff_radius: 100.0
+ * /zhihang_uav2_mission/mission/takeoff_timeout: 180.0
+ * /zhihang_uav2_mission/mission/waypoint_timeout: 120.0
+ * /zhihang_uav2_mission/mission/waypoints: [{'x': 15.0, 'y':...
+ * /zhihang_uav2_mission/mission/waypoints_relative: True
+ * /zhihang_uav2_mission/mission/yaw_tolerance: 0.35
+ * /zhihang_uav2_mission/model_path: /home/exusiai/Des...
+ * /zhihang_uav2_mission/pipeline_health_timeout_sec: 30.0
+ * /zhihang_uav2_mission/pipeline_health_topic: /team/perception/...
+ * /zhihang_uav2_mission/pipeline_ready_topic: /team/perception/...
+ * /zhihang_uav2_mission/pose_timeout_sec: 5.0
+ * /zhihang_uav2_mission/prearm_health_loss_grace_sec: 60.0
+ * /zhihang_uav2_mission/prearm_velocity_stable_sec: 2.0
+ * /zhihang_uav2_mission/prearm_velocity_timeout_sec: 1.0
+ * /zhihang_uav2_mission/prearm_velocity_xy_exit_tolerance_mps: 0.1
+ * /zhihang_uav2_mission/prearm_velocity_xy_tolerance_mps: 0.05
+ * /zhihang_uav2_mission/prearm_velocity_z_exit_tolerance_mps: 0.1
+ * /zhihang_uav2_mission/prearm_velocity_z_pose_corroborated_exit_tolerance_mps: 0.15
+ * /zhihang_uav2_mission/prearm_velocity_z_tolerance_mps: 0.03
+ * /zhihang_uav2_mission/preflight_position_exit_tolerance: 0.2
+ * /zhihang_uav2_mission/preflight_position_tolerance: 0.05
+ * /zhihang_uav2_mission/preflight_stable_sec: 4.0
+ * /zhihang_uav2_mission/preflight_yaw_tolerance: 0.2
+ * /zhihang_uav2_mission/provisional_follow_duration_sec: 20.0
+ * /zhihang_uav2_mission/provisional_follow_min_hits: 2
+ * /zhihang_uav2_mission/require_camera_info: True
+ * /zhihang_uav2_mission/require_clean_git_for_control: True
+ * /zhihang_uav2_mission/require_image: False
+ * /zhihang_uav2_mission/require_pipeline_health: True
+ * /zhihang_uav2_mission/setpoint_rate_hz: 15.0
+ * /zhihang_uav2_mission/stamp_future_tolerance_sec: 0.25
+ * /zhihang_uav2_mission/state_timeout_sec: 30.0
+ * /zhihang_uav2_mission/static_revisit_cooldown_sec: 600.0
+ * /zhihang_uav2_mission/static_revisit_duration_sec: 15.0
+ * /zhihang_uav2_mission/static_revisit_enabled: False
+ * /zhihang_uav2_mission/team_ns: /team/uav2
+ * /zhihang_uav2_mission/uav_id: 2
+ * /zhihang_uav2_mission/vehicle_ns: /standard_vtol_2
+ * /zhihang_uav2_mission/watchdog_timeout_sec: 30.0
+ * /zhihang_uav2_mission/world_from_local_topic: /team/localizatio...
+ * /zhihang_uav2_safety_watchdog/enable_watchdog: True
+ * /zhihang_uav2_safety_watchdog/heartbeat_timeout_sec: 30.0
+ * /zhihang_uav2_safety_watchdog/land_delay_sec: 60.0
+ * /zhihang_uav2_safety_watchdog/mode_call_timeout_sec: 2.0
+ * /zhihang_uav2_safety_watchdog/retry_interval_sec: 1.0
+ * /zhihang_uav2_safety_watchdog/state_timeout_sec: 60.0
+ * /zhihang_uav2_safety_watchdog/team_ns: /team/uav2
+ * /zhihang_uav2_safety_watchdog/trip_log_error: True
+ * /zhihang_uav2_safety_watchdog/uav_id: 2
+ * /zhihang_uav2_safety_watchdog/vehicle_ns: /standard_vtol_2
+ * /zhihang_uav2_safety_watchdog/watchdog_authorization: GUARD_STANDARD_VT...
+
+NODES
+  /
+    remote_perception_runtime (zhihang_perception_runtime/remote_perception_runtime_node.py)
+    target_fusion_three_uav (zhihang_target_fusion/target_fusion_node.py)
+    target_localizer_uav0 (zhihang_target_fusion/target_localizer_node.py)
+    target_localizer_uav1 (zhihang_target_fusion/target_localizer_node.py)
+    target_localizer_uav2 (zhihang_target_fusion/target_localizer_node.py)
+    zhihang_fleet_control (zhihang_fleet_manager/fleet_control_node.py)
+    zhihang_pipeline_health_uav0 (zhihang_single_uav/pipeline_health_node.py)
+    zhihang_pipeline_health_uav1 (zhihang_single_uav/pipeline_health_node.py)
+    zhihang_pipeline_health_uav2 (zhihang_single_uav/pipeline_health_node.py)
+    zhihang_score_adapter (zhihang_score_adapter/score_adapter_node.py)
+    zhihang_uav0_interface_probe (zhihang_single_uav/interface_probe_node.py)
+    zhihang_uav0_mission (zhihang_single_uav/single_uav_mission_node.py)
+    zhihang_uav0_safety_watchdog (zhihang_single_uav/safety_watchdog_node.py)
+    zhihang_uav1_interface_probe (zhihang_single_uav/interface_probe_node.py)
+    zhihang_uav1_mission (zhihang_single_uav/single_uav_mission_node.py)
+    zhihang_uav1_safety_watchdog (zhihang_single_uav/safety_watchdog_node.py)
+    zhihang_uav2_interface_probe (zhihang_single_uav/interface_probe_node.py)
+    zhihang_uav2_mission (zhihang_single_uav/single_uav_mission_node.py)
+    zhihang_uav2_safety_watchdog (zhihang_single_uav/safety_watchdog_node.py)
+INFO: cannot create a symlink to latest log directory: [Errno 17] File exists: '/home/exusiai/Desktop/zhihang_team_ws/output/p2_campaigns/20260815T120025Z/ros_home/log/ed6ae2d4-98a0-11f1-b6f8-8fd20b69a2c9' -> '/home/exusiai/Desktop/zhihang_team_ws/output/p2_campaigns/20260815T120025Z/ros_home/log/latest'
+INFO: cannot create a symlink to latest log directory: [Errno 17] File exists: '/home/exusiai/Desktop/zhihang_team_ws/output/p2_campaigns/20260815T120025Z/ros_home/log/ed6ae2d4-98a0-11f1-b6f8-8fd20b69a2c9' -> '/home/exusiai/Desktop/zhihang_team_ws/output/p2_campaigns/20260815T120025Z/ros_home/log/latest'
+[INFO] [1786795291.049658, 1142.545000]: Single-UAV interface contract is ready
+[INFO] [1786795321.476068, 1153.033000]: Single-UAV interface contract is ready
+[INFO] [1786795351.959785, 1163.076000]: Single-UAV interface contract is ready
+[INFO] [1786795384.441845, 1173.465000]: Single-UAV interface contract is ready
+[INFO] [1786795414.869843, 1183.734000]: Single-UAV interface contract is ready
+[INFO] [1786795447.355293, 1194.078000]: Single-UAV interface contract is ready
+[INFO] [1786795479.850863, 1204.638000]: Single-UAV interface contract is ready
+[INFO] [1786795512.345425, 1215.053000]: Single-UAV interface contract is ready
+[INFO] [1786795544.845527, 1225.133000]: Single-UAV interface contract is ready
+[INFO] [1786795579.349915, 1235.631000]: Single-UAV interface contract is ready
+[INFO] [1786795611.845863, 1245.688000]: Single-UAV interface contract is ready
+[INFO] [1786795646.347312, 1255.816000]: Single-UAV interface contract is ready
+[INFO] [1786795680.864546, 1266.240000]: Single-UAV interface contract is ready
+[INFO] [1786795713.349655, 1276.559000]: Single-UAV interface contract is ready
+[INFO] [1786795745.836675, 1286.865000]: Single-UAV interface contract is ready
+[INFO] [1786795780.341920, 1297.328000]: Single-UAV interface contract is ready
+[INFO] [1786795814.856965, 1307.894000]: Single-UAV interface contract is ready
+[INFO] [1786795847.350971, 1318.619000]: Single-UAV interface contract is ready
+[INFO] [1786795877.859713, 1328.763000]: Single-UAV interface contract is ready
+[INFO] [1786795910.373277, 1339.187000]: Single-UAV interface contract is ready
+[INFO] [1786795942.819704, 1349.569000]: Single-UAV interface contract is ready
+[INFO] [1786795975.295066, 1359.997000]: Single-UAV interface contract is ready
+[INFO] [1786796007.820812, 1370.414000]: Single-UAV interface contract is ready
+[INFO] [1786796040.280668, 1380.517000]: Single-UAV interface contract is ready
+[INFO] [1786796072.750714, 1391.204000]: Single-UAV interface contract is ready
+[INFO] [1786796103.181660, 1401.414000]: Single-UAV interface contract is ready
+[INFO] [1786796137.695743, 1412.109000]: Single-UAV interface contract is ready
+[INFO] [1786796168.157455, 1422.421000]: Single-UAV interface contract is ready
+[INFO] [1786796200.641785, 1432.945000]: Single-UAV interface contract is ready
+[INFO] [1786796233.109868, 1443.030000]: Single-UAV interface contract is ready
+[INFO] [1786796265.608251, 1453.101000]: Single-UAV interface contract is ready
+[INFO] [1786796294.033594, 1463.206000]: Single-UAV interface contract is ready
+[INFO] [1786796326.540224, 1473.717000]: Single-UAV interface contract is ready
+[INFO] [1786796359.038115, 1483.980000]: Single-UAV interface contract is ready
+[INFO] [1786796391.536782, 1494.371000]: Single-UAV interface contract is ready
+[INFO] [1786796422.005563, 1504.525000]: Single-UAV interface contract is ready
+[INFO] [1786796456.510600, 1514.871000]: Single-UAV interface contract is ready
+[INFO] [1786796489.019995, 1525.220000]: Single-UAV interface contract is ready
+[INFO] [1786796521.501947, 1535.330000]: Single-UAV interface contract is ready
+[INFO] [1786796556.026326, 1545.679000]: Single-UAV interface contract is ready
+[INFO] [1786796590.518854, 1556.183000]: Single-UAV interface contract is ready
+[INFO] [1786796621.009243, 1566.438000]: Single-UAV interface contract is ready
+[INFO] [1786796655.535343, 1576.993000]: Single-UAV interface contract is ready
+[INFO] [1786796686.004964, 1587.002000]: Single-UAV interface contract is ready
+[INFO] [1786796716.451159, 1597.096000]: Single-UAV interface contract is ready
+[INFO] [1786796748.947593, 1607.433000]: Single-UAV interface contract is ready
+[INFO] [1786796781.436865, 1617.619000]: Single-UAV interface contract is ready
+[INFO] [1786796815.950213, 1628.037000]: Single-UAV interface contract is ready
+[INFO] [1786796848.441906, 1638.753000]: Single-UAV interface contract is ready
+[INFO] [1786796878.929989, 1649.066000]: Single-UAV interface contract is ready
+[INFO] [1786796909.421680, 1659.423000]: Single-UAV interface contract is ready
+[INFO] [1786796941.888113, 1669.685000]: Single-UAV interface contract is ready
+[INFO] [1786796972.339854, 1679.896000]: Single-UAV interface contract is ready
+[INFO] [1786797002.805709, 1690.168000]: Single-UAV interface contract is ready
+[INFO] [1786797033.293714, 1700.338000]: Single-UAV interface contract is ready
+[INFO] [1786797065.771824, 1710.767000]: Single-UAV interface contract is ready
+[INFO] [1786797098.259677, 1721.052000]: Single-UAV interface contract is ready
+[INFO] [1786797130.740027, 1731.620000]: Single-UAV interface contract is ready
+[INFO] [1786797163.241076, 1741.854000]: Single-UAV interface contract is ready
+[INFO] [1786797193.681795, 1752.309000]: Single-UAV interface contract is ready
+[INFO] [1786797226.198977, 1762.620000]: Single-UAV interface contract is ready
+[INFO] [1786797260.700657, 1772.752000]: Single-UAV interface contract is ready
+[INFO] [1786797293.179982, 1783.028000]: Single-UAV interface contract is ready
+[INFO] [1786797325.674389, 1793.261000]: Single-UAV interface contract is ready
+[INFO] [1786797358.163119, 1803.734000]: Single-UAV interface contract is ready
+[INFO] [1786797392.673505, 1814.213000]: Single-UAV interface contract is ready
+[INFO] [1786797427.174244, 1824.611000]: Single-UAV interface contract is ready
+[INFO] [1786797459.640603, 1835.307000]: Single-UAV interface contract is ready
+[INFO] [1786797490.100770, 1845.571000]: Single-UAV interface contract is ready
+[INFO] [1786797524.620712, 1855.842000]: Single-UAV interface contract is ready
+[INFO] [1786797559.144678, 1866.153000]: Single-UAV interface contract is ready
+[INFO] [1786797593.693842, 1876.567000]: Single-UAV interface contract is ready
+[INFO] [1786797626.213259, 1886.726000]: Single-UAV interface contract is ready
+[INFO] [1786797656.683995, 1896.765000]: Single-UAV interface contract is ready
+[INFO] [1786797687.140084, 1906.847000]: Single-UAV interface contract is ready
+[INFO] [1786797719.620944, 1916.984000]: Single-UAV interface contract is ready
+[INFO] [1786797750.060843, 1927.342000]: Single-UAV interface contract is ready
+[INFO] [1786797780.513233, 1937.375000]: Single-UAV interface contract is ready
+[INFO] [1786797810.966226, 1947.387000]: Single-UAV interface contract is ready
+[INFO] [1786797845.459480, 1957.822000]: Single-UAV interface contract is ready
+[INFO] [1786797877.960270, 1968.296000]: Single-UAV interface contract is ready
+[INFO] [1786797910.436716, 1978.770000]: Single-UAV interface contract is ready
+[INFO] [1786797942.922891, 1988.866000]: Single-UAV interface contract is ready
+[INFO] [1786797975.452975, 1999.343000]: Single-UAV interface contract is ready
+[INFO] [1786798005.895587, 2009.476000]: Single-UAV interface contract is ready
+[INFO] [1786798040.437204, 2020.114000]: Single-UAV interface contract is ready
+[INFO] [1786798072.922849, 2030.295000]: Single-UAV interface contract is ready
+[INFO] [1786798105.422678, 2040.758000]: Single-UAV interface contract is ready
+[INFO] [1786798137.895043, 2050.919000]: Single-UAV interface contract is ready
+[INFO] [1786798170.395755, 2060.925000]: Single-UAV interface contract is ready
+[INFO] [1786798202.900722, 2071.356000]: Single-UAV interface contract is ready
+[INFO] [1786798235.381949, 2081.776000]: Single-UAV interface contract is ready
+[INFO] [1786798269.912543, 2092.323000]: Single-UAV interface contract is ready
+[INFO] [1786798302.387496, 2102.675000]: Single-UAV interface contract is ready
+[INFO] [1786798336.899090, 2113.431000]: Single-UAV interface contract is ready
+[INFO] [1786798367.389324, 2123.873000]: Single-UAV interface contract is ready
+[INFO] [1786798401.915957, 2134.102000]: Single-UAV interface contract is ready
+[INFO] [1786798436.467689, 2144.226000]: Single-UAV interface contract is ready
+[INFO] [1786798468.984371, 2154.615000]: Single-UAV interface contract is ready
+[INFO] [1786798501.478460, 2164.985000]: Single-UAV interface contract is ready
+[INFO] [1786798535.989079, 2175.029000]: Single-UAV interface contract is ready
+[INFO] [1786798568.468904, 2185.470000]: Single-UAV interface contract is ready
+[INFO] [1786795291.299553, 1142.613000]: Single-UAV interface contract is ready
+[INFO] [1786795321.776130, 1153.180000]: Single-UAV interface contract is ready
+[INFO] [1786795354.264107, 1163.878000]: Single-UAV interface contract is ready
+[INFO] [1786795386.748091, 1174.140000]: Single-UAV interface contract is ready
+[INFO] [1786795417.222532, 1184.536000]: Single-UAV interface contract is ready
+[INFO] [1786795449.739560, 1194.874000]: Single-UAV interface contract is ready
+[INFO] [1786795482.196088, 1205.410000]: Single-UAV interface contract is ready
+[INFO] [1786795514.686692, 1215.806000]: Single-UAV interface contract is ready
+[INFO] [1786795549.209008, 1226.296000]: Single-UAV interface contract is ready
+[INFO] [1786795581.707314, 1236.437000]: Single-UAV interface contract is ready
+[INFO] [1786795616.251950, 1246.850000]: Single-UAV interface contract is ready
+[INFO] [1786795650.799799, 1257.137000]: Single-UAV interface contract is ready
+[INFO] [1786795685.319442, 1267.708000]: Single-UAV interface contract is ready
+[INFO] [1786795717.819481, 1278.010000]: Single-UAV interface contract is ready
+[INFO] [1786795750.349489, 1288.313000]: Single-UAV interface contract is ready
+[INFO] [1786795784.867173, 1298.680000]: Single-UAV interface contract is ready
+[INFO] [1786795817.376724, 1308.898000]: Single-UAV interface contract is ready
+[INFO] [1786795849.895149, 1319.569000]: Single-UAV interface contract is ready
+[INFO] [1786795882.416118, 1330.150000]: Single-UAV interface contract is ready
+[INFO] [1786795914.937006, 1340.618000]: Single-UAV interface contract is ready
+[INFO] [1786795947.411850, 1350.987000]: Single-UAV interface contract is ready
+[INFO] [1786795979.902606, 1361.499000]: Single-UAV interface contract is ready
+[INFO] [1786796012.414165, 1371.809000]: Single-UAV interface contract is ready
+[INFO] [1786796044.924632, 1381.942000]: Single-UAV interface contract is ready
+[INFO] [1786796075.395836, 1392.013000]: Single-UAV interface contract is ready
+[INFO] [1786796105.901947, 1402.158000]: Single-UAV interface contract is ready
+[INFO] [1786796138.402824, 1412.317000]: Single-UAV interface contract is ready
+[INFO] [1786796168.907268, 1422.658000]: Single-UAV interface contract is ready
+[INFO] [1786796201.417158, 1433.132000]: Single-UAV interface contract is ready
+[INFO] [1786796233.931468, 1443.305000]: Single-UAV interface contract is ready
+[INFO] [1786796266.499796, 1453.455000]: Single-UAV interface contract is ready
+[INFO] [1786796294.931479, 1463.497000]: Single-UAV interface contract is ready
+[INFO] [1786796327.402848, 1473.998000]: Single-UAV interface contract is ready
+[INFO] [1786796359.890957, 1484.219000]: Single-UAV interface contract is ready
+[INFO] [1786796392.379529, 1494.669000]: Single-UAV interface contract is ready
+[INFO] [1786796422.843128, 1504.756000]: Single-UAV interface contract is ready
+[INFO] [1786796457.376673, 1515.146000]: Single-UAV interface contract is ready
+[INFO] [1786796489.860894, 1525.484000]: Single-UAV interface contract is ready
+[INFO] [1786796522.354671, 1535.612000]: Single-UAV interface contract is ready
+[INFO] [1786796556.924973, 1545.941000]: Single-UAV interface contract is ready
+[INFO] [1786796591.481653, 1556.530000]: Single-UAV interface contract is ready
+[INFO] [1786796621.935689, 1566.806000]: Single-UAV interface contract is ready
+[INFO] [1786796656.413928, 1577.291000]: Single-UAV interface contract is ready
+[INFO] [1786796688.899069, 1587.975000]: Single-UAV interface contract is ready
+[INFO] [1786796721.411012, 1598.529000]: Single-UAV interface contract is ready
+[INFO] [1786796753.888704, 1609.001000]: Single-UAV interface contract is ready
+[INFO] [1786796786.354931, 1619.050000]: Single-UAV interface contract is ready
+[INFO] [1786796818.862075, 1629.136000]: Single-UAV interface contract is ready
+[INFO] [1786796851.409786, 1639.720000]: Single-UAV interface contract is ready
+[INFO] [1786796881.910995, 1650.047000]: Single-UAV interface contract is ready
+[INFO] [1786796912.367332, 1660.285000]: Single-UAV interface contract is ready
+[INFO] [1786796944.848092, 1670.613000]: Single-UAV interface contract is ready
+[INFO] [1786796975.334000, 1680.976000]: Single-UAV interface contract is ready
+[INFO] [1786797005.781204, 1691.270000]: Single-UAV interface contract is ready
+[INFO] [1786797036.240896, 1701.274000]: Single-UAV interface contract is ready
+[INFO] [1786797068.708458, 1711.646000]: Single-UAV interface contract is ready
+[INFO] [1786797101.229737, 1721.895000]: Single-UAV interface contract is ready
+[INFO] [1786797131.671702, 1731.908000]: Single-UAV interface contract is ready
+[INFO] [1786797164.167046, 1742.096000]: Single-UAV interface contract is ready
+[INFO] [1786797194.644870, 1752.674000]: Single-UAV interface contract is ready
+[INFO] [1786797227.137101, 1762.890000]: Single-UAV interface contract is ready
+[INFO] [1786797261.688807, 1773.147000]: Single-UAV interface contract is ready
+[INFO] [1786797294.224341, 1783.373000]: Single-UAV interface contract is ready
+[INFO] [1786797326.714935, 1793.616000]: Single-UAV interface contract is ready
+[INFO] [1786797359.239410, 1804.057000]: Single-UAV interface contract is ready
+[INFO] [1786797393.779461, 1814.575000]: Single-UAV interface contract is ready
+[INFO] [1786797428.293447, 1825.024000]: Single-UAV interface contract is ready
+[INFO] [1786797458.779278, 1835.036000]: Single-UAV interface contract is ready
+[INFO] [1786797489.308425, 1845.300000]: Single-UAV interface contract is ready
+[INFO] [1786797523.887063, 1855.627000]: Single-UAV interface contract is ready
+[INFO] [1786797558.427963, 1865.924000]: Single-UAV interface contract is ready
+[INFO] [1786797592.966716, 1876.297000]: Single-UAV interface contract is ready
+[INFO] [1786797625.464214, 1886.507000]: Single-UAV interface contract is ready
+[INFO] [1786797657.934169, 1897.089000]: Single-UAV interface contract is ready
+[INFO] [1786797688.417554, 1907.102000]: Single-UAV interface contract is ready
+[INFO] [1786797720.916209, 1917.386000]: Single-UAV interface contract is ready
+[INFO] [1786797751.387194, 1927.829000]: Single-UAV interface contract is ready
+[INFO] [1786797783.890527, 1938.595000]: Single-UAV interface contract is ready
+[INFO] [1786797816.372802, 1949.102000]: Single-UAV interface contract is ready
+[INFO] [1786797850.895539, 1959.717000]: Single-UAV interface contract is ready
+[INFO] [1786797883.404539, 1970.175000]: Single-UAV interface contract is ready
+[INFO] [1786797915.948934, 1980.444000]: Single-UAV interface contract is ready
+[INFO] [1786797948.438832, 1990.716000]: Single-UAV interface contract is ready
+[INFO] [1786797980.975935, 2001.170000]: Single-UAV interface contract is ready
+[INFO] [1786798013.474051, 2011.734000]: Single-UAV interface contract is ready
+[INFO] [1786798045.977394, 2021.769000]: Single-UAV interface contract is ready
+[INFO] [1786798078.443039, 2031.884000]: Single-UAV interface contract is ready
+[INFO] [1786798108.897429, 2041.923000]: Single-UAV interface contract is ready
+[INFO] [1786798141.376169, 2052.128000]: Single-UAV interface contract is ready
+[INFO] [1786798175.895746, 2062.607000]: Single-UAV interface contract is ready
+[INFO] [1786798208.423895, 2073.068000]: Single-UAV interface contract is ready
+[INFO] [1786798240.931092, 2083.525000]: Single-UAV interface contract is ready
+[INFO] [1786798275.432751, 2094.054000]: Single-UAV interface contract is ready
+[INFO] [1786798307.953557, 2104.564000]: Single-UAV interface contract is ready
+[INFO] [1786798342.523026, 2115.263000]: Single-UAV interface contract is ready
+[INFO] [1786798373.011396, 2125.565000]: Single-UAV interface contract is ready
+[INFO] [1786798407.608496, 2135.854000]: Single-UAV interface contract is ready
+[INFO] [1786798442.210418, 2146.140000]: Single-UAV interface contract is ready
+[INFO] [1786798474.702014, 2156.512000]: Single-UAV interface contract is ready
+[INFO] [1786798507.227393, 2166.720000]: Single-UAV interface contract is ready
+[INFO] [1786798541.772399, 2176.737000]: Single-UAV interface contract is ready
+[INFO] [1786798574.272763, 2187.533000]: Single-UAV interface contract is ready
+[INFO] [1786795291.527196, 1142.682000]: Single-UAV interface contract is ready
+[INFO] [1786795321.930665, 1153.257000]: Single-UAV interface contract is ready
+[INFO] [1786795354.426194, 1163.904000]: Single-UAV interface contract is ready
+[INFO] [1786795386.910763, 1174.173000]: Single-UAV interface contract is ready
+[INFO] [1786795417.344241, 1184.556000]: Single-UAV interface contract is ready
+[INFO] [1786795449.815341, 1194.908000]: Single-UAV interface contract is ready
+[INFO] [1786795482.320112, 1205.438000]: Single-UAV interface contract is ready
+[INFO] [1786795514.827637, 1215.823000]: Single-UAV interface contract is ready
+[INFO] [1786795549.356656, 1226.364000]: Single-UAV interface contract is ready
+[INFO] [1786795581.861653, 1236.459000]: Single-UAV interface contract is ready
+[INFO] [1786795616.380868, 1246.893000]: Single-UAV interface contract is ready
+[INFO] [1786795650.901874, 1257.180000]: Single-UAV interface contract is ready
+[INFO] [1786795685.426566, 1267.765000]: Single-UAV interface contract is ready
+[INFO] [1786795717.950486, 1278.076000]: Single-UAV interface contract is ready
+[INFO] [1786795750.465879, 1288.367000]: Single-UAV interface contract is ready
+[INFO] [1786795785.004447, 1298.709000]: Single-UAV interface contract is ready
+[INFO] [1786795817.488029, 1308.901000]: Single-UAV interface contract is ready
+[INFO] [1786795849.971868, 1319.578000]: Single-UAV interface contract is ready
+[INFO] [1786795882.477750, 1330.182000]: Single-UAV interface contract is ready
+[INFO] [1786795914.980748, 1340.628000]: Single-UAV interface contract is ready
+[INFO] [1786795947.423112, 1350.987000]: Single-UAV interface contract is ready
+[INFO] [1786795979.925837, 1361.507000]: Single-UAV interface contract is ready
+[INFO] [1786796012.439775, 1371.820000]: Single-UAV interface contract is ready
+[INFO] [1786796044.947861, 1381.952000]: Single-UAV interface contract is ready
+[INFO] [1786796075.403277, 1392.013000]: Single-UAV interface contract is ready
+[INFO] [1786796105.890954, 1402.153000]: Single-UAV interface contract is ready
+[INFO] [1786796138.384956, 1412.317000]: Single-UAV interface contract is ready
+[INFO] [1786796168.906860, 1422.658000]: Single-UAV interface contract is ready
+[INFO] [1786796201.436646, 1433.137000]: Single-UAV interface contract is ready
+[INFO] [1786796233.958170, 1443.305000]: Single-UAV interface contract is ready
+[INFO] [1786796266.510318, 1453.455000]: Single-UAV interface contract is ready
+[INFO] [1786796294.973199, 1463.516000]: Single-UAV interface contract is ready
+[INFO] [1786796327.479923, 1473.998000]: Single-UAV interface contract is ready
+[INFO] [1786796359.984652, 1484.236000]: Single-UAV interface contract is ready
+[INFO] [1786796392.465786, 1494.674000]: Single-UAV interface contract is ready
+[INFO] [1786796422.933832, 1504.768000]: Single-UAV interface contract is ready
+[INFO] [1786796457.456321, 1515.157000]: Single-UAV interface contract is ready
+[INFO] [1786796489.932545, 1525.517000]: Single-UAV interface contract is ready
+[INFO] [1786796522.443638, 1535.651000]: Single-UAV interface contract is ready
+[INFO] [1786796556.969332, 1545.958000]: Single-UAV interface contract is ready
+[INFO] [1786796591.493937, 1556.530000]: Single-UAV interface contract is ready
+[INFO] [1786796621.960539, 1566.807000]: Single-UAV interface contract is ready
+[INFO] [1786796656.457408, 1577.295000]: Single-UAV interface contract is ready
+[INFO] [1786796686.931440, 1587.299000]: Single-UAV interface contract is ready
+[INFO] [1786796717.391507, 1597.444000]: Single-UAV interface contract is ready
+[INFO] [1786796749.863221, 1607.745000]: Single-UAV interface contract is ready
+[INFO] [1786796782.344729, 1617.818000]: Single-UAV interface contract is ready
+[INFO] [1786796816.860956, 1628.431000]: Single-UAV interface contract is ready
+[INFO] [1786796849.376290, 1639.081000]: Single-UAV interface contract is ready
+[INFO] [1786796879.889268, 1649.311000]: Single-UAV interface contract is ready
+[INFO] [1786796910.354560, 1659.685000]: Single-UAV interface contract is ready
+[INFO] [1786796942.874226, 1670.017000]: Single-UAV interface contract is ready
+[INFO] [1786796973.328415, 1680.261000]: Single-UAV interface contract is ready
+[INFO] [1786797003.794216, 1690.506000]: Single-UAV interface contract is ready
+[INFO] [1786797034.257882, 1700.702000]: Single-UAV interface contract is ready
+[INFO] [1786797066.705957, 1711.042000]: Single-UAV interface contract is ready
+[INFO] [1786797099.258655, 1721.378000]: Single-UAV interface contract is ready
+[INFO] [1786797131.736885, 1731.918000]: Single-UAV interface contract is ready
+[INFO] [1786797164.252301, 1742.132000]: Single-UAV interface contract is ready
+[INFO] [1786797194.693644, 1752.689000]: Single-UAV interface contract is ready
+[INFO] [1786797227.219333, 1762.930000]: Single-UAV interface contract is ready
+[INFO] [1786797261.748358, 1773.159000]: Single-UAV interface contract is ready
+[INFO] [1786797294.236948, 1783.372000]: Single-UAV interface contract is ready
+[INFO] [1786797326.756294, 1793.625000]: Single-UAV interface contract is ready
+[INFO] [1786797359.248641, 1804.055000]: Single-UAV interface contract is ready
+[INFO] [1786797393.821210, 1814.578000]: Single-UAV interface contract is ready
+[INFO] [1786797428.344867, 1825.047000]: Single-UAV interface contract is ready
+[INFO] [1786797460.833675, 1835.734000]: Single-UAV interface contract is ready
+[INFO] [1786797491.318459, 1845.974000]: Single-UAV interface contract is ready
+[INFO] [1786797525.925865, 1856.205000]: Single-UAV interface contract is ready
+[INFO] [1786797560.494834, 1866.591000]: Single-UAV interface contract is ready
+[INFO] [1786797595.042496, 1877.122000]: Single-UAV interface contract is ready
+[INFO] [1786797627.579461, 1887.192000]: Single-UAV interface contract is ready
+[INFO] [1786797660.053538, 1897.864000]: Single-UAV interface contract is ready
+[INFO] [1786797692.534607, 1908.507000]: Single-UAV interface contract is ready
+[INFO] [1786797725.027776, 1918.744000]: Single-UAV interface contract is ready
+[INFO] [1786797755.518815, 1929.246000]: Single-UAV interface contract is ready
+[INFO] [1786797788.026681, 1939.689000]: Single-UAV interface contract is ready
+[INFO] [1786797818.494863, 1949.711000]: Single-UAV interface contract is ready
+[INFO] [1786797850.997877, 1959.760000]: Single-UAV interface contract is ready
+[INFO] [1786797883.480317, 1970.191000]: Single-UAV interface contract is ready
+[INFO] [1786797916.013397, 1980.451000]: Single-UAV interface contract is ready
+[INFO] [1786797948.539129, 1990.760000]: Single-UAV interface contract is ready
+[INFO] [1786797981.027907, 2001.192000]: Single-UAV interface contract is ready
+[INFO] [1786798013.534255, 2011.752000]: Single-UAV interface contract is ready
+[INFO] [1786798046.060149, 2021.799000]: Single-UAV interface contract is ready
+[INFO] [1786798078.521916, 2031.921000]: Single-UAV interface contract is ready
+[INFO] [1786798108.979985, 2041.964000]: Single-UAV interface contract is ready
+[INFO] [1786798141.455145, 2052.128000]: Single-UAV interface contract is ready
+[INFO] [1786798175.984119, 2062.617000]: Single-UAV interface contract is ready
+[INFO] [1786798208.465391, 2073.086000]: Single-UAV interface contract is ready
+[INFO] [1786798240.947997, 2083.533000]: Single-UAV interface contract is ready
+[INFO] [1786798275.461523, 2094.054000]: Single-UAV interface contract is ready
+[INFO] [1786798307.957261, 2104.565000]: Single-UAV interface contract is ready
+[INFO] [1786798342.497196, 2115.255000]: Single-UAV interface contract is ready
+[INFO] [1786798373.012997, 2125.566000]: Single-UAV interface contract is ready
+[INFO] [1786798407.603862, 2135.847000]: Single-UAV interface contract is ready
+[INFO] [1786798442.205171, 2146.139000]: Single-UAV interface contract is ready
+[INFO] [1786798474.671578, 2156.512000]: Single-UAV interface contract is ready
+[INFO] [1786798507.190799, 2166.720000]: Single-UAV interface contract is ready
+[INFO] [1786798541.744959, 2176.733000]: Single-UAV interface contract is ready
+[INFO] [1786798574.293179, 2187.533000]: Single-UAV interface contract is ready
+[WARN] [1786801714.412148, 3194.269000]: score completion fallback used: dynamic suv_camo filled from localized weak candidates
+[INFO] [1786795291.661485, 1142.729000]: score adapter ready: official_publish=True completion_fallback=True
+[INFO] [1786798604.744656, 2197.958000]: Single-UAV interface contract is ready
+[INFO] [1786798637.241637, 2207.991000]: Single-UAV interface contract is ready
+[INFO] [1786798669.746101, 2218.552000]: Single-UAV interface contract is ready
+[INFO] [1786798702.264916, 2228.842000]: Single-UAV interface contract is ready
+[INFO] [1786798734.758886, 2239.204000]: Single-UAV interface contract is ready
+[INFO] [1786798767.272373, 2249.377000]: Single-UAV interface contract is ready
+[INFO] [1786798799.738511, 2259.899000]: Single-UAV interface contract is ready
+[INFO] [1786798832.241191, 2270.421000]: Single-UAV interface contract is ready
+[INFO] [1786798862.708267, 2280.710000]: Single-UAV interface contract is ready
+[INFO] [1786798895.172862, 2290.930000]: Single-UAV interface contract is ready
+[INFO] [1786798927.670921, 2300.986000]: Single-UAV interface contract is ready
+[INFO] [1786798960.153078, 2311.570000]: Single-UAV interface contract is ready
+[INFO] [1786798992.680005, 2322.112000]: Single-UAV interface contract is ready
+[INFO] [1786799025.212069, 2332.271000]: Single-UAV interface contract is ready
+[INFO] [1786799057.751354, 2342.845000]: Single-UAV interface contract is ready
+[INFO] [1786799088.208038, 2352.998000]: Single-UAV interface contract is ready
+[INFO] [1786799120.702341, 2363.388000]: Single-UAV interface contract is ready
+[INFO] [1786799151.159818, 2373.640000]: Single-UAV interface contract is ready
+[INFO] [1786799183.663147, 2383.794000]: Single-UAV interface contract is ready
+[INFO] [1786799218.189264, 2394.340000]: Single-UAV interface contract is ready
+[INFO] [1786799252.731665, 2404.741000]: Single-UAV interface contract is ready
+[INFO] [1786799287.284800, 2415.291000]: Single-UAV interface contract is ready
+[INFO] [1786799317.721147, 2425.508000]: Single-UAV interface contract is ready
+[INFO] [1786799350.203902, 2435.762000]: Single-UAV interface contract is ready
+[INFO] [1786799382.688043, 2445.822000]: Single-UAV interface contract is ready
+[INFO] [1786799413.160678, 2455.866000]: Single-UAV interface contract is ready
+[INFO] [1786799443.710648, 2466.077000]: Single-UAV interface contract is ready
+[INFO] [1786799476.231460, 2476.427000]: Single-UAV interface contract is ready
+[INFO] [1786799508.835568, 2486.972000]: Single-UAV interface contract is ready
+[INFO] [1786799541.374762, 2497.029000]: Single-UAV interface contract is ready
+[INFO] [1786799575.895345, 2507.376000]: Single-UAV interface contract is ready
+[INFO] [1786799608.415140, 2517.581000]: Single-UAV interface contract is ready
+[INFO] [1786799638.860236, 2527.649000]: Single-UAV interface contract is ready
+[INFO] [1786799673.401111, 2538.166000]: Single-UAV interface contract is ready
+[INFO] [1786799707.921979, 2548.703000]: Single-UAV interface contract is ready
+[INFO] [1786799740.420940, 2558.812000]: Single-UAV interface contract is ready
+[INFO] [1786799774.996644, 2569.524000]: Single-UAV interface contract is ready
+[INFO] [1786799805.500524, 2579.577000]: Single-UAV interface contract is ready
+[INFO] [1786799835.989508, 2589.594000]: Single-UAV interface contract is ready
+[INFO] [1786799868.492555, 2599.901000]: Single-UAV interface contract is ready
+[INFO] [1786799900.991072, 2610.592000]: Single-UAV interface contract is ready
+[INFO] [1786799935.559334, 2621.211000]: Single-UAV interface contract is ready
+[INFO] [1786799968.053640, 2631.382000]: Single-UAV interface contract is ready
+[INFO] [1786800002.577842, 2641.580000]: Single-UAV interface contract is ready
+[INFO] [1786800037.097964, 2652.096000]: Single-UAV interface contract is ready
+[INFO] [1786800069.612507, 2662.501000]: Single-UAV interface contract is ready
+[INFO] [1786800102.124516, 2672.814000]: Single-UAV interface contract is ready
+[INFO] [1786800136.696867, 2683.433000]: Single-UAV interface contract is ready
+[INFO] [1786800171.329482, 2693.896000]: Single-UAV interface contract is ready
+[INFO] [1786800203.890945, 2704.561000]: Single-UAV interface contract is ready
+[INFO] [1786800234.365379, 2714.741000]: Single-UAV interface contract is ready
+[INFO] [1786800266.904541, 2725.183000]: Single-UAV interface contract is ready
+[INFO] [1786800299.431670, 2735.857000]: Single-UAV interface contract is ready
+[INFO] [1786800333.986076, 2746.647000]: Single-UAV interface contract is ready
+[INFO] [1786800366.499304, 2756.774000]: Single-UAV interface contract is ready
+[INFO] [1786800398.973764, 2767.312000]: Single-UAV interface contract is ready
+[INFO] [1786800429.465599, 2777.421000]: Single-UAV interface contract is ready
+[INFO] [1786800461.961545, 2788.090000]: Single-UAV interface contract is ready
+[INFO] [1786800496.470824, 2798.675000]: Single-UAV interface contract is ready
+[INFO] [1786800526.932050, 2808.707000]: Single-UAV interface contract is ready
+[INFO] [1786800557.388720, 2818.735000]: Single-UAV interface contract is ready
+[INFO] [1786800589.923800, 2829.167000]: Single-UAV interface contract is ready
+[INFO] [1786800622.445975, 2839.411000]: Single-UAV interface contract is ready
+[INFO] [1786800654.939437, 2849.807000]: Single-UAV interface contract is ready
+[INFO] [1786800687.426832, 2859.915000]: Single-UAV interface contract is ready
+[INFO] [1786800719.903100, 2870.509000]: Single-UAV interface contract is ready
+[INFO] [1786800752.399436, 2880.893000]: Single-UAV interface contract is ready
+[INFO] [1786800782.870151, 2890.895000]: Single-UAV interface contract is ready
+[INFO] [1786800817.373208, 2901.584000]: Single-UAV interface contract is ready
+[INFO] [1786800849.893191, 2912.159000]: Single-UAV interface contract is ready
+[INFO] [1786800882.438746, 2922.577000]: Single-UAV interface contract is ready
+[INFO] [1786800910.858607, 2932.616000]: Single-UAV interface contract is ready
+[INFO] [1786800943.353903, 2942.797000]: Single-UAV interface contract is ready
+[INFO] [1786800975.924659, 2952.840000]: Single-UAV interface contract is ready
+[INFO] [1786801008.414471, 2963.085000]: Single-UAV interface contract is ready
+[INFO] [1786801040.958941, 2973.377000]: Single-UAV interface contract is ready
+[INFO] [1786801073.481896, 2983.681000]: Single-UAV interface contract is ready
+[INFO] [1786801103.939555, 2994.309000]: Single-UAV interface contract is ready
+[INFO] [1786801136.430782, 3004.971000]: Single-UAV interface contract is ready
+[INFO] [1786801168.907956, 3015.287000]: Single-UAV interface contract is ready
+[INFO] [1786801199.376791, 3025.304000]: Single-UAV interface contract is ready
+[INFO] [1786801231.937050, 3035.328000]: Single-UAV interface contract is ready
+[INFO] [1786801264.455638, 3045.417000]: Single-UAV interface contract is ready
+[INFO] [1786801296.963435, 3055.428000]: Single-UAV interface contract is ready
+[INFO] [1786801331.508317, 3065.954000]: Single-UAV interface contract is ready
+[INFO] [1786801364.003618, 3076.274000]: Single-UAV interface contract is ready
+[INFO] [1786801396.517515, 3087.055000]: Single-UAV interface contract is ready
+[INFO] [1786801427.007488, 3097.252000]: Single-UAV interface contract is ready
+[INFO] [1786801457.500630, 3107.495000]: Single-UAV interface contract is ready
+[INFO] [1786801492.023609, 3118.000000]: Single-UAV interface contract is ready
+[INFO] [1786801522.505249, 3128.436000]: Single-UAV interface contract is ready
+[INFO] [1786801552.963984, 3138.774000]: Single-UAV interface contract is ready
+[INFO] [1786801585.449644, 3149.420000]: Single-UAV interface contract is ready
+[INFO] [1786801615.913730, 3159.937000]: Single-UAV interface contract is ready
+[INFO] [1786801646.362480, 3170.292000]: Single-UAV interface contract is ready
+[INFO] [1786801676.808856, 3181.037000]: Single-UAV interface contract is ready
+[INFO] [1786801705.237399, 3191.170000]: Single-UAV interface contract is ready
+[WARN] [1786795291.406930, 1142.657000]: fleet dispatch is AUTHORIZED for plan p2-crosshatch-v5-972779cf5b315bf6 (972779cf5b315bf6ab047f73e2ceaa4d65c8c9cec5b12feaf0c79f9f82e4c877)
+[WARN] [1786795291.550999, 1142.682000]: REAL CONTROL PUBLISHERS ENABLED for standard_vtol_2; mission still requires a healthy preflight and an explicit start service call
+[WARN] [1786795291.717894, 1142.739000]: AUTHORIZED fleet route adapter enabled for uav2
+[INFO] [1786795291.649875, 1142.722000]: Low-compute flight mode: full image deserialization is disabled in the mission controller
+[INFO] [1786795291.681922, 1142.739000]: Full perception-pipeline health is required: ready=/team/perception/uav2/pipeline_ready health=/team/perception/uav2/pipeline_health
+[INFO] [1786795291.701400, 1142.739000]: Reactive follow enabled: band y=[-900, -300] altitude=15.0 max=60s
+[INFO] [1786795475.721092, 1203.334000]: takeoff handoff state=PRESTREAM cmd=HOVER disposition=publish watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=0.02
+[INFO] [1786795479.053832, 1204.365000]: takeoff handoff state=PRESTREAM cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=0.02
+[INFO] [1786795482.053722, 1205.367000]: takeoff handoff state=SET_OFFBOARD cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=0.02
+[INFO] [1786795485.720343, 1206.377000]: takeoff handoff state=ARM_ACK_HOLD cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=38.02
+[INFO] [1786795488.987547, 1207.378000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795491.853740, 1208.389000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795495.120357, 1209.396000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795498.254033, 1210.436000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795501.055138, 1211.446000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795504.321123, 1212.455000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795507.454062, 1213.464000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795510.522138, 1214.482000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795513.520865, 1215.494000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795517.053622, 1216.502000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795520.520443, 1217.514000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795523.854199, 1218.541000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795526.587460, 1219.545000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795529.920199, 1220.552000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795533.187139, 1221.567000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795536.387161, 1222.581000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795539.453842, 1223.600000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=38.02
+[INFO] [1786795291.494665, 1142.682000]: pipeline health fail-closed: uav2 runtime=/team/perception/uav2/ready localizer=/team/localization/uav2/ready fusion=/team/fusion/uav2/ready mission=/team/uav2/mission_state
+[WARN] [1786795291.621649, 1142.709000]: REAL CONTROL PUBLISHERS ENABLED for standard_vtol_1; mission still requires a healthy preflight and an explicit start service call
+[WARN] [1786795291.753025, 1142.739000]: AUTHORIZED fleet route adapter enabled for uav1
+[INFO] [1786795291.663776, 1142.730000]: Low-compute flight mode: full image deserialization is disabled in the mission controller
+[INFO] [1786795291.691198, 1142.739000]: Full perception-pipeline health is required: ready=/team/perception/uav1/pipeline_ready health=/team/perception/uav1/pipeline_health
+[INFO] [1786795291.710958, 1142.739000]: Reactive follow enabled: band y=[-300, 300] altitude=15.0 max=60s
+[INFO] [1786795384.956945, 1173.621000]: takeoff handoff state=PRESTREAM cmd=HOVER disposition=publish watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=-0.11
+[INFO] [1786795388.356617, 1174.633000]: takeoff handoff state=PRESTREAM cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=-0.11
+[INFO] [1786795391.356319, 1175.635000]: takeoff handoff state=SET_OFFBOARD cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=-0.11
+[INFO] [1786795393.823166, 1176.637000]: takeoff handoff state=ARM_ACK_HOLD cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=29.89
+[INFO] [1786795396.690343, 1177.646000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795399.623039, 1178.666000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795402.557562, 1179.676000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795405.423067, 1180.707000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795408.556463, 1181.721000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795411.823423, 1182.738000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795414.890694, 1183.743000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795417.957134, 1184.748000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795421.023061, 1185.766000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795424.489860, 1186.792000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795427.956546, 1187.824000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795430.889909, 1188.855000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795433.757183, 1189.879000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795436.756434, 1190.912000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=29.89
+[INFO] [1786795291.507093, 1142.682000]: pipeline health fail-closed: uav1 runtime=/team/perception/uav1/ready localizer=/team/localization/uav1/ready fusion=/team/fusion/uav1/ready mission=/team/uav1/mission_state
+[WARN] [1786795291.621350, 1142.709000]: REAL CONTROL PUBLISHERS ENABLED for standard_vtol_0; mission still requires a healthy preflight and an explicit start service call
+[WARN] [1786795291.718477, 1142.739000]: AUTHORIZED fleet route adapter enabled for uav0
+[INFO] [1786795291.666377, 1142.731000]: Low-compute flight mode: full image deserialization is disabled in the mission controller
+[INFO] [1786795291.690743, 1142.739000]: Full perception-pipeline health is required: ready=/team/perception/uav0/pipeline_ready health=/team/perception/uav0/pipeline_health
+[INFO] [1786795291.702477, 1142.739000]: Reactive follow enabled: band y=[300, 900] altitude=15.0 max=60s
+[INFO] [1786795416.122849, 1184.102000]: takeoff handoff state=PRESTREAM cmd=HOVER disposition=publish watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=-0.14
+[INFO] [1786795418.922472, 1185.129000]: takeoff handoff state=PRESTREAM cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=-0.14
+[INFO] [1786795422.188943, 1186.139000]: takeoff handoff state=SET_OFFBOARD cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=-0.14
+[INFO] [1786795425.655653, 1187.155000]: takeoff handoff state=ARM_ACK_HOLD cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=False target_z=33.86
+[INFO] [1786795429.122727, 1188.179000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795431.722189, 1189.207000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795434.589104, 1190.223000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795437.522190, 1191.224000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795440.855953, 1192.241000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795444.255826, 1193.249000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795447.922498, 1194.257000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795450.722351, 1195.284000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795453.522224, 1196.312000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795456.589236, 1197.326000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795459.855402, 1198.348000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795463.122641, 1199.359000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795466.122337, 1200.368000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795468.922105, 1201.391000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795472.522062, 1202.412000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795475.922934, 1203.429000]: takeoff handoff state=TAKEOFF cmd=None disposition=None watchdog_ok=True tripped=False critical=True perception=True armed=True target_z=33.86
+[INFO] [1786795291.128309, 1142.566000]: pipeline health fail-closed: uav0 runtime=/team/perception/uav0/ready localizer=/team/localization/uav0/ready fusion=/team/fusion/uav0/ready mission=/team/uav0/mission_state
+[INFO] [1786795291.691326, 1142.739000]: remote perception interface ready: server=http://192.168.52.1:8765 aggregate=15.0Hz jpeg=90
+[INFO] [1786798598.939543, 2196.089000]: Single-UAV interface contract is ready
+[INFO] [1786798631.478907, 2206.327000]: Single-UAV interface contract is ready
+[INFO] [1786798663.992761, 2216.846000]: Single-UAV interface contract is ready
+[INFO] [1786798696.473651, 2226.895000]: Single-UAV interface contract is ready
+[INFO] [1786798728.979659, 2237.552000]: Single-UAV interface contract is ready
+[INFO] [1786798763.502902, 2248.109000]: Single-UAV interface contract is ready
+[INFO] [1786798796.013804, 2258.755000]: Single-UAV interface contract is ready
+[INFO] [1786798828.479008, 2269.096000]: Single-UAV interface contract is ready
+[INFO] [1786798858.925654, 2279.365000]: Single-UAV interface contract is ready
+[INFO] [1786798891.400815, 2289.713000]: Single-UAV interface contract is ready
+[INFO] [1786798923.863944, 2299.875000]: Single-UAV interface contract is ready
+[INFO] [1786798956.360911, 2310.363000]: Single-UAV interface contract is ready
+[INFO] [1786798988.871879, 2320.924000]: Single-UAV interface contract is ready
+[INFO] [1786799023.377087, 2331.593000]: Single-UAV interface contract is ready
+[INFO] [1786799053.841002, 2341.671000]: Single-UAV interface contract is ready
+[INFO] [1786799086.361171, 2352.312000]: Single-UAV interface contract is ready
+[INFO] [1786799118.884881, 2362.724000]: Single-UAV interface contract is ready
+[INFO] [1786799149.337185, 2372.964000]: Single-UAV interface contract is ready
+[INFO] [1786799181.828292, 2383.109000]: Single-UAV interface contract is ready
+[INFO] [1786799216.323545, 2393.708000]: Single-UAV interface contract is ready
+[INFO] [1786799250.821985, 2404.082000]: Single-UAV interface contract is ready
+[INFO] [1786799285.326605, 2414.740000]: Single-UAV interface contract is ready
+[INFO] [1786799315.791141, 2424.992000]: Single-UAV interface contract is ready
+[INFO] [1786799348.281599, 2435.098000]: Single-UAV interface contract is ready
+[INFO] [1786799380.785462, 2445.269000]: Single-UAV interface contract is ready
+[INFO] [1786799413.270032, 2455.881000]: Single-UAV interface contract is ready
+[INFO] [1786799443.741799, 2466.078000]: Single-UAV interface contract is ready
+[INFO] [1786799476.276679, 2476.427000]: Single-UAV interface contract is ready
+[INFO] [1786799508.830037, 2486.972000]: Single-UAV interface contract is ready
+[INFO] [1786799541.394787, 2497.029000]: Single-UAV interface contract is ready
+[INFO] [1786799575.953946, 2507.382000]: Single-UAV interface contract is ready
+[INFO] [1786799608.472436, 2517.609000]: Single-UAV interface contract is ready
+[INFO] [1786799638.929895, 2527.649000]: Single-UAV interface contract is ready
+[INFO] [1786799673.430043, 2538.166000]: Single-UAV interface contract is ready
+[INFO] [1786799707.965510, 2548.703000]: Single-UAV interface contract is ready
+[INFO] [1786799740.472507, 2558.840000]: Single-UAV interface contract is ready
+[INFO] [1786799775.006538, 2569.530000]: Single-UAV interface contract is ready
+[INFO] [1786799805.539046, 2579.593000]: Single-UAV interface contract is ready
+[INFO] [1786799836.025446, 2589.612000]: Single-UAV interface contract is ready
+[INFO] [1786799868.520438, 2599.901000]: Single-UAV interface contract is ready
+[INFO] [1786799901.040985, 2610.618000]: Single-UAV interface contract is ready
+[INFO] [1786799935.578482, 2621.218000]: Single-UAV interface contract is ready
+[INFO] [1786799968.080786, 2631.397000]: Single-UAV interface contract is ready
+[INFO] [1786800002.637952, 2641.604000]: Single-UAV interface contract is ready
+[INFO] [1786800037.155713, 2652.107000]: Single-UAV interface contract is ready
+[INFO] [1786800069.660616, 2662.522000]: Single-UAV interface contract is ready
+[INFO] [1786800102.142657, 2672.814000]: Single-UAV interface contract is ready
+[INFO] [1786800136.708957, 2683.441000]: Single-UAV interface contract is ready
+[INFO] [1786800171.316164, 2693.890000]: Single-UAV interface contract is ready
+[INFO] [1786800203.884962, 2704.555000]: Single-UAV interface contract is ready
+[INFO] [1786800234.379595, 2714.741000]: Single-UAV interface contract is ready
+[INFO] [1786800266.904316, 2725.184000]: Single-UAV interface contract is ready
+[INFO] [1786800299.412540, 2735.850000]: Single-UAV interface contract is ready
+[INFO] [1786800331.922980, 2745.852000]: Single-UAV interface contract is ready
+[INFO] [1786800364.439889, 2756.175000]: Single-UAV interface contract is ready
+[INFO] [1786800396.889222, 2766.662000]: Single-UAV interface contract is ready
+[INFO] [1786800427.377450, 2776.842000]: Single-UAV interface contract is ready
+[INFO] [1786800459.867265, 2787.402000]: Single-UAV interface contract is ready
+[INFO] [1786800492.377346, 2797.442000]: Single-UAV interface contract is ready
+[INFO] [1786800524.869001, 2808.034000]: Single-UAV interface contract is ready
+[INFO] [1786800557.378328, 2818.735000]: Single-UAV interface contract is ready
+[INFO] [1786800589.912315, 2829.167000]: Single-UAV interface contract is ready
+[INFO] [1786800622.422830, 2839.401000]: Single-UAV interface contract is ready
+[INFO] [1786800654.909582, 2849.807000]: Single-UAV interface contract is ready
+[INFO] [1786800687.412126, 2859.915000]: Single-UAV interface contract is ready
+[INFO] [1786800719.864669, 2870.486000]: Single-UAV interface contract is ready
+[INFO] [1786800752.346578, 2880.893000]: Single-UAV interface contract is ready
+[INFO] [1786800784.837605, 2891.444000]: Single-UAV interface contract is ready
+[INFO] [1786800817.327533, 2901.584000]: Single-UAV interface contract is ready
+[INFO] [1786800849.848914, 2912.154000]: Single-UAV interface contract is ready
+[INFO] [1786800882.363156, 2922.551000]: Single-UAV interface contract is ready
+[INFO] [1786800910.788058, 2932.610000]: Single-UAV interface contract is ready
+[INFO] [1786800943.259427, 2942.793000]: Single-UAV interface contract is ready
+[INFO] [1786800977.793758, 2953.322000]: Single-UAV interface contract is ready
+[INFO] [1786801010.315245, 2963.790000]: Single-UAV interface contract is ready
+[INFO] [1786801042.790791, 2973.869000]: Single-UAV interface contract is ready
+[INFO] [1786801075.248185, 2984.348000]: Single-UAV interface contract is ready
+[INFO] [1786801105.723099, 2994.754000]: Single-UAV interface contract is ready
+[INFO] [1786801136.206188, 3004.876000]: Single-UAV interface contract is ready
+[INFO] [1786801168.681861, 3015.223000]: Single-UAV interface contract is ready
+[INFO] [1786801201.183200, 3025.965000]: Single-UAV interface contract is ready
+[INFO] [1786801235.680649, 3036.563000]: Single-UAV interface contract is ready
+[INFO] [1786801268.187316, 3046.657000]: Single-UAV interface contract is ready
+[INFO] [1786801302.702775, 3057.232000]: Single-UAV interface contract is ready
+[INFO] [1786801337.231419, 3067.787000]: Single-UAV interface contract is ready
+[INFO] [1786801369.710680, 3078.089000]: Single-UAV interface contract is ready
+[INFO] [1786801400.235392, 3088.124000]: Single-UAV interface contract is ready
+[INFO] [1786801430.754141, 3098.540000]: Single-UAV interface contract is ready
+[INFO] [1786801463.311163, 3109.127000]: Single-UAV interface contract is ready
+[INFO] [1786801497.896074, 3119.756000]: Single-UAV interface contract is ready
+[INFO] [1786801528.370742, 3130.546000]: Single-UAV interface contract is ready
+[INFO] [1786801558.828584, 3140.730000]: Single-UAV interface contract is ready
+[INFO] [1786801589.266651, 3150.826000]: Single-UAV interface contract is ready
+[INFO] [1786801619.711303, 3161.279000]: Single-UAV interface contract is ready
+[INFO] [1786801650.160481, 3171.746000]: Single-UAV interface contract is ready
+[INFO] [1786801678.577637, 3181.810000]: Single-UAV interface contract is ready
+[INFO] [1786801707.009249, 3191.849000]: Single-UAV interface contract is ready
+[INFO] [1786798604.705272, 2197.958000]: Single-UAV interface contract is ready
+[INFO] [1786798637.190959, 2207.986000]: Single-UAV interface contract is ready
+[INFO] [1786798669.689356, 2218.552000]: Single-UAV interface contract is ready
+[INFO] [1786798702.197956, 2228.811000]: Single-UAV interface contract is ready
+[INFO] [1786798734.665746, 2239.202000]: Single-UAV interface contract is ready
+[INFO] [1786798767.157256, 2249.325000]: Single-UAV interface contract is ready
+[INFO] [1786798799.656957, 2259.899000]: Single-UAV interface contract is ready
+[INFO] [1786798832.135313, 2270.371000]: Single-UAV interface contract is ready
+[INFO] [1786798862.616304, 2280.662000]: Single-UAV interface contract is ready
+[INFO] [1786798895.131540, 2290.930000]: Single-UAV interface contract is ready
+[INFO] [1786798927.637652, 2300.977000]: Single-UAV interface contract is ready
+[INFO] [1786798960.120542, 2311.559000]: Single-UAV interface contract is ready
+[INFO] [1786798992.613366, 2322.083000]: Single-UAV interface contract is ready
+[INFO] [1786799025.095259, 2332.220000]: Single-UAV interface contract is ready
+[INFO] [1786799057.583232, 2342.764000]: Single-UAV interface contract is ready
+[INFO] [1786799088.063664, 2352.966000]: Single-UAV interface contract is ready
+[INFO] [1786799120.568724, 2363.330000]: Single-UAV interface contract is ready
+[INFO] [1786799151.019195, 2373.584000]: Single-UAV interface contract is ready
+[INFO] [1786799183.528063, 2383.777000]: Single-UAV interface contract is ready
+[INFO] [1786799218.048074, 2394.278000]: Single-UAV interface contract is ready
+[INFO] [1786799252.607029, 2404.683000]: Single-UAV interface contract is ready
+[INFO] [1786799285.123069, 2414.684000]: Single-UAV interface contract is ready
+[INFO] [1786799315.608798, 2424.931000]: Single-UAV interface contract is ready
+[INFO] [1786799348.124651, 2435.061000]: Single-UAV interface contract is ready
+[INFO] [1786799380.634323, 2445.244000]: Single-UAV interface contract is ready
+[INFO] [1786799413.136979, 2455.857000]: Single-UAV interface contract is ready
+[INFO] [1786799443.703585, 2466.076000]: Single-UAV interface contract is ready
+[INFO] [1786799476.221489, 2476.427000]: Single-UAV interface contract is ready
+[INFO] [1786799508.796367, 2486.972000]: Single-UAV interface contract is ready
+[INFO] [1786799541.300914, 2497.009000]: Single-UAV interface contract is ready
+[INFO] [1786799575.826635, 2507.346000]: Single-UAV interface contract is ready
+[INFO] [1786799608.315766, 2517.573000]: Single-UAV interface contract is ready
+[INFO] [1786799638.775644, 2527.611000]: Single-UAV interface contract is ready
+[INFO] [1786799673.320035, 2538.147000]: Single-UAV interface contract is ready
+[INFO] [1786799707.867056, 2548.692000]: Single-UAV interface contract is ready
+[INFO] [1786799740.357224, 2558.794000]: Single-UAV interface contract is ready
+[INFO] [1786799774.906691, 2569.524000]: Single-UAV interface contract is ready
+[INFO] [1786799805.403119, 2579.532000]: Single-UAV interface contract is ready
+[INFO] [1786799835.880694, 2589.587000]: Single-UAV interface contract is ready
+[INFO] [1786799868.358654, 2599.892000]: Single-UAV interface contract is ready
+[INFO] [1786799900.854842, 2610.535000]: Single-UAV interface contract is ready
+[INFO] [1786799935.464320, 2621.166000]: Single-UAV interface contract is ready
+[INFO] [1786799967.946835, 2631.367000]: Single-UAV interface contract is ready
+[INFO] [1786800002.463993, 2641.570000]: Single-UAV interface contract is ready
+[INFO] [1786800036.992238, 2652.068000]: Single-UAV interface contract is ready
+[INFO] [1786800069.508022, 2662.451000]: Single-UAV interface contract is ready
+[INFO] [1786800101.995702, 2672.763000]: Single-UAV interface contract is ready
+[INFO] [1786800136.551509, 2683.367000]: Single-UAV interface contract is ready
+[INFO] [1786800171.050910, 2693.806000]: Single-UAV interface contract is ready
+[INFO] [1786800203.541408, 2704.444000]: Single-UAV interface contract is ready
+[INFO] [1786800234.045804, 2714.642000]: Single-UAV interface contract is ready
+[INFO] [1786800266.549989, 2725.105000]: Single-UAV interface contract is ready
+[INFO] [1786800299.049728, 2735.724000]: Single-UAV interface contract is ready
+[INFO] [1786800333.580262, 2746.490000]: Single-UAV interface contract is ready
+[INFO] [1786800366.073646, 2756.656000]: Single-UAV interface contract is ready
+[INFO] [1786800398.594405, 2767.140000]: Single-UAV interface contract is ready
+[INFO] [1786800429.110173, 2777.341000]: Single-UAV interface contract is ready
+[INFO] [1786800461.616355, 2788.011000]: Single-UAV interface contract is ready
+[INFO] [1786800496.141765, 2798.572000]: Single-UAV interface contract is ready
+[INFO] [1786800526.649945, 2808.639000]: Single-UAV interface contract is ready
+[INFO] [1786800559.135701, 2819.281000]: Single-UAV interface contract is ready
+[INFO] [1786800591.599208, 2829.675000]: Single-UAV interface contract is ready
+[INFO] [1786800624.164152, 2839.956000]: Single-UAV interface contract is ready
+[INFO] [1786800656.645575, 2850.241000]: Single-UAV interface contract is ready
+[INFO] [1786800689.175056, 2860.508000]: Single-UAV interface contract is ready
+[INFO] [1786800721.662337, 2871.089000]: Single-UAV interface contract is ready
+[INFO] [1786800754.191705, 2881.453000]: Single-UAV interface contract is ready
+[INFO] [1786800786.663252, 2891.983000]: Single-UAV interface contract is ready
+[INFO] [1786800819.212885, 2902.197000]: Single-UAV interface contract is ready
+[INFO] [1786800851.705031, 2912.745000]: Single-UAV interface contract is ready
+[INFO] [1786800884.175251, 2923.271000]: Single-UAV interface contract is ready
+[INFO] [1786800914.661861, 2933.910000]: Single-UAV interface contract is ready
+[INFO] [1786800947.151122, 2943.937000]: Single-UAV interface contract is ready
+[INFO] [1786800981.685157, 2954.448000]: Single-UAV interface contract is ready
+[INFO] [1786801014.195498, 2965.055000]: Single-UAV interface contract is ready
+[INFO] [1786801046.673871, 2975.129000]: Single-UAV interface contract is ready
+[INFO] [1786801079.152642, 2985.728000]: Single-UAV interface contract is ready
+[INFO] [1786801109.660192, 2996.161000]: Single-UAV interface contract is ready
+[INFO] [1786801140.121687, 3006.185000]: Single-UAV interface contract is ready
+[INFO] [1786801172.597244, 3016.206000]: Single-UAV interface contract is ready
+[INFO] [1786801203.072256, 3026.584000]: Single-UAV interface contract is ready
+[INFO] [1786801237.633356, 3037.173000]: Single-UAV interface contract is ready
+[INFO] [1786801272.189651, 3047.724000]: Single-UAV interface contract is ready
+[INFO] [1786801304.675143, 3057.763000]: Single-UAV interface contract is ready
+[INFO] [1786801337.185929, 3067.787000]: Single-UAV interface contract is ready
+[INFO] [1786801369.703278, 3078.089000]: Single-UAV interface contract is ready
+[INFO] [1786801400.236525, 3088.127000]: Single-UAV interface contract is ready
+[INFO] [1786801430.731669, 3098.529000]: Single-UAV interface contract is ready
+[INFO] [1786801463.326446, 3109.132000]: Single-UAV interface contract is ready
+[INFO] [1786801497.901320, 3119.756000]: Single-UAV interface contract is ready
+[INFO] [1786801526.375480, 3129.775000]: Single-UAV interface contract is ready
+[INFO] [1786801556.822426, 3140.070000]: Single-UAV interface contract is ready
+[INFO] [1786801587.256973, 3150.175000]: Single-UAV interface contract is ready
+[INFO] [1786801617.722894, 3160.559000]: Single-UAV interface contract is ready
+[INFO] [1786801648.165874, 3171.037000]: Single-UAV interface contract is ready
+[INFO] [1786801678.612896, 3181.825000]: Single-UAV interface contract is ready
+[INFO] [1786801707.060042, 3191.869000]: Single-UAV interface contract is ready
+
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/exusiai/Desktop/zhihang_team_ws/src/zhihang_single_uav/launch/three_uav_system.launch http://localhost:11311
+[1mprocess[remote_perception_runtime-1]: started with pid [200240][0m
+[1mprocess[target_localizer_uav0-2]: started with pid [200241][0m
+[1mprocess[target_localizer_uav1-3]: started with pid [200242][0m
+[1mprocess[target_localizer_uav2-4]: started with pid [200243][0m
+[1mprocess[target_fusion_three_uav-5]: started with pid [200244][0m
+[1mprocess[zhihang_pipeline_health_uav0-6]: started with pid [200245][0m
+[1mprocess[zhihang_uav0_safety_watchdog-7]: started with pid [200246][0m
+[1mprocess[zhihang_uav0_mission-8]: started with pid [200248][0m
+[1mprocess[zhihang_uav0_interface_probe-9]: started with pid [200260][0m
+[1mprocess[zhihang_pipeline_health_uav1-10]: started with pid [200283][0m
+[1mprocess[zhihang_uav1_safety_watchdog-11]: started with pid [200295][0m
+[1mprocess[zhihang_uav1_mission-12]: started with pid [200319][0m
+[1mprocess[zhihang_uav1_interface_probe-13]: started with pid [200330][0m
+[1mprocess[zhihang_pipeline_health_uav2-14]: started with pid [200331][0m
+[1mprocess[zhihang_uav2_safety_watchdog-15]: started with pid [200332][0m
+[1mprocess[zhihang_uav2_mission-16]: started with pid [200333][0m
+[1mprocess[zhihang_uav2_interface_probe-17]: started with pid [200340][0m
+[1mprocess[zhihang_fleet_control-18]: started with pid [200347][0m
+[1mprocess[zhihang_score_adapter-19]: started with pid [200348][0m
+[zhihang_score_adapter-19] killing on exit
+[zhihang_fleet_control-18] killing on exit
+[zhihang_uav2_interface_probe-17] killing on exit
+[zhihang_uav2_mission-16] killing on exit
+[zhihang_uav2_safety_watchdog-15] killing on exit
+[zhihang_uav1_interface_probe-13] killing on exit
+[zhihang_pipeline_health_uav2-14] killing on exit
+[zhihang_uav1_mission-12] killing on exit
+[zhihang_uav1_safety_watchdog-11] killing on exit
+[zhihang_pipeline_health_uav1-10] killing on exit
+[zhihang_uav0_interface_probe-9] killing on exit
+[zhihang_uav0_mission-8] killing on exit
+[zhihang_uav0_safety_watchdog-7] killing on exit
+[zhihang_pipeline_health_uav0-6] killing on exit
+[target_fusion_three_uav-5] killing on exit
+[target_localizer_uav2-4] killing on exit
+[target_localizer_uav1-3] killing on exit
+[target_localizer_uav0-2] killing on exit
+[remote_perception_runtime-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

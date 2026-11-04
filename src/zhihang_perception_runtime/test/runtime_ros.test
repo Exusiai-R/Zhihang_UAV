@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<launch>
+  <node pkg="zhihang_perception_runtime"
+        type="perception_runtime_node.py"
+        name="perception_runtime_uav0"
+        output="screen"
+        launch-prefix="/home/exusiai/zhihang_envs/dataset_py38/bin/python3"
+        respawn="false"
+        required="false">
+    <rosparam command="load"
+              file="$(find zhihang_perception_runtime)/config/runtime_uav0.yaml"/>
+    <rosparam command="load"
+              file="$(find zhihang_perception_runtime)/config/model_contract.yaml"/>
+    <param name="model_path"
+           value="/home/exusiai/Desktop/zhihang_team_ws/train_result/models/yolo26n_best_fp32_960.onnx"/>
+    <param name="image_topic" value="/test/camera/image_raw"/>
+    <param name="camera_info_topic" value="/test/camera/camera_info"/>
+  </node>
+
+  <test pkg="zhihang_perception_runtime"
+        type="test_runtime_ros.py"
+        test-name="runtime_ros_contract"
+        time-limit="45"/>
+</launch>

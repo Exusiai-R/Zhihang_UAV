@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<launch>
+  <include file="$(find zhihang_single_uav)/launch/single_uav.launch">
+    <arg name="run_probe" value="false"/>
+  </include>
+
+  <test pkg="zhihang_single_uav"
+        type="shadow_default_ros.py"
+        test-name="shadow_default_graph"
+        time-limit="20"/>
+</launch>

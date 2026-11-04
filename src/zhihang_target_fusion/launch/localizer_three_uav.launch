@@ -1,0 +1,33 @@
+<launch>
+  <arg name="python_executable"
+       default="$(optenv ZH_RUNTIME_PYTHON /home/exusiai/zhihang_envs/dataset_py38/bin/python3)"/>
+  <arg name="config"
+       default="$(find zhihang_target_fusion)/config/localizer_uav0.yaml"/>
+  <arg name="expected_model_sha256"
+       default="82bdf80ce6744205f6b7316ba2709c7e5a9a24d5bb722d5cca4f89e1a3c1f42b"/>
+
+  <include file="$(find zhihang_target_fusion)/launch/localizer.launch">
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="config" value="$(arg config)"/>
+    <arg name="uav_id" value="uav0"/>
+    <arg name="uav_index" value="0"/>
+    <arg name="spawn_y" value="8.0"/>
+    <arg name="expected_model_sha256" value="$(arg expected_model_sha256)"/>
+  </include>
+  <include file="$(find zhihang_target_fusion)/launch/localizer.launch">
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="config" value="$(arg config)"/>
+    <arg name="uav_id" value="uav1"/>
+    <arg name="uav_index" value="1"/>
+    <arg name="spawn_y" value="0.0"/>
+    <arg name="expected_model_sha256" value="$(arg expected_model_sha256)"/>
+  </include>
+  <include file="$(find zhihang_target_fusion)/launch/localizer.launch">
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="config" value="$(arg config)"/>
+    <arg name="uav_id" value="uav2"/>
+    <arg name="uav_index" value="2"/>
+    <arg name="spawn_y" value="-8.0"/>
+    <arg name="expected_model_sha256" value="$(arg expected_model_sha256)"/>
+  </include>
+</launch>

@@ -1,0 +1,36 @@
+<launch>
+  <!-- Safe by default: the remote client is not started unless explicitly enabled. -->
+  <arg name="enabled" default="false"/>
+  <arg name="python_executable"
+       default="$(optenv ZH_RUNTIME_PYTHON /home/exusiai/zhihang_envs/dataset_py38/bin/python3)"/>
+  <arg name="server_url" default="$(optenv ZH_REMOTE_INFERENCE_URL http://192.168.52.1:8765)"/>
+  <arg name="expected_model_filename"
+       default="$(optenv ZH_REMOTE_MODEL_NAME yolo26n_best_fp32_960.onnx)"/>
+  <arg name="expected_model_sha256"
+       default="$(optenv ZH_REMOTE_MODEL_SHA256 82bdf80ce6744205f6b7316ba2709c7e5a9a24d5bb722d5cca4f89e1a3c1f42b)"/>
+  <!-- Shadow config publishes separate topics and cannot replace local detection. -->
+  <arg name="runtime_config"
+       default="$(find zhihang_perception_runtime)/config/remote_three_uav_shadow.yaml"/>
+  <arg name="person_scan_model"
+       default="$(find zhihang_perception_runtime)/../../train_result/models/yolo26n_best_fp32_960.onnx"/>
+  <arg name="publish_debug_image" default="false"/>
+  <arg name="debug_authorization" default=""/>
+
+  <group if="$(arg enabled)">
+    <node pkg="zhihang_perception_runtime"
+          type="remote_perception_runtime_node.py"
+          name="remote_perception_runtime"
+          output="screen"
+          launch-prefix="$(arg python_executable)"
+          respawn="false"
+          required="false">
+      <rosparam command="load" file="$(arg runtime_config)"/>
+      <param name="server_url" value="$(arg server_url)"/>
+      <param name="expected_model_filename" value="$(arg expected_model_filename)"/>
+      <param name="expected_model_sha256" value="$(arg expected_model_sha256)"/>
+      <param name="person_scan_model_path" value="$(arg person_scan_model)"/>
+      <param name="publish_debug_image" value="$(arg publish_debug_image)"/>
+      <param name="debug_authorization" value="$(arg debug_authorization)"/>
+    </node>
+  </group>
+</launch>

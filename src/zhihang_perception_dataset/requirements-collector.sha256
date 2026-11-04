@@ -1,0 +1,15 @@
+# Direct collector artifacts resolved for CPython 3.8 x86_64 on 2026-07-13.
+# Re-run `pip download --no-deps -r requirements-collector.lock` and sha256sum
+# before accepting artifacts from a different package index or platform.
+5ad9a5cde14fe255745a8245677293ac0d67f09c330986a351f34b614ba62fb5  ImageHash-4.3.1-py2.py3-none-any.whl
+45e54197d28b7a7f1559e60b95e7c567032b602131fbd588f1497f47880aa68b  importlib_metadata-8.5.0-py3-none-any.whl
+fbadb6f8b144a8f8cf9f0b89ba94501d143e50411a1278633f56a7acf7fd5566  jsonschema-4.23.0-py3-none-any.whl
+dd80e219fd4c71fc3699fc1dadac5dcf4fd882bfc6f7ec53d30fa197b8ee22dc  numpy-1.24.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+49cebebd0020a4b12c1dd0909d426631212ef28606d7e4d49463d36abe7639ad  onnx-1.15.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+4c2dcf1b70f8434abb1116fe0975c00e740722aaf321997195ea3618cc00558e  onnxruntime-1.16.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+19c881a9c9af4e7238c856da8b677e158f9a74f3eeaedbdb447fb109a4d08ce3  onnxsim-0.4.36-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+d06016f7f8625a1825ba3732081d77c94589dca78b7a3fc072194851e88461a4  psutil-5.9.8-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+66864bec8b30d47faa946bb55c8e8d6b7acb9fba0c17ff6aaa37abd78cda962a  pycocotools-2.0.7-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+f3a3759cc4cec1d59e932aad74399dbcf541d18862aad903c770040da42af20e  pycollada-0.8.tar.gz
+c69214aa47deac29fad6c2a4f590b9c4a9fdb16a403176fe154b79c0b4d4d820  pytest-8.3.5-py3-none-any.whl
+386ddbbb13502e9669deb0a91ea1140d3da1d65326e402c0a16cb737d8c3c704  trimesh-4.4.9-py3-none-any.whl

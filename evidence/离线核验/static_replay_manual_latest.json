@@ -1,0 +1,454 @@
+{
+  "checks": {
+    "static_count": true,
+    "static_duplicates": true,
+    "static_median": true,
+    "static_p90": true,
+    "static_wrong_merge": true
+  },
+  "input_epoch_count": 721,
+  "internal_confirmed_count": 15,
+  "internal_snapshots": [
+    {
+      "class_id": 2,
+      "class_name": "car_opel",
+      "covariance_xy": [
+        0.0436361752348507,
+        0.0,
+        0.0,
+        0.0436361752348507
+      ],
+      "hits": 18,
+      "mean_confidence": 0.6529762446880341,
+      "source_count": 1,
+      "track_id": 1,
+      "x": 663.7560487761912,
+      "y": -296.2449709604722
+    },
+    {
+      "class_id": 4,
+      "class_name": "prius_hybrid_camo",
+      "covariance_xy": [
+        0.020677343579011815,
+        0.0,
+        0.0,
+        0.020677343579011815
+      ],
+      "hits": 38,
+      "mean_confidence": 0.9148787244370109,
+      "source_count": 1,
+      "track_id": 3,
+      "x": 1552.5056661289552,
+      "y": -380.0974866303878
+    },
+    {
+      "class_id": 0,
+      "class_name": "prius_hybrid",
+      "covariance_xy": [
+        0.02455250466325395,
+        0.0,
+        0.0,
+        0.02455250466325395
+      ],
+      "hits": 32,
+      "mean_confidence": 0.6720638833940029,
+      "source_count": 1,
+      "track_id": 4,
+      "x": 1384.9521244607884,
+      "y": 368.5763988533421
+    },
+    {
+      "class_id": 4,
+      "class_name": "prius_hybrid_camo",
+      "covariance_xy": [
+        0.019648864401196533,
+        0.0,
+        0.0,
+        0.019648864401196533
+      ],
+      "hits": 40,
+      "mean_confidence": 0.9456066608428955,
+      "source_count": 1,
+      "track_id": 5,
+      "x": 1549.0068334452483,
+      "y": -379.05922906172236
+    },
+    {
+      "class_id": 5,
+      "class_name": "fire_truck",
+      "covariance_xy": [
+        0.027749929994207473,
+        0.0,
+        0.0,
+        0.027749929994207473
+      ],
+      "hits": 28,
+      "mean_confidence": 0.6719026161091668,
+      "source_count": 1,
+      "track_id": 6,
+      "x": 881.4851513186005,
+      "y": 389.117868617994
+    },
+    {
+      "class_id": 3,
+      "class_name": "person_white",
+      "covariance_xy": [
+        0.26127423180415726,
+        0.0,
+        0.0,
+        0.26127423180415726
+      ],
+      "hits": 3,
+      "mean_confidence": 0.28214651346206665,
+      "source_count": 1,
+      "track_id": 7,
+      "x": 880.2173931288941,
+      "y": 387.77874728641746
+    },
+    {
+      "class_id": 1,
+      "class_name": "car_lexus",
+      "covariance_xy": [
+        0.020910264932051354,
+        -0.019854737610342385,
+        -0.019854737610342385,
+        0.17427595020655082
+      ],
+      "hits": 143,
+      "mean_confidence": 0.897686803979533,
+      "source_count": 2,
+      "track_id": 8,
+      "x": 1587.4391262253796,
+      "y": -76.94086981591882
+    },
+    {
+      "class_id": 3,
+      "class_name": "person_white",
+      "covariance_xy": [
+        0.017421245121078288,
+        0.0,
+        0.0,
+        0.017421245121078288
+      ],
+      "hits": 45,
+      "mean_confidence": 0.7518753978941176,
+      "source_count": 1,
+      "track_id": 9,
+      "x": 516.9105943253662,
+      "y": -226.0360783985239
+    },
+    {
+      "class_id": 3,
+      "class_name": "person_white",
+      "covariance_xy": [
+        0.02178606869112749,
+        0.0,
+        0.0,
+        0.02178606869112749
+      ],
+      "hits": 36,
+      "mean_confidence": 0.6757312880622016,
+      "source_count": 1,
+      "track_id": 10,
+      "x": 511.4266192653922,
+      "y": -223.64337848110847
+    },
+    {
+      "class_id": 2,
+      "class_name": "car_opel",
+      "covariance_xy": [
+        0.01572577476789794,
+        0.0,
+        0.0,
+        0.01572577476789794
+      ],
+      "hits": 50,
+      "mean_confidence": 0.9433630084991456,
+      "source_count": 1,
+      "track_id": 11,
+      "x": 668.2510626213136,
+      "y": -290.43887853697385
+    },
+    {
+      "class_id": 5,
+      "class_name": "fire_truck",
+      "covariance_xy": [
+        0.01097023814816279,
+        0.0,
+        0.0,
+        0.01097023814816279
+      ],
+      "hits": 71,
+      "mean_confidence": 0.837267194835233,
+      "source_count": 2,
+      "track_id": 12,
+      "x": 511.9830117509549,
+      "y": 896.0829730201884
+    },
+    {
+      "class_id": 5,
+      "class_name": "fire_truck",
+      "covariance_xy": [
+        0.020095630627259005,
+        0.0011659242712045088,
+        0.0011659242712045088,
+        0.028319877896795832
+      ],
+      "hits": 43,
+      "mean_confidence": 0.7363677924754573,
+      "source_count": 2,
+      "track_id": 13,
+      "x": 513.4582077573014,
+      "y": 894.4171033489421
+    },
+    {
+      "class_id": 0,
+      "class_name": "prius_hybrid",
+      "covariance_xy": [
+        0.0196325177239203,
+        0.0,
+        0.0,
+        0.0196325177239203
+      ],
+      "hits": 40,
+      "mean_confidence": 0.916718253493309,
+      "source_count": 1,
+      "track_id": 15,
+      "x": 454.0079613742044,
+      "y": 732.9692069968769
+    },
+    {
+      "class_id": 4,
+      "class_name": "prius_hybrid_camo",
+      "covariance_xy": [
+        0.020135606472961996,
+        0.0,
+        0.0,
+        0.020135606472961996
+      ],
+      "hits": 39,
+      "mean_confidence": 0.7511501648487189,
+      "source_count": 1,
+      "track_id": 18,
+      "x": 892.8218092405374,
+      "y": 115.91783206477655
+    },
+    {
+      "class_id": 0,
+      "class_name": "prius_hybrid",
+      "covariance_xy": [
+        0.27011627847877584,
+        0.0,
+        0.0,
+        0.27011627847877584
+      ],
+      "hits": 3,
+      "mean_confidence": 0.5305854280789694,
+      "source_count": 1,
+      "track_id": 23,
+      "x": 1381.1221029958274,
+      "y": 361.84784899813496
+    }
+  ],
+  "metrics": {
+    "confirmed_count": 6,
+    "duplicate_count": 0,
+    "duplicate_rate": 0.0,
+    "localization_median_m": 2.7725442398373925,
+    "localization_p90_m": 6.856799829784798,
+    "matches": [
+      [
+        1,
+        0,
+        6.856799829784798
+      ],
+      [
+        2,
+        1,
+        5.696278230601662
+      ],
+      [
+        5,
+        2,
+        1.5293326056347258
+      ],
+      [
+        3,
+        3,
+        1.8699503667539241
+      ],
+      [
+        0,
+        4,
+        1.8972984447676575
+      ],
+      [
+        4,
+        5,
+        3.647790034907127
+      ]
+    ],
+    "predicted_count": 6,
+    "truth_count": 6,
+    "wrong_merge_count": 0,
+    "wrong_merge_rate": 0.0
+  },
+  "passed": true,
+  "predictions": [
+    {
+      "class_name": "prius_hybrid",
+      "track_id": 1,
+      "x": 454.0079613742044,
+      "y": 732.9692069968769
+    },
+    {
+      "class_name": "car_lexus",
+      "track_id": 2,
+      "x": 1587.4391262253796,
+      "y": -76.94086981591882
+    },
+    {
+      "class_name": "car_opel",
+      "track_id": 3,
+      "x": 663.7560487761912,
+      "y": -296.2449709604722
+    },
+    {
+      "class_name": "person_white",
+      "track_id": 4,
+      "x": 511.4266192653922,
+      "y": -223.64337848110847
+    },
+    {
+      "class_name": "prius_hybrid_camo",
+      "track_id": 5,
+      "x": 1549.0068334452483,
+      "y": -379.05922906172236
+    },
+    {
+      "class_name": "fire_truck",
+      "track_id": 6,
+      "x": 513.4582077573014,
+      "y": 894.4171033489421
+    }
+  ],
+  "schema_version": 1,
+  "selection": [
+    {
+      "candidate_count": 3,
+      "class_id": 0,
+      "component_count": 2,
+      "covariance_std_m": 0.19815406997546278,
+      "mean_confidence": 0.916718253493309,
+      "needs_revisit": false,
+      "runner_up_score": 0.7097489703682741,
+      "score_margin": 0.11699659464424994,
+      "selected_internal_track_id": 15,
+      "selected_score": 0.826745565012524,
+      "source_count": 1,
+      "support_hits": 40
+    },
+    {
+      "candidate_count": 1,
+      "class_id": 1,
+      "component_count": 1,
+      "covariance_std_m": 0.44179884012817666,
+      "mean_confidence": 0.897686803979533,
+      "needs_revisit": false,
+      "runner_up_score": 0.0,
+      "score_margin": 0.8998616622789276,
+      "selected_internal_track_id": 8,
+      "selected_score": 0.8998616622789276,
+      "source_count": 2,
+      "support_hits": 143
+    },
+    {
+      "candidate_count": 2,
+      "class_id": 2,
+      "component_count": 1,
+      "covariance_std_m": 0.17734584724711172,
+      "mean_confidence": 0.8664959239609101,
+      "needs_revisit": false,
+      "runner_up_score": 0.0,
+      "score_margin": 0.8413012355349712,
+      "selected_internal_track_id": 1,
+      "selected_score": 0.8413012355349712,
+      "source_count": 1,
+      "support_hits": 54
+    },
+    {
+      "candidate_count": 3,
+      "class_id": 3,
+      "component_count": 2,
+      "covariance_std_m": 0.18666143212285868,
+      "mean_confidence": 0.718033571302155,
+      "needs_revisit": false,
+      "runner_up_score": 0.25280853518338464,
+      "score_margin": 0.5326834725568831,
+      "selected_internal_track_id": 10,
+      "selected_score": 0.7854920077402677,
+      "source_count": 1,
+      "support_hits": 52
+    },
+    {
+      "candidate_count": 3,
+      "class_id": 4,
+      "component_count": 2,
+      "covariance_std_m": 0.1982365475950211,
+      "mean_confidence": 0.9306366405425928,
+      "needs_revisit": false,
+      "runner_up_score": 0.7654989126131879,
+      "score_margin": 0.08619014146378823,
+      "selected_internal_track_id": 5,
+      "selected_score": 0.8516890540769761,
+      "source_count": 1,
+      "support_hits": 48
+    },
+    {
+      "candidate_count": 3,
+      "class_id": 5,
+      "component_count": 2,
+      "covariance_std_m": 0.14812317947008016,
+      "mean_confidence": 0.799208648331107,
+      "needs_revisit": false,
+      "runner_up_score": 0.6884639983692661,
+      "score_margin": 0.18678232603408196,
+      "selected_internal_track_id": 13,
+      "selected_score": 0.875246324403348,
+      "source_count": 2,
+      "support_hits": 80
+    }
+  ],
+  "truth": [
+    {
+      "class_name": "car_lexus",
+      "x": 1580.6161578042072,
+      "y": -76.26057147737816
+    },
+    {
+      "class_name": "car_opel",
+      "x": 664.9866046604751,
+      "y": -290.6831980510412
+    },
+    {
+      "class_name": "fire_truck",
+      "x": 512.6236760204722,
+      "y": 893.1355359496679
+    },
+    {
+      "class_name": "person_white",
+      "x": 513.2537307976353,
+      "y": -224.0413455939049
+    },
+    {
+      "class_name": "prius_hybrid",
+      "x": 453.1736853984511,
+      "y": 731.2651750180694
+    },
+    {
+      "class_name": "prius_hybrid_camo",
+      "x": 1545.419678391817,
+      "y": -378.3968917145877
+    }
+  ]
+}

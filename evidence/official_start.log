@@ -1,0 +1,32 @@
+[OK] world 的 15 个 model:// 引用均可本地解析
+[05:00:35] [OK] 磁盘门限通过：可用 17664 MiB，要求至少 12 GiB
+[05:00:35] [OK] 官方文件、ROS/PX4 包、模型路径和依赖预检通过
+[05:00:35] 清理旧的比赛仿真进程（ROS → TERM → 必要时 KILL）
+[05:00:36] [OK] 旧进程已清空，ROS/Gazebo master 端口可用
+[05:00:36] 步骤 1/5：启动官方 PX4/Gazebo 三机场景
+[05:00:36] 启动 gazebo_px4；日志：/home/exusiai/Desktop/zhihang_team_ws/output/simulation/runs/20260815_050036_196307/01_gazebo_px4.log
+[05:00:38] [OK] ROS master 已就绪
+[05:00:40] [OK] /clock 已发布
+[05:00:52] [OK] /gazebo/model_states 已发布
+[05:00:53] [OK] 三架 standard_vtol 模型均已出现在 Gazebo
+[05:00:57] [OK] 三架 standard_vtol 的 MAVROS 均已连接
+[05:00:57] 步骤 2/5：启动官方 XTDrone 三机通信脚本
+[05:00:57] 启动 communication；日志：/home/exusiai/Desktop/zhihang_team_ws/output/simulation/runs/20260815_050036_196307/02_communication.log
+[05:01:00] [OK] 三架无人机的通信节点和 /xtdrone/.../cmd 接口已就绪
+[05:01:00] 步骤 3/5：启动官方真值位姿桥
+[05:01:00] 启动 pose_ground_truth；日志：/home/exusiai/Desktop/zhihang_team_ws/output/simulation/runs/20260815_050036_196307/03_pose_ground_truth.log
+[05:01:04] [OK] 三架无人机的 vision_pose/pose 均有数据
+[05:01:04] 步骤 4/5：启动官方目标运动脚本
+[05:01:04] 启动 target_motion；日志：/home/exusiai/Desktop/zhihang_team_ws/output/simulation/runs/20260815_050036_196307/04_target_motion.log
+[05:01:07] [OK] 目标运动脚本已向 /gazebo/set_model_states 发布
+[05:01:07] 步骤 5/5：在飞行任务开始前录制手册规定的 9 个评分话题
+[05:01:07] 启动 rosbag；日志：/home/exusiai/Desktop/zhihang_team_ws/output/simulation/runs/20260815_050036_196307/05_rosbag.log
+[05:01:08] [OK] score1.bag.active 已创建且正在写入
+
+[05:01:08] [OK] 官方仿真环境已按手册顺序启动完成
+运行目录：/home/exusiai/Desktop/zhihang_team_ws/output/simulation/runs/20260815_050036_196307
+状态检查：/home/exusiai/Desktop/deploy_zhihang.sh status
+完整停止：/home/exusiai/Desktop/deploy_zhihang.sh stop
+评分 bag：/home/exusiai/Desktop/zhihang_team_ws/output/simulation/runs/20260815_050036_196307/bag/score1.bag（停止后由 .active 定稿）
+
+现在才可启动团队任务节点；不要再次运行官方脚本或并行启动第二套控制器。

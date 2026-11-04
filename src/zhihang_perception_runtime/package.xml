@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>zhihang_perception_runtime</name>
+  <version>0.1.0</version>
+  <description>Native ONNX Runtime inference core for the Zhihang team perception pipeline.</description>
+  <maintainer email="team@example.invalid">Zhihang Team</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>cv_bridge</depend>
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>zhihang_perception_msgs</depend>
+  <depend>zhihang_runtime_common</depend>
+  <exec_depend>zhihang_target_fusion</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <test_depend>python3-nose</test_depend>
+  <test_depend>python3-numpy</test_depend>
+  <test_depend>rostest</test_depend>
+  <export/>
+</package>

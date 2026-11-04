@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<launch>
+  <node pkg="zhihang_target_fusion"
+        type="target_fusion_node.py"
+        name="target_fusion_uav0"
+        output="screen"
+        respawn="false"
+        required="false">
+    <rosparam command="load"
+              file="$(find zhihang_target_fusion)/config/fusion_uav0.yaml"/>
+    <param name="observation_batches_topic" value="/test/localization/batches"/>
+    <param name="static_targets_topic" value="/test/fusion/static"/>
+    <param name="dynamic_tracks_topic" value="/test/fusion/dynamic"/>
+    <param name="status_topic" value="/test/fusion/status"/>
+    <param name="ready_topic" value="/test/fusion/ready"/>
+    <!-- This contract exercises tracker confirmation/coasting directly; the
+         sustained-motion gate has its own unit and bag regression coverage. -->
+    <param name="spatiotemporal_gate_enabled" value="false"/>
+  </node>
+
+  <test pkg="zhihang_target_fusion"
+        type="test_fusion_ros.py"
+        test-name="fusion_ros_contract"
+        time-limit="25"/>
+</launch>

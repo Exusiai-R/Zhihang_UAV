@@ -1,0 +1,14 @@
+uint8 HOLD=0
+uint8 RESUME=1
+uint8 RETURN=2
+uint8 CANCEL_GROUNDED=3
+uint8 LAND_CLEARANCE=4
+
+string plan_id
+string plan_hash
+uint8 uav_index
+uint8 directive
+string reason
+---
+bool accepted
+string reason

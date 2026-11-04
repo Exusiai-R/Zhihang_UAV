@@ -1,0 +1,29 @@
+<launch>
+  <!-- Freeze ROS time deliberately: health scheduling must remain wall-clock. -->
+  <param name="/use_sim_time" value="true"/>
+
+  <node pkg="zhihang_single_uav"
+        type="pipeline_health_node.py"
+        name="pipeline_health_under_test"
+        output="screen">
+    <param name="uav_id" value="0"/>
+    <param name="team_ns" value="/pipeline_test"/>
+    <param name="runtime_ready_topic" value="/pipeline_test/runtime_ready"/>
+    <param name="localizer_ready_topic" value="/pipeline_test/localizer_ready"/>
+    <param name="fusion_ready_topic" value="/pipeline_test/fusion_ready"/>
+    <param name="mission_state_topic" value="/pipeline_test/mission_state"/>
+    <param name="health_topic" value="/pipeline_test/health"/>
+    <param name="aggregate_ready_topic" value="/pipeline_test/ready"/>
+    <param name="freshness_timeout_sec" value="0.8"/>
+    <param name="preflight_stable_sec" value="0.2"/>
+    <param name="flight_grace_sec" value="0.4"/>
+    <param name="mission_timeout_sec" value="0.7"/>
+    <param name="publish_rate_hz" value="20.0"/>
+    <param name="subscribe_status_topics" value="false"/>
+  </node>
+
+  <test test-name="pipeline_health_ros"
+        pkg="zhihang_single_uav"
+        type="pipeline_health_ros.py"
+        time-limit="15.0"/>
+</launch>

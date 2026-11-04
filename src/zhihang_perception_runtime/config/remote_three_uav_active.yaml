@@ -1,0 +1,61 @@
+sources:
+  - uav_id: uav0
+    image_topic: /standard_vtol_0/camera/image_raw
+    camera_info_topic: /standard_vtol_0/camera/camera_info
+    detections_topic: /team/perception/uav0/detections
+    ready_topic: /team/perception/uav0/ready
+    status_topic: /team/perception/uav0/status
+    expected_camera_frame: camera_link
+  - uav_id: uav1
+    image_topic: /standard_vtol_1/camera/image_raw
+    camera_info_topic: /standard_vtol_1/camera/camera_info
+    detections_topic: /team/perception/uav1/detections
+    ready_topic: /team/perception/uav1/ready
+    status_topic: /team/perception/uav1/status
+    expected_camera_frame: camera_link
+  - uav_id: uav2
+    image_topic: /standard_vtol_2/camera/image_raw
+    camera_info_topic: /standard_vtol_2/camera/camera_info
+    detections_topic: /team/perception/uav2/detections
+    ready_topic: /team/perception/uav2/ready
+    status_topic: /team/perception/uav2/status
+    expected_camera_frame: camera_link
+
+global_ready_topic: /team/perception/ready
+global_status_topic: /team/perception/status
+request_timeout_sec: 0.30
+health_check_interval_sec: 2.0
+jpeg_quality: 90
+max_inference_hz: 15.0
+max_frame_age_sec: 0.50
+max_result_age_sec: 0.50
+future_tolerance_sec: 0.10
+liveness_timeout_sec: 2.0
+max_starvation_sec: 0.75
+shutdown_join_sec: 2.0
+
+# One quadrant per frame is also sent to the upper-host GPU.  This recovers
+# people which shrink below the full-frame detector's reliable size without
+# running a second ONNX model in the resource-limited VM.  It never reads
+# Gazebo truth and candidates still require the fusion motion gate.
+# The round-60 flight-domain model reaches about 98% person_red recall at
+# conf=0.25.  An unconditional extra tile request doubles upper-host work and
+# increased result age in full missions, so the competition profile keeps the
+# authoritative full-frame pass only.  The scanner remains available for
+# controlled A/B diagnostics by changing this single parameter.
+person_scan_enabled: false
+person_scan_backend: remote
+person_scan_confidence_threshold: 0.05
+person_scan_iou_threshold: 0.50
+person_scan_cross_class_iou_threshold: 0.90
+# Used only if person_scan_backend is deliberately changed to local.
+person_scan_intra_op_threads: 2
+person_scan_every_n_frames: 1
+# Do not require pixel redness: a verified tiny official target appeared
+# blue/dark after rendering and JPEG compression.  Stationary false candidates
+# are rejected downstream by the 8 m world-motion gate.
+person_scan_min_red_fraction: 0.0
+person_scan_max_box_width_px: 70.0
+person_scan_max_box_height_px: 90.0
+person_scan_vehicle_confidence: 0.25
+person_scan_vehicle_area_ratio: 2.0

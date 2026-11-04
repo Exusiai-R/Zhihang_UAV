@@ -1,0 +1,24 @@
+<launch>
+  <arg name="python_executable"
+       default="$(optenv ZH_RUNTIME_PYTHON /home/exusiai/zhihang_envs/dataset_py38/bin/python3)"/>
+  <arg name="model_path"
+       default="$(optenv ZH_PERCEPTION_MODEL /home/exusiai/Desktop/zhihang_team_ws/train_result/models/yolo26n_best_fp32_960.onnx)"/>
+  <arg name="runtime_config"
+       default="$(find zhihang_perception_runtime)/config/runtime_uav0.yaml"/>
+  <arg name="contract_config"
+       default="$(find zhihang_perception_runtime)/config/model_contract.yaml"/>
+  <arg name="execution_provider" default="cpu"/>
+
+  <node pkg="zhihang_perception_runtime"
+        type="perception_runtime_node.py"
+        name="perception_runtime_uav0"
+        output="screen"
+        launch-prefix="$(arg python_executable)"
+        respawn="false"
+        required="false">
+    <rosparam command="load" file="$(arg runtime_config)"/>
+    <rosparam command="load" file="$(arg contract_config)"/>
+    <param name="model_path" value="$(arg model_path)"/>
+    <param name="execution_provider" value="$(arg execution_provider)"/>
+  </node>
+</launch>

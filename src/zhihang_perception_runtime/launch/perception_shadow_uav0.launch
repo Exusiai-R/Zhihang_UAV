@@ -1,0 +1,19 @@
+<launch>
+  <arg name="python_executable"
+       default="$(optenv ZH_RUNTIME_PYTHON /home/exusiai/zhihang_envs/dataset_py38/bin/python3)"/>
+  <arg name="model_path"
+       default="$(optenv ZH_PERCEPTION_MODEL /home/exusiai/Desktop/zhihang_team_ws/train_result/models/yolo26n_best_fp32_960.onnx)"/>
+
+  <include file="$(find zhihang_perception_runtime)/launch/runtime_uav0.launch">
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="model_path" value="$(arg model_path)"/>
+  </include>
+
+  <include file="$(find zhihang_target_fusion)/launch/localizer_uav0.launch">
+    <arg name="python_executable" value="$(arg python_executable)"/>
+  </include>
+
+  <include file="$(find zhihang_target_fusion)/launch/fusion_uav0.launch">
+    <arg name="python_executable" value="$(arg python_executable)"/>
+  </include>
+</launch>

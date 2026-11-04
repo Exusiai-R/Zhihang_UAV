@@ -1,0 +1,23 @@
+freshness_timeout_sec: 2.0
+preflight_stable_sec: 0.2
+# The synthetic dependency dropout lasts 0.65 wall seconds.  Keep it inside
+# the production-style in-flight grace so this E2E proves DEGRADED continuity;
+# unit tests separately prove that a beyond-grace loss latches failsafe.
+flight_grace_sec: 1.0
+mission_timeout_sec: 1.0
+publish_rate_hz: 10.0
+subscribe_status_topics: false
+
+in_flight_states:
+  - ARM_ACK_HOLD
+  - TAKEOFF
+  - MISSION
+  - HOLDING
+  - RETURN_TO_HOLD
+  - WAIT_LAND_CLEARANCE
+  - RETURNING
+  - LANDING
+  - LANDED_WAIT
+  - DISARMING
+  - FAILSAFE_LATCHED
+  - EMERGENCY_LAND

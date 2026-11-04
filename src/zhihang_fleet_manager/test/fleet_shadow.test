@@ -1,0 +1,7 @@
+<launch>
+  <include file="$(find zhihang_fleet_manager)/launch/fleet_shadow.launch"/>
+  <test test-name="fleet_shadow_contract"
+        pkg="zhihang_fleet_manager"
+        type="fleet_shadow_ros.py"
+        time-limit="25"/>
+</launch>

@@ -1,0 +1,427 @@
+{
+  "authorization": "EVALUATE_BAG_ONLY",
+  "confirmed_candidate_count": 19,
+  "confirmed_candidates": [
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 738.2504400142876,
+      "duration_sec": 19.67,
+      "ekf_velocity_mps": 79.24566679455417,
+      "endpoint_average_speed_mps": 37.53179664536287,
+      "first_stamp_ns": 1281945000000,
+      "first_xy": [
+        377.11698961364317,
+        374.9685650747629
+      ],
+      "hits": 10,
+      "internal_track_id": 1,
+      "last_observation_stamp_ns": 1301615000000,
+      "last_observed_xy": [
+        358.8376119143328,
+        -363.05553787324743
+      ],
+      "misses": 2
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 4.839249789367587,
+      "duration_sec": 65.947,
+      "ekf_velocity_mps": 0.6167032242558279,
+      "endpoint_average_speed_mps": 0.07338089358678312,
+      "first_stamp_ns": 1374922000000,
+      "first_xy": [
+        1552.458373123412,
+        -378.31314141198413
+      ],
+      "hits": 5,
+      "internal_track_id": 4,
+      "last_observation_stamp_ns": 1440869000000,
+      "last_observed_xy": [
+        1547.6936136132365,
+        -379.1589577833593
+      ],
+      "misses": 2
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 875.46838453576,
+      "duration_sec": 278.708,
+      "ekf_velocity_mps": 31.319325722022185,
+      "endpoint_average_speed_mps": 3.1411670441313486,
+      "first_stamp_ns": 1441102000000,
+      "first_xy": [
+        1145.4733085778132,
+        385.21038933871426
+      ],
+      "hits": 7,
+      "internal_track_id": 5,
+      "last_observation_stamp_ns": 1719810000000,
+      "last_observed_xy": [
+        521.6895756299083,
+        -229.06865704918783
+      ],
+      "misses": 2
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 1129.9168336335338,
+      "duration_sec": 100.796,
+      "ekf_velocity_mps": 85.1257893946947,
+      "endpoint_average_speed_mps": 11.209937235937277,
+      "first_stamp_ns": 1719876000000,
+      "first_xy": [
+        521.1900290753275,
+        -228.97209062049467
+      ],
+      "hits": 19,
+      "internal_track_id": 6,
+      "last_observation_stamp_ns": 1820672000000,
+      "last_observed_xy": [
+        514.1052580601145,
+        900.9225314341877
+      ],
+      "misses": 2
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 1356.957424978194,
+      "duration_sec": 110.191,
+      "ekf_velocity_mps": 27.017877894616962,
+      "endpoint_average_speed_mps": 12.314593977531686,
+      "first_stamp_ns": 1820839000000,
+      "first_xy": [
+        517.0255358390585,
+        901.8603422564971
+      ],
+      "hits": 3,
+      "internal_track_id": 7,
+      "last_observation_stamp_ns": 1931030000000,
+      "last_observed_xy": [
+        1392.915612916995,
+        -134.5517505327841
+      ],
+      "misses": 2
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 5.472789676971098,
+      "duration_sec": 1.8,
+      "ekf_velocity_mps": 4.243145666661272,
+      "endpoint_average_speed_mps": 3.040438709428388,
+      "first_stamp_ns": 1821306000000,
+      "first_xy": [
+        511.44464122671616,
+        890.5747396254357
+      ],
+      "hits": 3,
+      "internal_track_id": 8,
+      "last_observation_stamp_ns": 1823106000000,
+      "last_observed_xy": [
+        513.359606739393,
+        895.7015645623356
+      ],
+      "misses": 0
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 348.75356174075205,
+      "duration_sec": 244.822,
+      "ekf_velocity_mps": 23.989565869188628,
+      "endpoint_average_speed_mps": 1.4245188820479862,
+      "first_stamp_ns": 1933432000000,
+      "first_xy": [
+        1393.7670252653875,
+        -132.0234883749425
+      ],
+      "hits": 16,
+      "internal_track_id": 9,
+      "last_observation_stamp_ns": 2178254000000,
+      "last_observed_xy": [
+        1610.902003291226,
+        140.88940641857795
+      ],
+      "misses": 2
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 1479.9983635896588,
+      "duration_sec": 166.596,
+      "ekf_velocity_mps": 18.331081337706806,
+      "endpoint_average_speed_mps": 8.883756894461204,
+      "first_stamp_ns": 2179286000000,
+      "first_xy": [
+        1608.6383938919648,
+        139.76745284114688
+      ],
+      "hits": 9,
+      "internal_track_id": 10,
+      "last_observation_stamp_ns": 2345882000000,
+      "last_observed_xy": [
+        162.4000068577917,
+        -174.54081001056474
+      ],
+      "misses": 2
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 272.4056878100484,
+      "duration_sec": 45.081,
+      "ekf_velocity_mps": 13.040301480259796,
+      "endpoint_average_speed_mps": 6.042583079568962,
+      "first_stamp_ns": 2345948000000,
+      "first_xy": [
+        162.39696126982682,
+        -174.4826180289082
+      ],
+      "hits": 40,
+      "internal_track_id": 11,
+      "last_observation_stamp_ns": 2391029000000,
+      "last_observed_xy": [
+        357.775142885315,
+        -364.3041787112787
+      ],
+      "misses": 0
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 788.5580528417526,
+      "duration_sec": 79.84400000000001,
+      "ekf_velocity_mps": 35.81596425396446,
+      "endpoint_average_speed_mps": 9.876234317440916,
+      "first_stamp_ns": 2391130000000,
+      "first_xy": [
+        357.9132101512451,
+        -364.37644738254744
+      ],
+      "hits": 15,
+      "internal_track_id": 12,
+      "last_observation_stamp_ns": 2470974000000,
+      "last_observed_xy": [
+        607.331529085189,
+        383.6972821934494
+      ],
+      "misses": 0
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 4.239466328410424,
+      "duration_sec": 1.5330000000000001,
+      "ekf_velocity_mps": 3.0796774616014266,
+      "endpoint_average_speed_mps": 2.765470533861986,
+      "first_stamp_ns": 2481510000000,
+      "first_xy": [
+        513.6367938093675,
+        896.5990741902926
+      ],
+      "hits": 7,
+      "internal_track_id": 14,
+      "last_observation_stamp_ns": 2483043000000,
+      "last_observed_xy": [
+        517.5109060473808,
+        894.8773514724888
+      ],
+      "misses": 1
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 3.5680115674688553,
+      "duration_sec": 79.748,
+      "ekf_velocity_mps": 2.0508499183419904,
+      "endpoint_average_speed_mps": 0.04474107899218607,
+      "first_stamp_ns": 2481743000000,
+      "first_xy": [
+        517.3144125725589,
+        897.1920497125409
+      ],
+      "hits": 20,
+      "internal_track_id": 15,
+      "last_observation_stamp_ns": 2561491000000,
+      "last_observed_xy": [
+        518.3319849963254,
+        893.7722174201643
+      ],
+      "misses": 0
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 2.6688820665777566,
+      "duration_sec": 1.334,
+      "ekf_velocity_mps": 2.8824148236905307,
+      "endpoint_average_speed_mps": 2.0006612193236557,
+      "first_stamp_ns": 2558857000000,
+      "first_xy": [
+        519.7033228643709,
+        896.7241242687646
+      ],
+      "hits": 23,
+      "internal_track_id": 17,
+      "last_observation_stamp_ns": 2560191000000,
+      "last_observed_xy": [
+        517.8821821161424,
+        894.7731301989525
+      ],
+      "misses": 1
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 349.9578705691894,
+      "duration_sec": 51.112,
+      "ekf_velocity_mps": 15.311676517990191,
+      "endpoint_average_speed_mps": 6.846882739262588,
+      "first_stamp_ns": 2744396000000,
+      "first_xy": [
+        1611.3595496596802,
+        138.29782571428208
+      ],
+      "hits": 3,
+      "internal_track_id": 19,
+      "last_observation_stamp_ns": 2795508000000,
+      "last_observed_xy": [
+        1388.54569471831,
+        -131.56231810004186
+      ],
+      "misses": 2
+    },
+    {
+      "class_id": 6,
+      "class_name": "suv_camo",
+      "confirmed": true,
+      "displacement_m": 6.0613967752479505,
+      "duration_sec": 15.906,
+      "ekf_velocity_mps": 1.1168818311445377,
+      "endpoint_average_speed_mps": 0.38107612066188545,
+      "first_stamp_ns": 2916603000000,
+      "first_xy": [
+        1370.0778742412556,
+        108.21861959523092
+      ],
+      "hits": 5,
+      "internal_track_id": 23,
+      "last_observation_stamp_ns": 2932509000000,
+      "last_observed_xy": [
+        1368.0927172808235,
+        102.49151887065531
+      ],
+      "misses": 0
+    },
+    {
+      "class_id": 7,
+      "class_name": "person_red",
+      "confirmed": true,
+      "displacement_m": 5.188430722422953,
+      "duration_sec": 2.7030000000000003,
+      "ekf_velocity_mps": 1.9489324162830124,
+      "endpoint_average_speed_mps": 1.9195082213921393,
+      "first_stamp_ns": 1357518000000,
+      "first_xy": [
+        1261.7484365250912,
+        -298.47602193495794
+      ],
+      "hits": 41,
+      "internal_track_id": 3,
+      "last_observation_stamp_ns": 1360221000000,
+      "last_observed_xy": [
+        1259.9372196024326,
+        -303.33804894233435
+      ],
+      "misses": 0
+    },
+    {
+      "class_id": 7,
+      "class_name": "person_red",
+      "confirmed": true,
+      "displacement_m": 5.322621335547931,
+      "duration_sec": 3.101,
+      "ekf_velocity_mps": 2.018317148248615,
+      "endpoint_average_speed_mps": 1.7164209401960435,
+      "first_stamp_ns": 2731526000000,
+      "first_xy": [
+        1585.2679192772293,
+        -83.01446416556249
+      ],
+      "hits": 4,
+      "internal_track_id": 18,
+      "last_observation_stamp_ns": 2734627000000,
+      "last_observed_xy": [
+        1589.0020494959592,
+        -79.22150102427067
+      ],
+      "misses": 0
+    },
+    {
+      "class_id": 7,
+      "class_name": "person_red",
+      "confirmed": true,
+      "displacement_m": 6.1691904198289045,
+      "duration_sec": 5.437,
+      "ekf_velocity_mps": 3.0504738780048335,
+      "endpoint_average_speed_mps": 1.1346680926667103,
+      "first_stamp_ns": 2861287000000,
+      "first_xy": [
+        1584.2925845135214,
+        -71.52029106859477
+      ],
+      "hits": 15,
+      "internal_track_id": 21,
+      "last_observation_stamp_ns": 2866724000000,
+      "last_observed_xy": [
+        1587.1203586426682,
+        -66.03735354290318
+      ],
+      "misses": 0
+    },
+    {
+      "class_id": 7,
+      "class_name": "person_red",
+      "confirmed": true,
+      "displacement_m": 9.075220493335149,
+      "duration_sec": 6.104,
+      "ekf_velocity_mps": 7.3609496018850225,
+      "endpoint_average_speed_mps": 1.4867661358674882,
+      "first_stamp_ns": 2866789000000,
+      "first_xy": [
+        1586.310163999425,
+        -70.02284170695577
+      ],
+      "hits": 19,
+      "internal_track_id": 22,
+      "last_observation_stamp_ns": 2872893000000,
+      "last_observed_xy": [
+        1595.347571390744,
+        -69.1952580882301
+      ],
+      "misses": 0
+    }
+  ],
+  "measurement_stamps": 273,
+  "schema_version": 1,
+  "total_batches": 84152
+}

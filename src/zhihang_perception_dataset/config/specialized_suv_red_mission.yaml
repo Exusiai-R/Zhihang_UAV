@@ -1,0 +1,81 @@
+# Team-owned, close-range collection route.  It is never used by the formal
+# fleet launch. Coordinates are relative to UAV0's observed home position.
+uav_id: 0
+vehicle_ns: /standard_vtol_0
+command_ns: /xtdrone/standard_vtol_0
+enable_control: false
+allow_arm: false
+control_authorization: ""
+setpoint_rate_hz: 15.0
+state_timeout_sec: 6.0
+pose_timeout_sec: 1.0
+image_timeout_sec: 1.0
+camera_info_timeout_sec: 2.0
+extended_state_timeout_sec: 4.0
+clock_timeout_sec: 1.5
+graph_timeout_sec: 5.0
+watchdog_timeout_sec: 1.0
+prearm_health_loss_grace_sec: 4.0
+preflight_stable_sec: 2.0
+preflight_position_tolerance: 0.5
+preflight_yaw_tolerance: 0.2
+require_image: false
+require_camera_info: true
+max_target_step: 25.0
+
+mission:
+  waypoints_relative: true
+  prestream_duration: 2.0
+  takeoff_altitude: 10.0
+  return_altitude: 10.0
+  position_tolerance: 1.0
+  altitude_tolerance: 0.6
+  takeoff_hold: 1.0
+  return_hold: 1.0
+  landed_hold: 3.0
+  landed_altitude_tolerance: 0.35
+  landing_rate: 0.5
+  command_retry_interval: 1.0
+  mode_timeout: 10.0
+  arm_timeout: 10.0
+  takeoff_timeout: 45.0
+  waypoint_timeout: 75.0
+  return_timeout: 90.0
+  landing_timeout: 90.0
+  disarm_timeout: 15.0
+  failsafe_land_delay: 5.0
+  takeoff_radius: 100.0
+  max_mission_radius: 60.0
+  max_altitude: 20.0
+  max_command_attempts: 3
+  # Three nested loops, at 8/12/16 m. They look at the same team-owned
+  # target zone from different ranges and headings, yielding useful small,
+  # medium and large target examples without long map transit.
+  waypoints:
+    - {x: 8.0,  y: -20.0, z: 8.0,  yaw: 0.80,  hold: 0.4}
+    - {x: 22.0, y: -20.0, z: 8.0,  yaw: 1.57,  hold: 0.4}
+    - {x: 24.0, y: -4.0,  z: 8.0,  yaw: 1.57,  hold: 0.5}
+    - {x: 38.0, y: -8.0,  z: 8.0,  yaw: 2.50,  hold: 0.4}
+    - {x: 38.0, y: 12.0,  z: 8.0,  yaw: -2.50, hold: 0.4}
+    - {x: 24.0, y: 4.0,   z: 8.0,  yaw: -1.57, hold: 0.5}
+    - {x: 22.0, y: 22.0,  z: 8.0,  yaw: -1.57, hold: 0.4}
+    - {x: 8.0,  y: 12.0,  z: 8.0,  yaw: -0.80, hold: 0.4}
+    - {x: 8.0,  y: -4.0,  z: 8.0,  yaw: 0.00,  hold: 0.4}
+    - {x: 8.0,  y: -20.0, z: 12.0, yaw: 0.80,  hold: 0.4}
+    - {x: 22.0, y: -20.0, z: 12.0, yaw: 1.57,  hold: 0.4}
+    - {x: 24.0, y: -4.0,  z: 12.0, yaw: 1.57,  hold: 0.5}
+    - {x: 38.0, y: -8.0,  z: 12.0, yaw: 2.50,  hold: 0.4}
+    - {x: 38.0, y: 12.0,  z: 12.0, yaw: -2.50, hold: 0.4}
+    - {x: 24.0, y: 4.0,   z: 12.0, yaw: -1.57, hold: 0.5}
+    - {x: 22.0, y: 22.0,  z: 12.0, yaw: -1.57, hold: 0.4}
+    - {x: 8.0,  y: 12.0,  z: 12.0, yaw: -0.80, hold: 0.4}
+    - {x: 8.0,  y: -4.0,  z: 12.0, yaw: 0.00,  hold: 0.4}
+    - {x: 8.0,  y: -20.0, z: 16.0, yaw: 0.80,  hold: 0.4}
+    - {x: 22.0, y: -20.0, z: 16.0, yaw: 1.57,  hold: 0.4}
+    - {x: 24.0, y: -4.0,  z: 16.0, yaw: 1.57,  hold: 0.5}
+    - {x: 38.0, y: -8.0,  z: 16.0, yaw: 2.50,  hold: 0.4}
+    - {x: 38.0, y: 12.0,  z: 16.0, yaw: -2.50, hold: 0.4}
+    - {x: 24.0, y: 4.0,   z: 16.0, yaw: -1.57, hold: 0.5}
+    - {x: 22.0, y: 22.0,  z: 16.0, yaw: -1.57, hold: 0.4}
+    - {x: 8.0,  y: 12.0,  z: 16.0, yaw: -0.80, hold: 0.4}
+    - {x: 8.0,  y: -4.0,  z: 16.0, yaw: 0.00,  hold: 0.4}

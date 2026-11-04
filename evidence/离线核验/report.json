@@ -1,0 +1,179 @@
+{
+  "checks": {
+    "dynamic_classes": false,
+    "dynamic_fragments": true,
+    "dynamic_switches": true,
+    "pose_gap_p95": true,
+    "static_count": true,
+    "static_duplicates": true,
+    "static_median": true,
+    "static_p90": true,
+    "static_wrong_merge": true,
+    "sync_valid_rate": true
+  },
+  "dynamic": {
+    "associated_samples": 15,
+    "confirmed_classes": [
+      "person_red"
+    ],
+    "fragmentation_rate": 0.0,
+    "fragments": 0,
+    "id_switch_rate": 0.0,
+    "id_switches": 0,
+    "tracked_objects": 1
+  },
+  "evidence_sha256": {
+    "team_bag": "60c1dc4237199f1061324605d2c6dab62d29607be290d26e5efd7843aced7f82",
+    "truth_bag": "28e7d5ed59058e62187b2b2242b0aa34548f020c856a14004ec51fec1e36b47b"
+  },
+  "manifest_run_id": "20260815T120025Z",
+  "passed": false,
+  "schema_version": 1,
+  "static": {
+    "confirmed_count": 6,
+    "duplicate_count": 0,
+    "duplicate_rate": 0.0,
+    "localization_median_m": 2.7725442398373925,
+    "localization_p90_m": 6.856799829784798,
+    "matches": [
+      [
+        5,
+        0,
+        6.856799829784798
+      ],
+      [
+        0,
+        1,
+        5.696278230601662
+      ],
+      [
+        3,
+        2,
+        1.5293326056347258
+      ],
+      [
+        4,
+        3,
+        1.8699503667539241
+      ],
+      [
+        2,
+        4,
+        1.8972984447676575
+      ],
+      [
+        1,
+        5,
+        3.647790034907127
+      ]
+    ],
+    "predicted_count": 6,
+    "truth_count": 6,
+    "wrong_merge_count": 0,
+    "wrong_merge_rate": 0.0
+  },
+  "synchronization": {
+    "batch_count": 84152,
+    "per_topic": {
+      "/team/localization/uav0/observation_batches": {
+        "sync_valid_rate": 0.9995978062157221,
+        "total": 27350,
+        "valid": 27339
+      },
+      "/team/localization/uav1/observation_batches": {
+        "sync_valid_rate": 0.9991769547325103,
+        "total": 29160,
+        "valid": 29136
+      },
+      "/team/localization/uav2/observation_batches": {
+        "sync_valid_rate": 0.9998191158382173,
+        "total": 27642,
+        "valid": 27637
+      }
+    },
+    "pose_gap_max_ms": 39.84001541137695,
+    "pose_gap_p50_ms": 24.612693786621094,
+    "pose_gap_p95_ms": 36.30721664428711,
+    "pose_gap_sample_count": 84112,
+    "sync_valid_rate": 0.9995246696454035,
+    "valid_count": 84112
+  },
+  "time_overlap_ns": [
+    1152353000000,
+    3122894000000
+  ],
+  "topics": {
+    "team": [
+      "/standard_vtol_0/camera/camera_info",
+      "/standard_vtol_0/mavros/extended_state",
+      "/standard_vtol_0/mavros/local_position/pose",
+      "/standard_vtol_0/mavros/local_position/velocity_local",
+      "/standard_vtol_0/mavros/state",
+      "/standard_vtol_1/camera/camera_info",
+      "/standard_vtol_1/mavros/extended_state",
+      "/standard_vtol_1/mavros/local_position/pose",
+      "/standard_vtol_1/mavros/local_position/velocity_local",
+      "/standard_vtol_1/mavros/state",
+      "/standard_vtol_2/camera/camera_info",
+      "/standard_vtol_2/mavros/extended_state",
+      "/standard_vtol_2/mavros/local_position/pose",
+      "/standard_vtol_2/mavros/local_position/velocity_local",
+      "/standard_vtol_2/mavros/state",
+      "/team/fleet/progress",
+      "/team/fusion/dynamic_tracks",
+      "/team/fusion/ready",
+      "/team/fusion/static_targets",
+      "/team/fusion/status",
+      "/team/fusion/uav0/ready",
+      "/team/fusion/uav0/status",
+      "/team/fusion/uav1/ready",
+      "/team/fusion/uav1/status",
+      "/team/fusion/uav2/ready",
+      "/team/fusion/uav2/status",
+      "/team/localization/uav0/observation_batches",
+      "/team/localization/uav0/ready",
+      "/team/localization/uav0/status",
+      "/team/localization/uav0/world_from_local",
+      "/team/localization/uav1/observation_batches",
+      "/team/localization/uav1/ready",
+      "/team/localization/uav1/status",
+      "/team/localization/uav1/world_from_local",
+      "/team/localization/uav2/observation_batches",
+      "/team/localization/uav2/ready",
+      "/team/localization/uav2/status",
+      "/team/localization/uav2/world_from_local",
+      "/team/perception/ready",
+      "/team/perception/status",
+      "/team/perception/uav0/detections",
+      "/team/perception/uav0/pipeline_health",
+      "/team/perception/uav0/ready",
+      "/team/perception/uav0/status",
+      "/team/perception/uav1/detections",
+      "/team/perception/uav1/pipeline_health",
+      "/team/perception/uav1/ready",
+      "/team/perception/uav1/status",
+      "/team/perception/uav2/detections",
+      "/team/perception/uav2/pipeline_health",
+      "/team/perception/uav2/ready",
+      "/team/perception/uav2/status",
+      "/team/uav0/fleet/status",
+      "/team/uav0/mission_state",
+      "/team/uav0/status",
+      "/team/uav0/watchdog/status",
+      "/team/uav0/watchdog/tripped",
+      "/team/uav1/fleet/status",
+      "/team/uav1/mission_state",
+      "/team/uav1/status",
+      "/team/uav1/watchdog/status",
+      "/team/uav1/watchdog/tripped",
+      "/team/uav2/fleet/status",
+      "/team/uav2/mission_state",
+      "/team/uav2/status",
+      "/team/uav2/watchdog/status",
+      "/team/uav2/watchdog/tripped"
+    ],
+    "truth": [
+      "/team/offline_eval/target_truth"
+    ]
+  }
+}

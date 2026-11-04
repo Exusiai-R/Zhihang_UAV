@@ -1,0 +1,6 @@
+# Install in a Python environment that can also import ROS Noetic packages.
+# Do not install the CPU-only onnxruntime wheel in the same environment.
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+onnxruntime-gpu==1.22.0
+psutil==5.9.8

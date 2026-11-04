@@ -1,0 +1,36 @@
+<launch>
+  <arg name="python_executable"
+       default="$(optenv ZH_RUNTIME_PYTHON /home/exusiai/zhihang_envs/dataset_py38/bin/python3)"/>
+  <arg name="model_path"
+       default="$(optenv ZH_PERCEPTION_MODEL /home/exusiai/Desktop/zhihang_team_ws/train_result/models/yolo26n_best_fp32_960.onnx)"/>
+  <arg name="runtime_config"
+       default="$(find zhihang_perception_runtime)/config/runtime_three_uav.yaml"/>
+  <arg name="contract_config"
+       default="$(find zhihang_perception_runtime)/config/model_contract.yaml"/>
+  <arg name="publish_debug_image" default="false"/>
+  <arg name="debug_authorization" default=""/>
+  <arg name="jpeg_quality" default="80"/>
+  <arg name="execution_provider" default="cpu"/>
+  <arg name="expected_model_filename"
+       default="$(optenv ZH_LOCAL_MODEL_NAME yolo26n_best_fp32_960.onnx)"/>
+  <arg name="expected_model_sha256"
+       default="$(optenv ZH_LOCAL_MODEL_SHA256 82bdf80ce6744205f6b7316ba2709c7e5a9a24d5bb722d5cca4f89e1a3c1f42b)"/>
+
+  <node pkg="zhihang_perception_runtime"
+        type="central_perception_runtime_node.py"
+        name="central_perception_runtime"
+        output="screen"
+        launch-prefix="$(arg python_executable)"
+        respawn="false"
+        required="false">
+    <rosparam command="load" file="$(arg runtime_config)"/>
+    <rosparam command="load" file="$(arg contract_config)"/>
+    <param name="model_path" value="$(arg model_path)"/>
+    <param name="publish_debug_image" value="$(arg publish_debug_image)"/>
+    <param name="debug_authorization" value="$(arg debug_authorization)"/>
+    <param name="jpeg_quality" value="$(arg jpeg_quality)"/>
+    <param name="execution_provider" value="$(arg execution_provider)"/>
+    <param name="expected_model_filename" value="$(arg expected_model_filename)"/>
+    <param name="expected_model_sha256" value="$(arg expected_model_sha256)"/>
+  </node>
+</launch>

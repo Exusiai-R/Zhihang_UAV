@@ -1,0 +1,15 @@
+# Paths are relative to this file after extraction on the upper host.
+path: ../data/base8
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: prius_hybrid
+  1: car_lexus
+  2: car_opel
+  3: person_white
+  4: prius_hybrid_camo
+  5: fire_truck
+  6: suv_camo
+  7: person_red
+

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- Three non-controlling adapters plus a non-actionable fleet observer. -->
+<launch>
+  <include file="$(find zhihang_single_uav)/launch/three_uav_shadow.launch"/>
+  <include file="$(find zhihang_fleet_manager)/launch/fleet_shadow.launch"/>
+</launch>

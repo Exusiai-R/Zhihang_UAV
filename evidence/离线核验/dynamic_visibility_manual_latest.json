@@ -1,0 +1,348 @@
+{
+  "authorization": "EVALUATE_BAG_ONLY",
+  "classes": {
+    "person_red": {
+      "all": {
+        "best_iou": {
+          "max": 0.0,
+          "median": 0.0
+        },
+        "distance_m": {
+          "max": 641.1927724016805,
+          "median": 50.25723824546044,
+          "min": 47.79367252591701
+        },
+        "edge_clipped_frames": 33,
+        "iou_0_10_frames": 0,
+        "iou_0_30_frames": 0,
+        "iou_0_50_frames": 0,
+        "matched_confidence": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_ground_range_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_localization_error_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_projection_rejections": 0,
+        "projected_frames": 56,
+        "recall_iou_0_30": 0.0,
+        "same_class_detection_frames": 40,
+        "short_side_px": {
+          "max": 36.96612297085312,
+          "median": 18.351376364073474,
+          "min": 3.0235645586642477,
+          "p90": 33.00517304935236
+        },
+        "usable_12px_frames": 13,
+        "usable_6px_frames": 13
+      },
+      "uav0": {
+        "best_iou": {
+          "max": 0.0,
+          "median": 0.0
+        },
+        "distance_m": {
+          "max": 641.1927724016805,
+          "median": 641.1927724016805,
+          "min": 641.1927724016805
+        },
+        "edge_clipped_frames": 0,
+        "iou_0_10_frames": 0,
+        "iou_0_30_frames": 0,
+        "iou_0_50_frames": 0,
+        "matched_confidence": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_ground_range_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_localization_error_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_projection_rejections": 0,
+        "projected_frames": 1,
+        "recall_iou_0_30": 0.0,
+        "same_class_detection_frames": 0,
+        "short_side_px": {
+          "max": 3.2094101611534285,
+          "median": 3.2094101611534285,
+          "min": 3.2094101611534285,
+          "p90": 3.2094101611534285
+        },
+        "usable_12px_frames": 0,
+        "usable_6px_frames": 0
+      },
+      "uav1": {
+        "best_iou": {
+          "max": 0.0,
+          "median": 0.0
+        },
+        "distance_m": {
+          "max": 333.9787375728707,
+          "median": 333.5042191010919,
+          "min": 332.73532647734726
+        },
+        "edge_clipped_frames": 1,
+        "iou_0_10_frames": 0,
+        "iou_0_30_frames": 0,
+        "iou_0_50_frames": 0,
+        "matched_confidence": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_ground_range_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_localization_error_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_projection_rejections": 0,
+        "projected_frames": 4,
+        "recall_iou_0_30": 0.0,
+        "same_class_detection_frames": 0,
+        "short_side_px": {
+          "max": 4.484840334148544,
+          "median": 3.2100658983331414,
+          "min": 3.1004258636152144,
+          "p90": 4.484840334148544
+        },
+        "usable_12px_frames": 0,
+        "usable_6px_frames": 0
+      },
+      "uav2": {
+        "best_iou": {
+          "max": 0.0,
+          "median": 0.0
+        },
+        "distance_m": {
+          "max": 451.50910364216844,
+          "median": 49.89704512796836,
+          "min": 47.79367252591701
+        },
+        "edge_clipped_frames": 32,
+        "iou_0_10_frames": 0,
+        "iou_0_30_frames": 0,
+        "iou_0_50_frames": 0,
+        "matched_confidence": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_ground_range_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_localization_error_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_projection_rejections": 0,
+        "projected_frames": 51,
+        "recall_iou_0_30": 0.0,
+        "same_class_detection_frames": 40,
+        "short_side_px": {
+          "max": 36.96612297085312,
+          "median": 20.295544812034052,
+          "min": 3.0235645586642477,
+          "p90": 33.00517304935236
+        },
+        "usable_12px_frames": 13,
+        "usable_6px_frames": 13
+      }
+    },
+    "suv_camo": {
+      "all": {
+        "best_iou": {
+          "max": 0.7142991319982827,
+          "median": 0.0
+        },
+        "distance_m": {
+          "max": 1362.3313136317697,
+          "median": 455.6599780091614,
+          "min": 25.929571044309238
+        },
+        "edge_clipped_frames": 27,
+        "iou_0_10_frames": 39,
+        "iou_0_30_frames": 39,
+        "iou_0_50_frames": 39,
+        "matched_confidence": {
+          "max": 0.9623482823371887,
+          "median": 0.9479228258132935,
+          "min": 0.3674163818359375
+        },
+        "matched_ground_range_m": {
+          "max": 23.605127001537003,
+          "median": 13.837671166623021,
+          "min": 3.8923257746046698
+        },
+        "matched_localization_error_m": {
+          "max": 1.4850602431428033,
+          "median": 0.7925596835538815,
+          "min": 0.5767854996257834
+        },
+        "matched_projection_rejections": 0,
+        "projected_frames": 217,
+        "recall_iou_0_30": 0.17972350230414746,
+        "same_class_detection_frames": 39,
+        "short_side_px": {
+          "max": 73.67860107781826,
+          "median": 7.62184730735521,
+          "min": 3.000859280979512,
+          "p90": 59.38176904736338
+        },
+        "usable_12px_frames": 43,
+        "usable_6px_frames": 125
+      },
+      "uav0": {
+        "best_iou": {
+          "max": 0.7142991319982827,
+          "median": 0.0
+        },
+        "distance_m": {
+          "max": 1362.3313136317697,
+          "median": 463.99055448683475,
+          "min": 25.929571044309238
+        },
+        "edge_clipped_frames": 16,
+        "iou_0_10_frames": 39,
+        "iou_0_30_frames": 39,
+        "iou_0_50_frames": 39,
+        "matched_confidence": {
+          "max": 0.9623482823371887,
+          "median": 0.9479228258132935,
+          "min": 0.3674163818359375
+        },
+        "matched_ground_range_m": {
+          "max": 23.605127001537003,
+          "median": 13.837671166623021,
+          "min": 3.8923257746046698
+        },
+        "matched_localization_error_m": {
+          "max": 1.4850602431428033,
+          "median": 0.7925596835538815,
+          "min": 0.5767854996257834
+        },
+        "matched_projection_rejections": 0,
+        "projected_frames": 109,
+        "recall_iou_0_30": 0.3577981651376147,
+        "same_class_detection_frames": 39,
+        "short_side_px": {
+          "max": 73.67860107781826,
+          "median": 6.167860444374924,
+          "min": 3.0100234399995713,
+          "p90": 65.9113150821996
+        },
+        "usable_12px_frames": 33,
+        "usable_6px_frames": 42
+      },
+      "uav1": {
+        "best_iou": {
+          "max": 0.0,
+          "median": 0.0
+        },
+        "distance_m": {
+          "max": 1004.6614385229768,
+          "median": 489.39731661356194,
+          "min": 421.3228416200104
+        },
+        "edge_clipped_frames": 3,
+        "iou_0_10_frames": 0,
+        "iou_0_30_frames": 0,
+        "iou_0_50_frames": 0,
+        "matched_confidence": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_ground_range_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_localization_error_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_projection_rejections": 0,
+        "projected_frames": 43,
+        "recall_iou_0_30": 0.0,
+        "same_class_detection_frames": 0,
+        "short_side_px": {
+          "max": 9.642149462863784,
+          "median": 6.206938439612742,
+          "min": 3.000859280979512,
+          "p90": 8.906512889652731
+        },
+        "usable_12px_frames": 0,
+        "usable_6px_frames": 31
+      },
+      "uav2": {
+        "best_iou": {
+          "max": 0.0,
+          "median": 0.0
+        },
+        "distance_m": {
+          "max": 1030.1697791213965,
+          "median": 270.59570493137323,
+          "min": 252.58797847039662
+        },
+        "edge_clipped_frames": 8,
+        "iou_0_10_frames": 0,
+        "iou_0_30_frames": 0,
+        "iou_0_50_frames": 0,
+        "matched_confidence": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_ground_range_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_localization_error_m": {
+          "max": null,
+          "median": null,
+          "min": null
+        },
+        "matched_projection_rejections": 0,
+        "projected_frames": 65,
+        "recall_iou_0_30": 0.0,
+        "same_class_detection_frames": 0,
+        "short_side_px": {
+          "max": 15.144475269446822,
+          "median": 10.105340347457059,
+          "min": 3.1521490127566243,
+          "p90": 12.657717443755388
+        },
+        "usable_12px_frames": 10,
+        "usable_6px_frames": 52
+      }
+    }
+  },
+  "schema_version": 1,
+  "sync_rejected_frames": 0,
+  "warning": "Truth projection does not resolve visual occlusion."
+}

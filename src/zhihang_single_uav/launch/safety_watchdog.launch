@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="vehicle_ns" default="/standard_vtol_0"/>
+  <arg name="uav_id" default="0"/>
+  <arg name="team_ns" default="/team/single_uav"/>
+  <arg name="node_name" default="zhihang_single_uav_safety_watchdog"/>
+  <arg name="enable_watchdog" default="false"/>
+  <arg name="watchdog_authorization" default=""/>
+  <arg name="heartbeat_timeout_sec" default="30.0"/>
+  <arg name="land_delay_sec" default="60.0"/>
+  <arg name="retry_interval_sec" default="1.0"/>
+  <arg name="state_timeout_sec" default="60.0"/>
+  <arg name="mode_call_timeout_sec" default="2.0"/>
+  <arg name="trip_log_error" default="true"/>
+
+  <node pkg="zhihang_single_uav"
+        type="safety_watchdog_node.py"
+        name="$(arg node_name)"
+        output="screen"
+        respawn="false">
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="team_ns" value="$(arg team_ns)"/>
+    <param name="vehicle_ns" value="$(arg vehicle_ns)"/>
+    <param name="enable_watchdog" type="bool" value="$(arg enable_watchdog)"/>
+    <param name="watchdog_authorization" value="$(arg watchdog_authorization)"/>
+    <param name="heartbeat_timeout_sec" value="$(arg heartbeat_timeout_sec)"/>
+    <param name="land_delay_sec" value="$(arg land_delay_sec)"/>
+    <param name="retry_interval_sec" value="$(arg retry_interval_sec)"/>
+    <param name="state_timeout_sec" value="$(arg state_timeout_sec)"/>
+    <param name="mode_call_timeout_sec" value="$(arg mode_call_timeout_sec)"/>
+    <param name="trip_log_error" type="bool" value="$(arg trip_log_error)"/>
+  </node>
+</launch>

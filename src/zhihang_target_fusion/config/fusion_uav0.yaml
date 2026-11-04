@@ -1,0 +1,18 @@
+world_frame: map
+accepted_uav_ids: [uav0]
+observation_batches_topic: /team/localization/uav0/observation_batches
+static_targets_topic: /team/fusion/static_targets
+dynamic_tracks_topic: /team/fusion/dynamic_tracks
+status_topic: /team/fusion/status
+ready_topic: /team/fusion/ready
+liveness_timeout_sec: 2.0
+
+publish_tentative: false
+confirm_hits: 3
+static_distance_gate_m: 2.5
+dynamic_process_acceleration_std: 1.5
+dynamic_initial_velocity_std: 5.0
+dynamic_mahalanobis_gate_sq: 9.21
+dynamic_max_misses: 3
+dynamic_max_coast_sec: 3.0
+event_time_max_wait_sec: 1.5

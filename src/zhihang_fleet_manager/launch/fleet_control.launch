@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- Authorized coordinator only.  It never launches vehicle adapters. -->
+<launch>
+  <arg name="config" default="$(find zhihang_fleet_manager)/config/fleet_control.yaml"/>
+  <arg name="fleet_authorization" default=""/>
+
+  <node pkg="zhihang_fleet_manager"
+        type="fleet_control_node.py"
+        name="zhihang_fleet_control"
+        output="screen"
+        required="true">
+    <rosparam command="load" file="$(arg config)"/>
+    <param name="fleet_authorization" value="$(arg fleet_authorization)"/>
+  </node>
+</launch>

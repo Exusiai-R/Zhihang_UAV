@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>zhihang_perception_msgs</name>
+  <version>0.1.0</version>
+  <description>Internal ROS message contracts for Zhihang perception, localization, and tracking.</description>
+
+  <maintainer email="team@example.invalid">Zhihang Team</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>message_generation</build_depend>
+
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+
+  <exec_depend>message_runtime</exec_depend>
+
+  <export/>
+</package>

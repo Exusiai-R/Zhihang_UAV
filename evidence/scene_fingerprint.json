@@ -1,0 +1,8 @@
+{
+  "algorithm": "sha256(first_offline_truth_snapshot_canonical_json)",
+  "independence_rule": "holdout fingerprint must differ from every training run",
+  "official_seed_control_available": false,
+  "schema_version": 1,
+  "sha256": "378f21db6800acac07adefc2f8e9eec7d3d90e752ce8c4cb29ec0bdd5d0d8195",
+  "target_count": 8
+}

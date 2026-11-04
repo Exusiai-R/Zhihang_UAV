@@ -1,0 +1,28 @@
+dataset_version: dynamic_targets_20260809
+seed: 20260809
+image_size: 1280
+epochs: 80
+patience: 20
+optimizer: auto
+augment:
+  degrees: 5
+  translate: 0.08
+  scale: 0.35
+  fliplr: 0.5
+  flipud: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.45
+  hsv_v: 0.35
+  mosaic: 0.30
+  close_mosaic: 15
+  mixup: 0.0
+  copy_paste: 0.0
+acceptance:
+  official_precision_min: 0.90
+  official_recall_min: 0.80
+  false_positive_images_per_200_max: 2
+  base8_map50_drop_max: 0.02
+  other_class_recall_drop_max: 0.03
+  pt_onnx_agreement_min: 0.99
+  remote_p95_ms_max: 100
+

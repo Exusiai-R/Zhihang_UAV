@@ -1,0 +1,19 @@
+# Formal-run limits use ROS simulation time.  A slow virtual-machine wall clock
+# therefore cannot cause a false timeout, while a genuinely stuck vehicle still
+# returns early enough to protect the final 300 simulation seconds.
+state_timeout_sec: 30.0
+pose_timeout_sec: 5.0
+clock_timeout_sec: 15.0
+pipeline_health_timeout_sec: 30.0
+
+mission:
+  mode_timeout: 45.0
+  arm_timeout: 45.0
+  takeoff_timeout: 180.0
+  waypoint_timeout: 120.0
+  progress_timeout: 60.0
+  return_timeout: 300.0
+  landing_timeout: 240.0
+  disarm_timeout: 90.0
+  follow_max_sec: 60.0
+  follow_stale_sec: 5.0

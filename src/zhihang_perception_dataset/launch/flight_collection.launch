@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="target_count" default="600"/>
+  <arg name="run_id" default="run0"/>
+  <arg name="output_root" default="/home/exusiai/Desktop/zhihang_team_ws/output/datasets/zhihang_v1"/>
+  <arg name="offline_truth_authorization" default=""/>
+  <arg name="terminal_timeout" default="1200"/>
+  <arg name="dedup_hamming_threshold" default="1"/>
+  <arg name="completion_marker" default=""/>
+  <arg name="global_flight_dedup" default="true"/>
+  <arg name="layout_attempt" default="0"/>
+  <arg name="clone_profile" default="all"/>
+  <arg name="minimum_free_gib" default="16"/>
+  <arg name="require_visible_targets" default="false"/>
+  <arg name="minimum_target_pixels" default="3"/>
+  <node pkg="zhihang_perception_dataset" type="collect_flight.py"
+        name="zhihang_flight_dataset_collector" output="screen" required="true">
+    <param name="config" value="$(find zhihang_perception_dataset)/config/collection.yaml"/>
+    <param name="bounds" value="$(find zhihang_perception_dataset)/config/model_bounds.yaml"/>
+    <param name="target_count" value="$(arg target_count)"/>
+    <param name="run_id" value="$(arg run_id)"/>
+    <param name="output_root" value="$(arg output_root)"/>
+    <param name="offline_truth_authorization" value="$(arg offline_truth_authorization)"/>
+    <param name="terminal_timeout" value="$(arg terminal_timeout)"/>
+    <param name="dedup_hamming_threshold" value="$(arg dedup_hamming_threshold)"/>
+    <param name="completion_marker" value="$(arg completion_marker)"/>
+    <param name="global_flight_dedup" value="$(arg global_flight_dedup)"/>
+    <param name="layout_attempt" value="$(arg layout_attempt)"/>
+    <param name="clone_profile" value="$(arg clone_profile)"/>
+    <param name="minimum_free_gib" value="$(arg minimum_free_gib)"/>
+    <param name="require_visible_targets" value="$(arg require_visible_targets)"/>
+    <param name="minimum_target_pixels" value="$(arg minimum_target_pixels)"/>
+  </node>
+</launch>

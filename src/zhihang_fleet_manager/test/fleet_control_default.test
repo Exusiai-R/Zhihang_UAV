@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<launch>
+  <include file="$(find zhihang_fleet_manager)/launch/fleet_control.launch"/>
+  <test test-name="fleet_control_default_contract"
+        pkg="zhihang_fleet_manager"
+        type="fleet_control_default_ros.py"
+        time-limit="20"/>
+</launch>

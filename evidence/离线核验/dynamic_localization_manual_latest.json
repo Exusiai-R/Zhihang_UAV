@@ -1,0 +1,164 @@
+{
+  "alignment_tolerance_ns": 150000000,
+  "authorization": "EVALUATE_BAG_ONLY",
+  "classes": {
+    "person_red": {
+      "first_public_track_sample": {
+        "dx_m": -2.207061602788599,
+        "dy_m": -3.941058791841556,
+        "error_m": 4.516975240053393,
+        "predicted_xy": [
+          1260.349562407016,
+          -301.67290285461445
+        ],
+        "source": "public_track",
+        "stamp_ns": 1359320000000,
+        "track_id": 8,
+        "truth_xy": [
+          1262.5566240098046,
+          -297.7318440627729
+        ]
+      },
+      "last_public_track_sample": {
+        "dx_m": -1.8478058367056747,
+        "dy_m": -5.310186888858766,
+        "error_m": 5.622496883482561,
+        "predicted_xy": [
+          1259.8763229569931,
+          -303.3840129908686
+        ],
+        "source": "public_track",
+        "stamp_ns": 1360221000000,
+        "track_id": 8,
+        "truth_xy": [
+          1261.7241287936988,
+          -298.07382610200983
+        ]
+      },
+      "observations": {
+        "error_max_m": 703.0986831418736,
+        "error_median_m": 5.432772561296844,
+        "error_min_m": 2.855905887805168,
+        "error_p90_m": 702.139546019396,
+        "sample_count": 79,
+        "signed_dx_median_m": -1.844830248850485,
+        "signed_dy_median_m": -1.4696784522566873,
+        "track_ids": [],
+        "within_gate_count": 41,
+        "within_gate_rate": 0.5189873417721519
+      },
+      "observations_by_uav": {
+        "uav1": {
+          "error_max_m": 703.0986831418736,
+          "error_median_m": 690.5682749316435,
+          "error_min_m": 551.518626723711,
+          "error_p90_m": 702.7133860921356,
+          "sample_count": 38,
+          "signed_dx_median_m": 496.1162748957147,
+          "signed_dy_median_m": 479.82688090376297,
+          "track_ids": [],
+          "within_gate_count": 0,
+          "within_gate_rate": 0.0
+        },
+        "uav2": {
+          "error_max_m": 5.559234351097821,
+          "error_median_m": 4.083287693127742,
+          "error_min_m": 2.855905887805168,
+          "error_p90_m": 5.215996108991876,
+          "sample_count": 41,
+          "signed_dx_median_m": -2.3635620967195337,
+          "signed_dy_median_m": -3.3401042600921755,
+          "track_ids": [],
+          "within_gate_count": 41,
+          "within_gate_rate": 1.0
+        }
+      },
+      "public_tracks": {
+        "error_max_m": 5.622496883482561,
+        "error_median_m": 5.079898390148218,
+        "error_min_m": 4.516975240053393,
+        "error_p90_m": 5.5213746216082615,
+        "sample_count": 15,
+        "signed_dx_median_m": -2.101684534745573,
+        "signed_dy_median_m": -4.638252792791093,
+        "track_ids": [
+          8
+        ],
+        "within_gate_count": 15,
+        "within_gate_rate": 1.0
+      }
+    },
+    "suv_camo": {
+      "first_public_track_sample": null,
+      "last_public_track_sample": null,
+      "observations": {
+        "error_max_m": 1426.7254474199106,
+        "error_median_m": 995.4706721935012,
+        "error_min_m": 0.6342123398277686,
+        "error_p90_m": 1271.4917084239312,
+        "sample_count": 194,
+        "signed_dx_median_m": 163.581391847472,
+        "signed_dy_median_m": 391.3362781865019,
+        "track_ids": [],
+        "within_gate_count": 39,
+        "within_gate_rate": 0.20103092783505155
+      },
+      "observations_by_uav": {
+        "uav0": {
+          "error_max_m": 1415.8409746332518,
+          "error_median_m": 994.233186491079,
+          "error_min_m": 0.6342123398277686,
+          "error_p90_m": 1258.2252706544314,
+          "sample_count": 104,
+          "signed_dx_median_m": 57.89660378731668,
+          "signed_dy_median_m": 886.6565227474453,
+          "track_ids": [],
+          "within_gate_count": 39,
+          "within_gate_rate": 0.375
+        },
+        "uav1": {
+          "error_max_m": 1426.7254474199106,
+          "error_median_m": 1004.8851865544286,
+          "error_min_m": 268.501822880825,
+          "error_p90_m": 1243.1725781803807,
+          "sample_count": 79,
+          "signed_dx_median_m": 235.7877021420636,
+          "signed_dy_median_m": 342.6139734262845,
+          "track_ids": [],
+          "within_gate_count": 0,
+          "within_gate_rate": 0.0
+        },
+        "uav2": {
+          "error_max_m": 1291.5489785643842,
+          "error_median_m": 1042.0791974097483,
+          "error_min_m": 171.89946165226524,
+          "error_p90_m": 1290.9785656442307,
+          "sample_count": 11,
+          "signed_dx_median_m": 1022.6386768548091,
+          "signed_dy_median_m": 224.00219088600306,
+          "track_ids": [],
+          "within_gate_count": 0,
+          "within_gate_rate": 0.0
+        }
+      },
+      "public_tracks": {
+        "error_max_m": null,
+        "error_median_m": null,
+        "error_min_m": null,
+        "error_p90_m": null,
+        "sample_count": 0,
+        "signed_dx_median_m": null,
+        "signed_dy_median_m": null,
+        "track_ids": [],
+        "within_gate_count": 0,
+        "within_gate_rate": 0.0
+      }
+    }
+  },
+  "gate_m": 8.0,
+  "schema_version": 1,
+  "team_bag": "/home/exusiai/Desktop/zhihang_team_ws/output/p2_campaigns/20260815T120025Z/team.bag",
+  "team_bag_sha256": "60c1dc4237199f1061324605d2c6dab62d29607be290d26e5efd7843aced7f82",
+  "truth_bag": "/home/exusiai/Desktop/zhihang_team_ws/output/p2_campaigns/20260815T120025Z/truth.bag",
+  "truth_bag_sha256": "28e7d5ed59058e62187b2b2242b0aa34548f020c856a14004ec51fec1e36b47b"
+}

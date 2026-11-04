@@ -1,0 +1,13 @@
+# Safe checked-in profile: monitor three isolated UAV adapters without creating
+# an actionable coverage plan.  Boundary values must come from a later audited
+# manual/live verification and are intentionally absent here.
+planning_enabled: false
+publish_rate_hz: 2.0
+status_timeout_sec: 2.0
+# Official MAVROS State is nominally 1 Hz and was observed to pause for nearly
+# four seconds under GUI load. Keep the same measured hard bound as the
+# qualified single-UAV adapter; mission JSON remains independently bounded by
+# status_timeout_sec above.
+state_timeout_sec: 6.0
+failure_grace_sec: 3.0
+max_reassignments_per_task: 2

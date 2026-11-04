@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<launch>
+  <node pkg="zhihang_target_fusion"
+        type="target_fusion_node.py"
+        name="target_fusion_three_test"
+        output="screen"
+        respawn="false"
+        required="false">
+    <param name="world_frame" value="map"/>
+    <rosparam param="accepted_uav_ids">[uav0, uav1, uav2]</rosparam>
+    <rosparam param="observation_sources">
+      - {uav_id: uav0, topic: /test/localization/uav0/batches,
+         status_topic: /test/fusion/uav0/status, ready_topic: /test/fusion/uav0/ready}
+      - {uav_id: uav1, topic: /test/localization/uav1/batches,
+         status_topic: /test/fusion/uav1/status, ready_topic: /test/fusion/uav1/ready}
+      - {uav_id: uav2, topic: /test/localization/uav2/batches,
+         status_topic: /test/fusion/uav2/status, ready_topic: /test/fusion/uav2/ready}
+    </rosparam>
+    <param name="static_targets_topic" value="/test/fusion/three/static"/>
+    <param name="dynamic_tracks_topic" value="/test/fusion/three/dynamic"/>
+    <param name="status_topic" value="/test/fusion/three/status"/>
+    <param name="ready_topic" value="/test/fusion/three/ready"/>
+    <param name="event_time_max_wait_sec" value="1.5"/>
+    <param name="single_scored_target_per_class" value="true"/>
+    <param name="static_output_cluster_radius_m" value="10.0"/>
+    <param name="spatiotemporal_gate_enabled" value="false"/>
+    <rosparam param="static_output_anchor_xy">[2.3, 8.0]</rosparam>
+  </node>
+
+  <test pkg="zhihang_target_fusion"
+        type="test_fusion_three_ros.py"
+        test-name="fusion_three_ros_contract"
+        time-limit="25"/>
+</launch>

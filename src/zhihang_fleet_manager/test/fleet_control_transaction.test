@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Freeze simulation time: safety deadlines and transaction progress must
+       continue on the monotonic wall clock. -->
+  <param name="/use_sim_time" value="true"/>
+  <include file="$(find zhihang_fleet_manager)/launch/fleet_control.launch">
+    <arg name="fleet_authorization" value="DISPATCH_STANDARD_VTOL_FLEET_012"/>
+  </include>
+  <test test-name="fleet_control_transaction"
+        pkg="zhihang_fleet_manager"
+        type="fleet_control_transaction_ros.py"
+        time-limit="25"/>
+</launch>

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!-- P1 uav0 qualification wrapper.  Debug images require an explicit token. -->
+<launch>
+  <arg name="config" default="$(find zhihang_single_uav)/config/single_uav.yaml"/>
+  <arg name="python_executable"
+       default="$(optenv ZH_RUNTIME_PYTHON /home/exusiai/zhihang_envs/dataset_py38/bin/python3)"/>
+  <arg name="model_path"
+       default="$(optenv ZH_PERCEPTION_MODEL /home/exusiai/Desktop/zhihang_team_ws/train_result/models/yolo26n_best_fp32_960.onnx)"/>
+  <arg name="enable_watchdog" default="false"/>
+  <arg name="watchdog_authorization" default=""/>
+  <arg name="enable_control" default="false"/>
+  <arg name="allow_arm" default="false"/>
+  <arg name="control_authorization" default=""/>
+  <arg name="record_inference_images" default="false"/>
+  <arg name="development_authorization" default=""/>
+  <arg name="jpeg_quality" default="90"/>
+
+  <include file="$(find zhihang_single_uav)/launch/single_uav_system.launch">
+    <arg name="config" value="$(arg config)"/>
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="model_path" value="$(arg model_path)"/>
+    <arg name="launch_path"
+         value="$(find zhihang_single_uav)/launch/single_uav_qualification_system.launch"/>
+    <arg name="enable_watchdog" value="$(arg enable_watchdog)"/>
+    <arg name="watchdog_authorization" value="$(arg watchdog_authorization)"/>
+    <arg name="enable_control" value="$(arg enable_control)"/>
+    <arg name="allow_arm" value="$(arg allow_arm)"/>
+    <arg name="control_authorization" value="$(arg control_authorization)"/>
+  </include>
+
+  <node if="$(arg record_inference_images)"
+        pkg="zhihang_single_uav"
+        type="inference_frame_recorder_node.py"
+        name="zhihang_uav0_inference_frame_recorder"
+        output="screen" respawn="false">
+    <param name="development_authorization" value="$(arg development_authorization)"/>
+    <param name="jpeg_quality" value="$(arg jpeg_quality)"/>
+    <param name="image_topic" value="/standard_vtol_0/camera/image_raw"/>
+    <param name="detections_topic" value="/team/perception/uav0/detections"/>
+    <param name="output_topic" value="/team/qualification/uav0/inference_image/compressed"/>
+  </node>
+</launch>

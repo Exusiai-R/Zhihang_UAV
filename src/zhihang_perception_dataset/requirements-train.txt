@@ -1,0 +1,4 @@
+# Install torch and torchvision first from https://pytorch.org/get-started/locally/
+ultralytics==8.4.92
+onnx==1.15.0
+onnxsim==0.4.36

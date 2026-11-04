@@ -1,0 +1,29 @@
+schema_version: 1
+alignment_tolerance_sec: 0.15
+static_classes:
+  - prius_hybrid
+  - car_lexus
+  - car_opel
+  - person_white
+  - prius_hybrid_camo
+  - fire_truck
+dynamic_classes:
+  - suv_camo
+  - person_red
+official_static_models:
+  - prius_hybrid
+  - car_lexus
+  - car_opel
+  - person_white
+  - prius_hybrid_camo
+  - fire_truck
+limits:
+  static_required_count: 6
+  localization_median_m: 3.0
+  localization_p90_m: 8.0
+  static_duplicate_rate: 0.05
+  static_wrong_merge_rate: 0.02
+  dynamic_id_switch_rate: 0.05
+  dynamic_fragmentation_rate: 0.05
+  sync_valid_rate: 0.99
+  pose_gap_p95_ms: 50.0

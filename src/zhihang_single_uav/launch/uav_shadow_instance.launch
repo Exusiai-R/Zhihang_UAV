@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!--
+  One read-only/shadow UAV instance.
+
+  This file intentionally exposes no control or authorization arguments.  A
+  caller therefore cannot turn a three-UAV shadow launch into a control launch
+  through command-line argument substitution.  Future multi-UAV control must
+  use a separate, explicitly reviewed launch file.
+-->
+<launch>
+  <arg name="config" default="$(find zhihang_single_uav)/config/single_uav.yaml"/>
+  <arg name="uav_id" default="0"/>
+  <arg name="team_ns" default="/team/uav0"/>
+  <arg name="vehicle_ns" default="/standard_vtol_0"/>
+  <arg name="command_ns" default="/xtdrone/standard_vtol_0"/>
+  <arg name="mission_node_name" default="zhihang_uav0_mission"/>
+  <arg name="watchdog_node_name" default="zhihang_uav0_safety_watchdog"/>
+  <arg name="probe_node_name" default="zhihang_uav0_interface_probe"/>
+  <arg name="run_probe" default="true"/>
+
+  <include file="$(find zhihang_single_uav)/launch/safety_watchdog.launch">
+    <arg name="uav_id" value="$(arg uav_id)"/>
+    <arg name="team_ns" value="$(arg team_ns)"/>
+    <arg name="vehicle_ns" value="$(arg vehicle_ns)"/>
+    <arg name="node_name" value="$(arg watchdog_node_name)"/>
+    <arg name="enable_watchdog" value="false"/>
+    <arg name="watchdog_authorization" value=""/>
+  </include>
+
+  <include file="$(find zhihang_single_uav)/launch/single_uav.launch">
+    <arg name="config" value="$(arg config)"/>
+    <arg name="uav_id" value="$(arg uav_id)"/>
+    <arg name="team_ns" value="$(arg team_ns)"/>
+    <arg name="vehicle_ns" value="$(arg vehicle_ns)"/>
+    <arg name="command_ns" value="$(arg command_ns)"/>
+    <arg name="mission_node_name" value="$(arg mission_node_name)"/>
+    <arg name="probe_node_name" value="$(arg probe_node_name)"/>
+    <arg name="run_probe" value="$(arg run_probe)"/>
+    <arg name="enable_control" value="false"/>
+    <arg name="allow_arm" value="false"/>
+    <arg name="control_authorization" value=""/>
+  </include>
+</launch>

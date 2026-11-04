@@ -1,0 +1,61 @@
+# Competition candidate profile for yolo26s_realview_v2_epoch60.
+# The model was validated at conf=0.25 on full flight-camera frames, so the
+# legacy quadrant person scan stays disabled to avoid duplicate GPU requests.
+sources:
+  - uav_id: uav0
+    image_topic: /standard_vtol_0/camera/image_raw
+    camera_info_topic: /standard_vtol_0/camera/camera_info
+    detections_topic: /team/perception/uav0/detections
+    ready_topic: /team/perception/uav0/ready
+    status_topic: /team/perception/uav0/status
+    expected_camera_frame: camera_link
+  - uav_id: uav1
+    image_topic: /standard_vtol_1/camera/image_raw
+    camera_info_topic: /standard_vtol_1/camera/camera_info
+    detections_topic: /team/perception/uav1/detections
+    ready_topic: /team/perception/uav1/ready
+    status_topic: /team/perception/uav1/status
+    expected_camera_frame: camera_link
+  - uav_id: uav2
+    image_topic: /standard_vtol_2/camera/image_raw
+    camera_info_topic: /standard_vtol_2/camera/camera_info
+    detections_topic: /team/perception/uav2/detections
+    ready_topic: /team/perception/uav2/ready
+    status_topic: /team/perception/uav2/status
+    expected_camera_frame: camera_link
+
+global_ready_topic: /team/perception/ready
+global_status_topic: /team/perception/status
+request_timeout_sec: 0.30
+health_check_interval_sec: 2.0
+jpeg_quality: 90
+max_inference_hz: 15.0
+max_frame_age_sec: 0.50
+max_result_age_sec: 0.50
+future_tolerance_sec: 0.10
+liveness_timeout_sec: 2.0
+max_starvation_sec: 0.75
+shutdown_join_sec: 2.0
+
+# Red-first coarse scan for the small person_red mover.  The qualification
+# model reports person_red with only 0.3-0.6 confidence at 3-12 px and the
+# 20260812T161148Z run confirmed zero dynamic tracks, partly because those
+# weak detections never reached fusion.  PersonTileScanner reuses the same
+# remote GPU for one 640x360 image quadrant per source frame (all four
+# quadrants covered every four frames), so a small red target is enlarged
+# before the model confirms it.  Verified on training samples: person_red
+# boxes contain 33-50% red pixels (HSV hue<12/>170, sat>80, val>45), while
+# the camouflage suv_camo has no such signature.
+# Epoch-60 flight-domain validation reaches about 97% precision / 98% recall
+# for person_red at conf=0.25 on the full camera frame.  A second tiled request
+# therefore adds latency and duplicate candidates without a measured recall
+# benefit; keep it off for the competition profile.
+person_scan_enabled: false
+person_scan_backend: remote
+person_scan_every_n_frames: 1
+person_scan_confidence_threshold: 0.05
+person_scan_min_red_fraction: 0.12
+person_scan_max_box_width_px: 70.0
+person_scan_max_box_height_px: 90.0
+person_scan_vehicle_confidence: 0.25
+person_scan_vehicle_area_ratio: 2.0

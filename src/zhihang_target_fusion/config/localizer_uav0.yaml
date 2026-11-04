@@ -1,0 +1,104 @@
+uav_id: uav0
+world_frame: map
+expected_camera_frame: camera_link
+expected_pose_frame: map
+expected_model_sha256: 82bdf80ce6744205f6b7316ba2709c7e5a9a24d5bb722d5cca4f89e1a3c1f42b
+detections_topic: /team/perception/uav0/detections
+camera_info_topic: /standard_vtol_0/camera/camera_info
+pose_topic: /standard_vtol_0/mavros/local_position/pose
+observations_topic: /team/localization/uav0/observations
+observation_batches_topic: /team/localization/uav0/observation_batches
+status_topic: /team/localization/uav0/status
+ready_topic: /team/localization/uav0/ready
+transform_topic: /team/localization/uav0/world_from_local
+local_frame: uav0_local_enu
+state_topic: /standard_vtol_0/mavros/state
+extended_state_topic: /standard_vtol_0/mavros/extended_state
+
+pose_buffer_sec: 10.0
+max_pose_gap_sec: 0.10
+# The pose stream is 30 Hz in simulation time.  With the GUI-enabled VM
+# running near 0.24 real-time factor, the following bracketing pose can arrive
+# about 0.14 wall seconds after a detection.  Wait long enough for that pose;
+# max_pose_gap_sec below remains the hard interpolation-quality bound.
+pose_wait_wall_sec: 0.25
+sync_liveness_sec: 2.0
+ground_z: 0.0
+# The audited camera footprint at 26 m search altitude is well inside 90 m.
+# Reject near-horizontal rays: the last short flight's true person observations
+# were 63--80 m from the UAV, while the selected false track was 92--118 m.
+maximum_ground_range_m: 90.0
+# The 20260811 random-layout short run placed the SUV 101 m from the nearest
+# camera and produced three matching detector boxes, just beyond the common
+# 90 m gate.  Only the larger SUV receives this bounded extension; all other
+# classes retain the previously qualified 90 m projection limit.
+maximum_ground_range_by_class_m:
+  suv_camo: 120.0
+# Reject rays less than about 11.5 degrees below the horizon. Near-horizontal
+# intersections amplify a few pixels of detector noise into hundred-metre
+# location errors.
+minimum_downward_component: 0.20
+# Competition search rectangle plus a small localization allowance.
+search_bounds_xy: [-25.0, 2025.0, -1025.0, 1025.0]
+dynamic_maximum_speed_by_class_mps:
+  suv_camo: 1.5
+  person_red: 1.5
+dynamic_jump_slack_m: 12.0
+dynamic_jump_reset_sec: 30.0
+
+# The closed 20260811 qualification bag shows a repeatable person-red centre
+# residual: detector centre is 24.7 px left and 41.1 px above the pose-derived
+# mesh projection. Applying the inverse residual reduced median offline XY
+# error from 3.1 m to 0.7 m. This remains an audited, class-only calibration;
+# the next development recording must confirm it against real pixels.
+localization_pixel_offset_by_class:
+  person_red: [24.7, 41.1]
+pixel_sigma: 2.0
+base_sigma_m: 0.75
+# Half of each official model's read-only visual height. Detection boxes are
+# centred on the visible object, so XY is intersected at this height and the
+# published model-origin Z remains ground_z.
+target_center_height_m:
+  prius_hybrid: 0.768478
+  car_lexus: 0.682264
+  car_opel: 0.762500
+  person_white: 0.965021
+  prius_hybrid_camo: 0.768478
+  fire_truck: 1.677530
+  suv_camo: 1.078269
+  person_red: 0.965021
+
+# Upper bounds on the physical diagonal implied by a detector box after range
+# projection. They are deliberately wider than the audited mesh diagonals, so
+# ordinary perspective/clipping passes while large sky/terrain regions do not.
+target_max_apparent_diagonal_m:
+  prius_hybrid: 9.5
+  car_lexus: 8.0
+  car_opel: 9.0
+  person_white: 3.5
+  prius_hybrid_camo: 9.5
+  fire_truck: 23.0
+  suv_camo: 11.0
+  person_red: 3.5
+
+# MAVROS local_position is estimator-local, not competition-world ENU.  While
+# the vehicle is stationary and disarmed, anchor it to the uav0 spawn declared
+# by the official read-only zhihang2026.launch.  No simulator truth is read.
+enable_world_from_local_calibration: true
+require_disarmed_ground_calibration: true
+# MAVROS local_position and the competition map use the same ENU axes.  The
+# initial body yaw may contain an estimator offset; use it only to correct
+# camera/body orientation, never to rotate map positions over the 2 km field.
+rotate_position_axes: false
+calibration_state_timeout_sec: 6.0
+world_spawn_position: [2.3, 8.0, 0.0]
+world_spawn_rpy: [0.0, 0.0, 0.0]
+calibration_samples: 20
+calibration_max_position_spread_m: 0.5
+calibration_max_orientation_spread_deg: 10.0
+
+# Read-only values from the official standard_vtol SDF.  These remain
+# parameterized and must be validated against the live camera axis convention
+# before localization results are eligible for fusion.
+camera_mount_xyz: [0.0, 0.0, -0.03]
+camera_mount_rpy: [0.0, 1.5707963, 0.0]

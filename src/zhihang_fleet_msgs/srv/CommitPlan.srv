@@ -1,0 +1,7 @@
+string plan_id
+string plan_hash
+uint8 uav_index
+---
+bool accepted
+string reason
+string committed_plan_hash

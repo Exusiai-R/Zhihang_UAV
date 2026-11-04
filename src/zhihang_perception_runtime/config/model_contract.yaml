@@ -1,0 +1,13 @@
+expected_model_filename: yolo26n_best_fp32_960.onnx
+expected_model_sha256: 82bdf80ce6744205f6b7316ba2709c7e5a9a24d5bb722d5cca4f89e1a3c1f42b
+expected_input_shape: [1, 3, 960, 960]
+expected_output_shape: [1, 300, 6]
+class_names:
+  - prius_hybrid
+  - car_lexus
+  - car_opel
+  - person_white
+  - prius_hybrid_camo
+  - fire_truck
+  - suv_camo
+  - person_red

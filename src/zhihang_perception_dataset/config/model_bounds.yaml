@@ -1,0 +1,12 @@
+# Model-frame visual bounds in metres, regenerated from the complete read-only
+# mesh scenes.  COLLADA asset unit metadata and SDF visual scale/pose are
+# applied by build_model_bounds.py.
+models:
+  prius_hybrid: {min: [-1.006171, -2.26912, -0.006517], max: [1.006171, 2.349169, 1.530439]}
+  car_lexus: {min: [-0.883893, -1.877836, 0.012190], max: [0.876590, 1.898942, 1.376717]}
+  car_opel: {min: [-1.073408, -2.218080, -0.752060], max: [1.059182, 2.327874, 0.772940]}
+  person_white: {min: [-0.277437, -0.327807, 0.003672], max: [0.266791, -0.110662, 1.933713]}
+  prius_hybrid_camo: {min: [-1.006171, -2.26912, -0.006517], max: [1.006171, 2.349169, 1.530439]}
+  fire_truck: {min: [-1.773110, -6.547690, -0.003290], max: [1.773110, 5.881720, 3.351770]}
+  suv_camo: {min: [-2.443356, -1.267986, -0.008376], max: [2.576790, 1.335756, 2.148162]}
+  person_red: {min: [-0.277437, -0.327807, 0.003672], max: [0.266791, -0.110662, 1.933713]}

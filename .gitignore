@@ -1,0 +1,10 @@
+*.bag
+*.bag.active
+*.zip
+*.tar.gz
+__pycache__/
+*.pyc
+build/
+devel/
+logs/
+.catkin_tools/

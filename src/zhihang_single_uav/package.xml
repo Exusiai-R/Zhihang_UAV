@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>zhihang_single_uav</name>
+  <version>0.1.0</version>
+  <description>Independent, safety-gated single-UAV baseline for the Zhihang 2026 simulation.</description>
+
+  <maintainer email="team@example.invalid">Zhihang Team</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>geometry_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>mavros_msgs</depend>
+  <depend>rosgraph</depend>
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>zhihang_fleet_msgs</depend>
+  <depend>zhihang_perception_msgs</depend>
+  <depend>zhihang_runtime_common</depend>
+
+  <exec_depend>zhihang_perception_runtime</exec_depend>
+  <exec_depend>zhihang_target_fusion</exec_depend>
+  <exec_depend>zhihang_score_adapter</exec_depend>
+
+  <test_depend>rostest</test_depend>
+  <test_depend>rosgraph_msgs</test_depend>
+  <test_depend>zhihang_fleet_manager</test_depend>
+
+  <export/>
+</package>

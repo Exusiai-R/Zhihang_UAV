@@ -1,0 +1,158 @@
+<?xml version="1.0"?>
+<!--
+  Complete P2 stack.  Every control, watchdog, fleet-adapter, coordinator and
+  debug gate defaults closed; the shadow launch remains a separate entry point.
+-->
+<launch>
+  <arg name="python_executable"
+       default="$(optenv ZH_RUNTIME_PYTHON /home/exusiai/zhihang_envs/dataset_py38/bin/python3)"/>
+  <arg name="model_path"
+       default="$(optenv ZH_PERCEPTION_MODEL /home/exusiai/Desktop/zhihang_team_ws/train_result/models/yolo26n_best_fp32_960.onnx)"/>
+  <arg name="config" default="$(find zhihang_single_uav)/config/single_uav.yaml"/>
+  <arg name="profile_config"
+       default="$(find zhihang_single_uav)/config/single_uav_debug_overrides.yaml"/>
+  <arg name="fleet_authorization" default=""/>
+  <arg name="enable_control" default="false"/>
+  <arg name="allow_arm" default="false"/>
+  <arg name="require_clean_git_for_control" default="true"/>
+  <arg name="enable_watchdog" default="false"/>
+  <arg name="enable_fleet_interface" default="false"/>
+  <!-- Qualification keeps this true. Dataset collection may observe the
+       perception pipeline without making it a flight-continuation gate. -->
+  <arg name="require_pipeline_health" default="true"/>
+  <arg name="control_authorization_uav0" default=""/>
+  <arg name="control_authorization_uav1" default=""/>
+  <arg name="control_authorization_uav2" default=""/>
+  <arg name="watchdog_authorization_uav0" default=""/>
+  <arg name="watchdog_authorization_uav1" default=""/>
+  <arg name="watchdog_authorization_uav2" default=""/>
+  <arg name="fleet_adapter_authorization_uav0" default=""/>
+  <arg name="fleet_adapter_authorization_uav1" default=""/>
+  <arg name="fleet_adapter_authorization_uav2" default=""/>
+  <arg name="publish_debug_image" default="false"/>
+  <arg name="debug_authorization" default=""/>
+  <arg name="record_dataset_images" default="false"/>
+  <arg name="dataset_authorization" default=""/>
+  <arg name="dataset_image_hz" default="5.0"/>
+  <arg name="dataset_jpeg_quality" default="85"/>
+  <arg name="enable_score_adapter" default="true"/>
+  <!-- Flight-only qualification keeps map calibration but omits detector,
+       fusion and pipeline-health processes. Pass enable_score_adapter:=false
+       as well when no scoring shadow is wanted. -->
+  <arg name="enable_perception" default="true"/>
+  <!-- Exactly one detector backend is selected by this value.  The campaign
+       runner constrains it to local|remote and verifies the remote contract
+       before the official simulator is started. -->
+  <arg name="perception_backend" default="local"/>
+  <arg name="local_execution_provider" default="cpu"/>
+  <arg name="remote_server_url"
+       default="$(optenv ZH_REMOTE_INFERENCE_URL http://192.168.52.1:8765)"/>
+  <arg name="remote_model_name"
+       default="$(optenv ZH_REMOTE_MODEL_NAME yolo26n_best_fp32_960.onnx)"/>
+  <arg name="remote_model_sha256"
+       default="$(optenv ZH_REMOTE_MODEL_SHA256 82bdf80ce6744205f6b7316ba2709c7e5a9a24d5bb722d5cca4f89e1a3c1f42b)"/>
+  <arg name="expected_detection_model_sha256"
+       default="82bdf80ce6744205f6b7316ba2709c7e5a9a24d5bb722d5cca4f89e1a3c1f42b"/>
+  <arg name="remote_runtime_config"
+       default="$(find zhihang_perception_runtime)/config/remote_three_uav_active.yaml"/>
+  <arg name="enable_official_score_publish" default="false"/>
+  <arg name="official_score_authorization" default=""/>
+  <arg name="official_score_latch_path" default=""/>
+  <arg name="enable_score_completion_fallback" default="true"/>
+
+  <group if="$(arg enable_perception)">
+    <include if="$(eval arg('perception_backend') == 'local')"
+             file="$(find zhihang_perception_runtime)/launch/runtime_three_uav.launch">
+      <arg name="python_executable" value="$(arg python_executable)"/>
+      <arg name="model_path" value="$(arg model_path)"/>
+      <arg name="publish_debug_image" value="$(arg publish_debug_image)"/>
+      <arg name="debug_authorization" value="$(arg debug_authorization)"/>
+      <arg name="execution_provider" value="$(arg local_execution_provider)"/>
+      <arg name="expected_model_filename" value="$(arg remote_model_name)"/>
+      <arg name="expected_model_sha256" value="$(arg expected_detection_model_sha256)"/>
+    </include>
+    <include if="$(eval arg('perception_backend') == 'remote')"
+             file="$(find zhihang_perception_runtime)/launch/remote_runtime_three_uav.launch">
+      <arg name="enabled" value="true"/>
+      <arg name="python_executable" value="$(arg python_executable)"/>
+      <arg name="server_url" value="$(arg remote_server_url)"/>
+      <arg name="expected_model_filename" value="$(arg remote_model_name)"/>
+      <arg name="expected_model_sha256" value="$(arg remote_model_sha256)"/>
+      <arg name="runtime_config" value="$(arg remote_runtime_config)"/>
+      <arg name="publish_debug_image" value="$(arg publish_debug_image)"/>
+      <arg name="debug_authorization" value="$(arg debug_authorization)"/>
+    </include>
+  </group>
+  <include file="$(find zhihang_target_fusion)/launch/localizer_three_uav.launch">
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="expected_model_sha256" value="$(arg expected_detection_model_sha256)"/>
+  </include>
+  <include if="$(arg enable_perception)"
+           file="$(find zhihang_target_fusion)/launch/fusion_three_uav.launch">
+    <arg name="python_executable" value="$(arg python_executable)"/>
+  </include>
+
+  <include file="$(find zhihang_single_uav)/launch/uav_control_instance.launch">
+    <arg name="config" value="$(arg config)"/><arg name="profile_config" value="$(arg profile_config)"/><arg name="model_path" value="$(arg model_path)"/><arg name="uav_id" value="0"/>
+    <arg name="enable_watchdog" value="$(arg enable_watchdog)"/><arg name="watchdog_authorization" value="$(arg watchdog_authorization_uav0)"/>
+    <arg name="enable_control" value="$(arg enable_control)"/><arg name="allow_arm" value="$(arg allow_arm)"/><arg name="control_authorization" value="$(arg control_authorization_uav0)"/>
+    <arg name="require_clean_git_for_control" value="$(arg require_clean_git_for_control)"/>
+    <arg name="enable_fleet_interface" value="$(arg enable_fleet_interface)"/><arg name="fleet_adapter_authorization" value="$(arg fleet_adapter_authorization_uav0)"/>
+    <arg name="enable_pipeline_health" value="$(arg enable_perception)"/><arg name="require_pipeline_health" value="$(arg require_pipeline_health)"/>
+  </include>
+  <include file="$(find zhihang_single_uav)/launch/uav_control_instance.launch">
+    <arg name="config" value="$(arg config)"/><arg name="profile_config" value="$(arg profile_config)"/><arg name="model_path" value="$(arg model_path)"/><arg name="uav_id" value="1"/>
+    <arg name="enable_watchdog" value="$(arg enable_watchdog)"/><arg name="watchdog_authorization" value="$(arg watchdog_authorization_uav1)"/>
+    <arg name="enable_control" value="$(arg enable_control)"/><arg name="allow_arm" value="$(arg allow_arm)"/><arg name="control_authorization" value="$(arg control_authorization_uav1)"/>
+    <arg name="require_clean_git_for_control" value="$(arg require_clean_git_for_control)"/>
+    <arg name="enable_fleet_interface" value="$(arg enable_fleet_interface)"/><arg name="fleet_adapter_authorization" value="$(arg fleet_adapter_authorization_uav1)"/>
+    <arg name="enable_pipeline_health" value="$(arg enable_perception)"/><arg name="require_pipeline_health" value="$(arg require_pipeline_health)"/>
+  </include>
+  <include file="$(find zhihang_single_uav)/launch/uav_control_instance.launch">
+    <arg name="config" value="$(arg config)"/><arg name="profile_config" value="$(arg profile_config)"/><arg name="model_path" value="$(arg model_path)"/><arg name="uav_id" value="2"/>
+    <arg name="enable_watchdog" value="$(arg enable_watchdog)"/><arg name="watchdog_authorization" value="$(arg watchdog_authorization_uav2)"/>
+    <arg name="enable_control" value="$(arg enable_control)"/><arg name="allow_arm" value="$(arg allow_arm)"/><arg name="control_authorization" value="$(arg control_authorization_uav2)"/>
+    <arg name="require_clean_git_for_control" value="$(arg require_clean_git_for_control)"/>
+    <arg name="enable_fleet_interface" value="$(arg enable_fleet_interface)"/><arg name="fleet_adapter_authorization" value="$(arg fleet_adapter_authorization_uav2)"/>
+    <arg name="enable_pipeline_health" value="$(arg enable_perception)"/><arg name="require_pipeline_health" value="$(arg require_pipeline_health)"/>
+  </include>
+
+  <include file="$(find zhihang_fleet_manager)/launch/fleet_control.launch">
+    <arg name="fleet_authorization" value="$(arg fleet_authorization)"/>
+  </include>
+  <include if="$(arg enable_score_adapter)"
+           file="$(find zhihang_score_adapter)/launch/score_shadow.launch">
+    <arg name="enable_official_publish" value="$(arg enable_official_score_publish)"/>
+    <arg name="official_publish_authorization" value="$(arg official_score_authorization)"/>
+    <arg name="official_latch_path" value="$(arg official_score_latch_path)"/>
+    <arg name="enable_completion_fallback" value="$(arg enable_score_completion_fallback)"/>
+  </include>
+  <!-- Dataset frames are a development-only copy of raw camera input. They do
+       not depend on detections and never enter qualification recording. -->
+  <group if="$(arg record_dataset_images)">
+    <node pkg="zhihang_single_uav" type="dataset_frame_recorder_node.py"
+          name="zhihang_uav0_dataset_frame_recorder" output="screen" respawn="false">
+      <param name="development_authorization" value="$(arg dataset_authorization)"/>
+      <param name="maximum_hz" value="$(arg dataset_image_hz)"/>
+      <param name="jpeg_quality" value="$(arg dataset_jpeg_quality)"/>
+      <param name="image_topic" value="/standard_vtol_0/camera/image_raw"/>
+      <param name="output_topic" value="/team/dataset/uav0/image/compressed"/>
+    </node>
+    <node pkg="zhihang_single_uav" type="dataset_frame_recorder_node.py"
+          name="zhihang_uav1_dataset_frame_recorder" output="screen" respawn="false">
+      <param name="development_authorization" value="$(arg dataset_authorization)"/>
+      <param name="maximum_hz" value="$(arg dataset_image_hz)"/>
+      <param name="jpeg_quality" value="$(arg dataset_jpeg_quality)"/>
+      <param name="image_topic" value="/standard_vtol_1/camera/image_raw"/>
+      <param name="output_topic" value="/team/dataset/uav1/image/compressed"/>
+    </node>
+    <node pkg="zhihang_single_uav" type="dataset_frame_recorder_node.py"
+          name="zhihang_uav2_dataset_frame_recorder" output="screen" respawn="false">
+      <param name="development_authorization" value="$(arg dataset_authorization)"/>
+      <param name="maximum_hz" value="$(arg dataset_image_hz)"/>
+      <param name="jpeg_quality" value="$(arg dataset_jpeg_quality)"/>
+      <param name="image_topic" value="/standard_vtol_2/camera/image_raw"/>
+      <param name="output_topic" value="/team/dataset/uav2/image/compressed"/>
+    </node>
+  </group>
+</launch>

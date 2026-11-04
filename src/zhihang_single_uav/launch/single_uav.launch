@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="config" default="$(find zhihang_single_uav)/config/single_uav.yaml"/>
+  <arg name="profile_config"
+       default="$(find zhihang_single_uav)/config/single_uav_debug_overrides.yaml"/>
+  <arg name="run_probe" default="true"/>
+  <arg name="uav_id" default="0"/>
+  <arg name="team_ns" default="/team/single_uav"/>
+  <arg name="mission_node_name" default="zhihang_single_uav"/>
+  <arg name="probe_node_name" default="zhihang_single_uav_interface_probe"/>
+  <arg name="vehicle_ns" default="/standard_vtol_0"/>
+  <arg name="command_ns" default="/xtdrone/standard_vtol_0"/>
+  <arg name="enable_control" default="false"/>
+  <arg name="allow_arm" default="false"/>
+  <arg name="control_authorization" default=""/>
+  <arg name="require_clean_git_for_control" default="true"/>
+  <arg name="require_pipeline_health" default="false"/>
+  <arg name="pipeline_ready_topic" default="/team/perception/uav0/pipeline_ready"/>
+  <arg name="pipeline_health_topic" default="/team/perception/uav0/pipeline_health"/>
+  <arg name="model_path"
+       default="$(optenv ZH_PERCEPTION_MODEL /home/exusiai/Desktop/zhihang_team_ws/train_result/models/yolo26n_best_fp32_960.onnx)"/>
+  <arg name="enable_fleet_interface" default="false"/>
+  <arg name="fleet_adapter_authorization" default=""/>
+  <arg name="world_from_local_topic" default="/team/localization/uav0/world_from_local"/>
+  <arg name="launch_path"
+       default="$(find zhihang_single_uav)/launch/single_uav_system.launch"/>
+
+  <node pkg="zhihang_single_uav"
+        type="single_uav_mission_node.py"
+        name="$(arg mission_node_name)"
+        output="screen"
+        respawn="false">
+    <rosparam command="load" file="$(arg config)"/>
+    <!-- Profile values deliberately load second.  This keeps one reviewed
+         base configuration while giving formal runs bounded simulation-time
+         limits and leaving the endurance/debug profile available. -->
+    <rosparam command="load" file="$(arg profile_config)"/>
+    <param name="uav_id" value="$(arg uav_id)"/>
+    <param name="team_ns" value="$(arg team_ns)"/>
+    <param name="vehicle_ns" value="$(arg vehicle_ns)"/>
+    <param name="command_ns" value="$(arg command_ns)"/>
+    <param name="enable_control" type="bool" value="$(arg enable_control)"/>
+    <param name="allow_arm" type="bool" value="$(arg allow_arm)"/>
+    <param name="control_authorization" value="$(arg control_authorization)"/>
+    <param name="require_clean_git_for_control" type="bool"
+           value="$(arg require_clean_git_for_control)"/>
+    <param name="require_pipeline_health" type="bool" value="$(arg require_pipeline_health)"/>
+    <param name="pipeline_ready_topic" value="$(arg pipeline_ready_topic)"/>
+    <param name="pipeline_health_topic" value="$(arg pipeline_health_topic)"/>
+    <param name="model_path" value="$(arg model_path)"/>
+    <param name="config_path" value="$(arg config)"/>
+    <param name="launch_path" value="$(arg launch_path)"/>
+    <param name="enable_fleet_interface" type="bool" value="$(arg enable_fleet_interface)"/>
+    <param name="fleet_adapter_authorization" value="$(arg fleet_adapter_authorization)"/>
+    <param name="world_from_local_topic" value="$(arg world_from_local_topic)"/>
+  </node>
+
+  <node if="$(arg run_probe)"
+        pkg="zhihang_single_uav"
+        type="interface_probe_node.py"
+        name="$(arg probe_node_name)"
+        output="screen"
+        respawn="false">
+    <param name="vehicle_ns" value="$(arg vehicle_ns)"/>
+    <param name="command_ns" value="$(arg command_ns)"/>
+    <param name="team_ns" value="$(arg team_ns)"/>
+    <param name="interval_sec" value="2.0"/>
+  </node>
+</launch>

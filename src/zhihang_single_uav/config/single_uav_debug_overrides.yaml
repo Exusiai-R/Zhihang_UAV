@@ -1,0 +1,4 @@
+# Intentionally empty.  Interactive development continues to use the generous
+# endurance limits in single_uav.yaml unless the competition runner explicitly
+# selects the bounded profile.
+{}

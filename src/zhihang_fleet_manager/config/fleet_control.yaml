@@ -1,0 +1,59 @@
+# Fail-closed checked-in profile.  Supplying the exact authorization token is
+# a deliberate launch-time action; this file never enables dispatch by itself.
+fleet_authorization: ""
+publish_rate_hz: 2.0
+# Continue through long VM scheduling pauses; the per-aircraft controller and
+# the campaign process-liveness checks remain independent.
+status_timeout_sec: 60.0
+service_timeout_sec: 2.0
+# RELEASE begins the adapter's prearm transaction and can legitimately take
+# longer than metadata-only STAGE/COMMIT or an idempotent safety DIRECTIVE.
+# This budget is used only by /fleet/release and has a compiled 10 s hard cap.
+release_service_timeout_sec: 8.0
+# One monotonic deadline covers operation-lock acquisition, all three possible
+# prearm holds, 3x STAGE, 3x COMMIT and the first RELEASE.  With the qualified
+# values the worst path is 3x30 + 6x2 + 8 = 110 s; 115 s leaves bounded overhead.
+# The node rejects values above its compiled 120 s hard safety cap.
+start_transaction_timeout_sec: 115.0
+# Wall/monotonic bound for eligible grounded readiness dropouts.  Perception
+# loss may use it only from an allowed landed/disarmed prearm state.  A local
+# preflight readiness/stability dropout may use it only during sequential
+# RELEASE, after another RELEASE was acknowledged, and only before this UAV's
+# own RELEASE boundary. Hard health, stale/invalid state and unauthorized
+# armed/airborne evidence are never granted this grace period.  The historical
+# parameter name is retained as a launch/API compatibility contract.
+prearm_perception_hold_sec: 30.0
+# Rotor wash and Gazebo ground-contact settling from an aircraft which has just
+# departed can temporarily invalidate the next vehicle's strict motion gate.
+# This bound applies only after sequential RELEASE has begun. Hard health,
+# connection, state freshness, authorization, and unexpected armed/airborne
+# evidence still fail immediately.
+sequential_release_prearm_hold_sec: 60.0
+# Independent fleet-side lower bound for the continuously satisfied local
+# preflight contract. Keep this aligned with each mission adapter's
+# preflight_stable_sec; a shorter or merely asserted readiness pulse fails shut.
+preflight_stable_duration_sec: 4.0
+# The official mission envelope is 35 simulation minutes and is measured from
+# first armed to last disarmed.  The 2026-08-14 full-qualification run measured
+# 235 s from the coordinated return command (triggered near route end) to the
+# last vehicle disarmed; 250 s therefore preserves the official deadline while
+# giving the v5 crosshatch route as much search time as possible.  The v5 route
+# adds three independent dynamic-target crossings while retaining the complete
+# static sweep.
+mission_time_limit_sec: 2100.0
+# landing and disarm are serialized across the three aircraft.
+landing_reserve_sec: 250.0
+# Time-aware follow/revisit budget.  PX4 is commanded to 18 m/s, but budget
+# against the measured 13.6 m/s full-run average so route completion is never
+# starved by optional follow work.  The 60 s margin covers normal
+# timing noise around the route-completion estimate; optional following is
+# admitted only when the real remaining budget can pay for it without stealing
+# the 250 s return-and-land reserve.
+planned_cruise_speed_mps: 13.0
+optional_task_margin_sec: 60.0
+
+status_topic_template: "/team/uav{uav}/fleet/status"
+stage_service_template: "/team/uav{uav}/fleet/stage_plan"
+commit_service_template: "/team/uav{uav}/fleet/commit_plan"
+release_service_template: "/team/uav{uav}/fleet/release"
+directive_service_template: "/team/uav{uav}/fleet/directive"

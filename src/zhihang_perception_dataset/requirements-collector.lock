@@ -1,0 +1,15 @@
+# Python 3.8 collector environment. Direct artifact hashes for this VM are in
+# requirements-collector.sha256; transitive installed versions are captured by
+# setup_dataset_env.sh in collector-environment.freeze.txt.
+trimesh==4.4.9
+pycollada==0.8
+numpy==1.24.4
+importlib-metadata==8.5.0
+ImageHash==4.3.1
+pycocotools==2.0.7
+psutil==5.9.8
+jsonschema==4.23.0
+onnx==1.15.0
+onnxruntime==1.16.3
+onnxsim==0.4.36
+pytest==8.3.5

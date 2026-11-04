@@ -1,0 +1,15 @@
+model: yolo26s.pt
+data: dataset.yaml
+epochs: 150
+patience: 30
+imgsz: 960
+batch: -1
+device: 0
+workers: 8
+cache: false
+project: training_runs
+name: yolo26s_zhihang_v1
+save_period: 10
+plots: true
+seed: 20260713
+deterministic: true

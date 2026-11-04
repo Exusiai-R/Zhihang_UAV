@@ -1,0 +1,10 @@
+{
+  "accepted": true,
+  "byte_rate_per_sec": 29252.110495769084,
+  "campaign_forecast_sim_sec": 2100.0,
+  "predicted_remaining_bytes": 254144675.72528353,
+  "predicted_remaining_wall_sec": 6435.614803905873,
+  "real_time_factor": 0.32630915056095,
+  "remaining_after_forecast_bytes": 18059001692.274715,
+  "reserve_bytes": 8589934592.0
+}

@@ -1,0 +1,13 @@
+<launch>
+  <arg name="enable_official_publish" default="false"/>
+  <arg name="official_publish_authorization" default=""/>
+  <arg name="official_latch_path" default=""/>
+  <arg name="enable_completion_fallback" default="false"/>
+  <node pkg="zhihang_score_adapter" type="score_adapter_node.py"
+        name="zhihang_score_adapter" output="screen" required="true">
+    <param name="enable_official_publish" value="$(arg enable_official_publish)"/>
+    <param name="official_publish_authorization" value="$(arg official_publish_authorization)"/>
+    <param name="official_latch_path" value="$(arg official_latch_path)"/>
+    <param name="enable_completion_fallback" value="$(arg enable_completion_fallback)"/>
+  </node>
+</launch>

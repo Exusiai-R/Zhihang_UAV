@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智航数据集人工复审</title>
+  <style>
+    :root { color-scheme: dark; --bg:#11151b; --panel:#1b222c; --line:#34404e; --accent:#58a6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px system-ui,sans-serif; background:var(--bg); color:#e6edf3; }
+    header { display:flex; gap:10px; align-items:center; padding:10px 14px; background:#161b22; border-bottom:1px solid var(--line); }
+    button, select, input, textarea { background:#242c37; color:#e6edf3; border:1px solid #445160; border-radius:5px; padding:7px; }
+    button { cursor:pointer; } button:hover { border-color:var(--accent); }
+    .layout { display:grid; grid-template-columns:310px 1fr 300px; height:calc(100vh - 55px); }
+    aside { overflow:auto; padding:10px; background:var(--panel); }
+    aside.left { border-right:1px solid var(--line); } aside.right { border-left:1px solid var(--line); }
+    .filters { display:grid; gap:7px; margin-bottom:10px; }
+    #items { display:grid; gap:4px; }
+    .item { text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .item.active { border-color:var(--accent); background:#17395c; }
+    main { min-width:0; overflow:auto; display:flex; align-items:center; justify-content:center; padding:12px; }
+    #stage { position:relative; max-width:100%; }
+    #image { display:block; max-width:100%; max-height:calc(100vh - 90px); }
+    #canvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; }
+    .section { border-bottom:1px solid var(--line); padding:9px 0; }
+    .section h3 { margin:0 0 7px; font-size:14px; }
+    .stack { display:grid; gap:7px; }
+    .actions { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .legend span { display:inline-block; margin-right:8px; }
+    .green{color:#20e070}.red{color:#ff4d4d}.blue{color:#58a6ff}
+    #message { color:#f2cc60; min-height:20px; }
+    small { color:#9da7b3; }
+    textarea { resize:vertical; min-height:60px; width:100%; }
+  </style>
+</head>
+<body>
+<header>
+  <strong>智航数据集人工复审</strong>
+  <span id="progress">加载中</span>
+  <button id="prev">上一张</button><button id="next">下一张</button>
+  <button id="export">导出已确认标签</button>
+  <span id="message"></span>
+</header>
+<div class="layout">
+  <aside class="left">
+    <div class="filters">
+      <input id="query" placeholder="搜索样本ID">
+      <select id="source"><option value="">全部来源</option></select>
+      <select id="status"><option value="">全部状态</option></select>
+      <select id="reason"><option value="">全部复审原因</option></select>
+      <select id="filterClass"><option value="">全部类别</option></select>
+      <button id="refresh">刷新列表</button>
+    </div>
+    <div id="items"></div>
+  </aside>
+  <main>
+    <div id="stage"><img id="image"><canvas id="canvas"></canvas></div>
+  </main>
+  <aside class="right">
+    <div class="section">
+      <h3 id="sample">尚未选择</h3>
+      <div id="meta"></div>
+      <div class="legend"><span class="green">绿：建议框</span><span class="red">红：旧预测</span><span class="blue">蓝：人工框</span></div>
+    </div>
+    <div class="section stack">
+      <h3>框编辑</h3>
+      <select id="boxClass"></select>
+      <div class="actions"><button id="addMode">新建框</button><button id="deleteBox">删除选中框</button></div>
+      <button id="localUndo">撤销本次框修改（Ctrl+Z）</button>
+      <small>拖动框移动；拖动四角缩放；空白处拖动新建框；Delete删除。</small>
+    </div>
+    <div class="section stack">
+      <h3>审核信息</h3>
+      <input id="reviewer" placeholder="审核人" value="local_reviewer">
+      <textarea id="note" placeholder="修改原因或备注"></textarea>
+      <div class="actions">
+        <button data-status="approved">确认原框 A</button>
+        <button data-status="corrected">确认修改 C</button>
+        <button data-status="negative_confirmed">确认无目标 N</button>
+        <button data-status="rejected">不可用 X</button>
+        <button data-status="second_review">二次复核 R</button>
+        <button id="serverUndo">撤销已提交</button>
+      </div>
+    </div>
+  </aside>
+</div>
+<script>
+"use strict";
+const state={config:null,list:[],index:-1,item:null,boxes:[],selected:-1,mode:"select",drag:null,undo:[]};
+const $=id=>document.getElementById(id);
+async function api(url,opts={}){const r=await fetch(url,opts);const j=await r.json();if(!r.ok)throw Error(j.error||r.statusText);return j}
+function msg(t){$("message").textContent=t;setTimeout(()=>{if($("message").textContent===t)$("message").textContent=""},3500)}
+function cloneBoxes(v){return JSON.parse(JSON.stringify(v||[]))}
+function draftKey(){return state.item?"zh_review_draft:"+state.item.item_id:""}
+function saveDraft(){if(!state.item)return;localStorage.setItem(draftKey(),JSON.stringify(state.boxes))}
+function clearDraft(){if(state.item)localStorage.removeItem(draftKey())}
+function options(id,values,label){const s=$(id);for(const v of values){const o=document.createElement("option");o.value=v;o.textContent=(label?label(v):v);s.appendChild(o)}}
+async function init(){
+ state.config=await api("/api/config");
+ options("source",state.config.sources);options("status",state.config.statuses);
+ options("reason",state.config.reasons);options("filterClass",state.config.class_names,(v)=>state.config.class_names.indexOf(v)+" "+v);
+ options("boxClass",state.config.class_names,(v)=>state.config.class_names.indexOf(v)+" "+v);
+ await refresh();
+}
+async function refresh(){
+ const p=new URLSearchParams();for(const [id,key] of [["query","q"],["source","source"],["status","status"],["reason","reason"]])if($(id).value)p.set(key,$(id).value);
+ if($("filterClass").value)p.set("class_id",state.config.class_names.indexOf($("filterClass").value));
+ p.set("limit","20000");
+ const out=await api("/api/items?"+p);state.list=out.items;state.index=state.list.length?0:-1;renderList();if(state.index>=0)await loadCurrent();
+ $("progress").textContent=`${out.total}条 / 待处理${state.config.counts.pending}`;
+}
+function renderList(){
+ $("items").innerHTML="";
+ state.list.forEach((it,i)=>{const b=document.createElement("button");b.className="item"+(i===state.index?" active":"");b.textContent=`[${it.status}] ${it.sample_id} (${it.box_count})`;b.title=it.reasons.join(", ");b.onclick=async()=>{state.index=i;renderList();await loadCurrent()};$("items").appendChild(b)});
+}
+async function loadCurrent(){
+ if(state.index<0)return;state.item=await api("/api/item?id="+encodeURIComponent(state.list[state.index].item_id));
+ state.boxes=cloneBoxes(state.item.current_boxes);const draft=localStorage.getItem(draftKey());if(draft){try{state.boxes=JSON.parse(draft);msg("已恢复未提交修改")}catch(e){}}
+ state.selected=-1;state.undo=[];$("sample").textContent=state.item.sample_id;$("meta").innerHTML=`状态：${state.item.status}<br>来源：${state.item.source}<br>原因：${state.item.reasons.join(", ")}<br>框数：${state.boxes.length}`;
+ $("note").value=state.item.decision?.note||"";$("reviewer").value=state.item.decision?.reviewer||$("reviewer").value;
+ $("image").onload=()=>{const c=$("canvas");c.width=state.item.image_width;c.height=state.item.image_height;draw()};
+ $("image").src="/media/"+encodeURI(state.item.image_path);renderList();
+}
+function pushUndo(){state.undo.push(cloneBoxes(state.boxes));if(state.undo.length>30)state.undo.shift()}
+function drawBoxes(ctx,boxes,color,width=2,dashed=false){
+ ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dashed?[7,5]:[]);
+ for(const b of boxes){const [x1,y1,x2,y2]=b.xyxy;ctx.strokeRect(x1,y1,x2-x1,y2-y1);ctx.fillStyle=color;ctx.font="15px sans-serif";ctx.fillText(`${b.class_id} ${state.config.class_names[b.class_id]}${b.confidence?` ${b.confidence.toFixed(2)}`:""}`,x1+3,Math.max(16,y1+16))}
+ ctx.restore();
+}
+function draw(){
+ const c=$("canvas"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);
+ drawBoxes(ctx,state.item?.proposal_boxes||[],"#20e070",2,true);drawBoxes(ctx,state.item?.prediction_boxes||[],"#ff4d4d",2,true);drawBoxes(ctx,state.boxes,"#58a6ff",3,false);
+ if(state.selected>=0&&state.boxes[state.selected]){const b=state.boxes[state.selected],s=8;ctx.fillStyle="#fff";for(const [x,y] of [[b.xyxy[0],b.xyxy[1]],[b.xyxy[2],b.xyxy[1]],[b.xyxy[0],b.xyxy[3]],[b.xyxy[2],b.xyxy[3]]])ctx.fillRect(x-s/2,y-s/2,s,s)}
+}
+function point(ev){const r=$("canvas").getBoundingClientRect();return[(ev.clientX-r.left)*$("canvas").width/r.width,(ev.clientY-r.top)*$("canvas").height/r.height]}
+function hit(x,y){for(let i=state.boxes.length-1;i>=0;i--){const [x1,y1,x2,y2]=state.boxes[i].xyxy,h=12;const corners=[[x1,y1,"tl"],[x2,y1,"tr"],[x1,y2,"bl"],[x2,y2,"br"]];for(const [cx,cy,k] of corners)if(Math.abs(x-cx)<h&&Math.abs(y-cy)<h)return[i,"resize",k];if(x>=x1&&x<=x2&&y>=y1&&y<=y2)return[i,"move",""]}return[-1,"draw",""]}
+$("canvas").onmousedown=e=>{if(!state.item)return;const [x,y]=point(e),h=hit(x,y);pushUndo();if(state.mode==="add")h[0]=-1,h[1]="draw";state.selected=h[0];state.drag={type:h[1],corner:h[2],start:[x,y],original:h[0]>=0?cloneBoxes([state.boxes[h[0]]])[0]:null};if(h[1]==="draw"){state.boxes.push({class_id:$("boxClass").selectedIndex,xyxy:[x,y,x+1,y+1]});state.selected=state.boxes.length-1}draw()};
+$("canvas").onmousemove=e=>{if(!state.drag)return;const [x,y]=point(e),d=state.drag,b=state.boxes[state.selected],W=state.item.image_width,H=state.item.image_height;if(d.type==="draw"){b.xyxy=[Math.min(d.start[0],x),Math.min(d.start[1],y),Math.max(d.start[0],x),Math.max(d.start[1],y)]}else if(d.type==="move"){const dx=x-d.start[0],dy=y-d.start[1],[x1,y1,x2,y2]=d.original.xyxy,w=x2-x1,h=y2-y1,nx=Math.max(0,Math.min(W-w,x1+dx)),ny=Math.max(0,Math.min(H-h,y1+dy));b.xyxy=[nx,ny,nx+w,ny+h]}else{let [x1,y1,x2,y2]=d.original.xyxy;if(d.corner.includes("l"))x1=Math.min(x,x2-1);else x2=Math.max(x,x1+1);if(d.corner.includes("t"))y1=Math.min(y,y2-1);else y2=Math.max(y,y1+1);b.xyxy=[Math.max(0,x1),Math.max(0,y1),Math.min(W,x2),Math.min(H,y2)]}saveDraft();draw()};
+window.onmouseup=()=>{if(state.drag){const b=state.boxes[state.selected];if(b.xyxy[2]-b.xyxy[0]<2||b.xyxy[3]-b.xyxy[1]<2)state.boxes.splice(state.selected,1),state.selected=-1;state.drag=null;state.mode="select";$("addMode").textContent="新建框";saveDraft();draw()}};
+$("boxClass").onchange=()=>{if(state.selected>=0){pushUndo();state.boxes[state.selected].class_id=$("boxClass").selectedIndex;saveDraft();draw()}};
+function deleteBox(){if(state.selected>=0){pushUndo();state.boxes.splice(state.selected,1);state.selected=-1;saveDraft();draw()}}
+$("deleteBox").onclick=deleteBox;$("addMode").onclick=()=>{state.mode="add";$("addMode").textContent="请在图片拖动"};
+$("localUndo").onclick=()=>{if(state.undo.length){state.boxes=state.undo.pop();state.selected=-1;saveDraft();draw()}};
+async function submit(status){if(!state.item)return;if(status==="negative_confirmed"&&state.boxes.length&&!confirm("确认清空所有框并标记为无目标？"))return;if(status==="negative_confirmed")state.boxes=[];const body={item_id:state.item.item_id,status,boxes:state.boxes,note:$("note").value,reviewer:$("reviewer").value};await api("/api/decision",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});clearDraft();msg("已保存 "+status);state.config=await api("/api/config");if(state.index<state.list.length-1){state.index++;await loadCurrent()}else await refresh()}
+document.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>submit(b.dataset.status));
+$("serverUndo").onclick=async()=>{if(!state.item)return;await api("/api/undo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({item_id:state.item.item_id})});clearDraft();await loadCurrent();msg("已撤销上次提交")};
+$("export").onclick=async()=>{const out=await api("/api/export",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});msg(`已导出${out.report.exported_images}张`)};
+$("refresh").onclick=refresh;$("prev").onclick=async()=>{if(state.index>0){state.index--;await loadCurrent()}};$("next").onclick=async()=>{if(state.index<state.list.length-1){state.index++;await loadCurrent()}};
+window.onkeydown=e=>{if(e.target.matches("input,textarea,select"))return;if(e.ctrlKey&&e.key.toLowerCase()==="z"){$("localUndo").click();e.preventDefault();return}if(e.key==="Delete")deleteBox();const m={a:"approved",c:"corrected",n:"negative_confirmed",x:"rejected",r:"second_review"};if(m[e.key.toLowerCase()])submit(m[e.key.toLowerCase()])};
+init().catch(e=>msg(e.message));
+</script>
+</body>
+</html>

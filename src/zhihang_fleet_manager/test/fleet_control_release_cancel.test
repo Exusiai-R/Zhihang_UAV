@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<launch>
+  <param name="/use_sim_time" value="true"/>
+  <include file="$(find zhihang_fleet_manager)/launch/fleet_control.launch">
+    <arg name="config" value="$(find zhihang_fleet_manager)/test/support/fleet_control_release_cancel.yaml"/>
+    <arg name="fleet_authorization" value="DISPATCH_STANDARD_VTOL_FLEET_012"/>
+  </include>
+  <test test-name="fleet_control_release_cancel"
+        pkg="zhihang_fleet_manager"
+        type="fleet_control_release_cancel_ros.py"
+        time-limit="20"/>
+</launch>

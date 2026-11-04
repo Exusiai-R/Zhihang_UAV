@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!-- Three isolated observers; this launch has no path that enables control. -->
+<launch>
+  <arg name="config" default="$(find zhihang_single_uav)/config/single_uav.yaml"/>
+  <arg name="run_probe" default="true"/>
+
+  <include file="$(find zhihang_single_uav)/launch/uav_shadow_instance.launch">
+    <arg name="config" value="$(arg config)"/>
+    <arg name="run_probe" value="$(arg run_probe)"/>
+    <arg name="uav_id" value="0"/>
+    <arg name="team_ns" value="/team/uav0"/>
+    <arg name="vehicle_ns" value="/standard_vtol_0"/>
+    <arg name="command_ns" value="/xtdrone/standard_vtol_0"/>
+    <arg name="mission_node_name" value="zhihang_uav0_mission"/>
+    <arg name="watchdog_node_name" value="zhihang_uav0_safety_watchdog"/>
+    <arg name="probe_node_name" value="zhihang_uav0_interface_probe"/>
+  </include>
+
+  <include file="$(find zhihang_single_uav)/launch/uav_shadow_instance.launch">
+    <arg name="config" value="$(arg config)"/>
+    <arg name="run_probe" value="$(arg run_probe)"/>
+    <arg name="uav_id" value="1"/>
+    <arg name="team_ns" value="/team/uav1"/>
+    <arg name="vehicle_ns" value="/standard_vtol_1"/>
+    <arg name="command_ns" value="/xtdrone/standard_vtol_1"/>
+    <arg name="mission_node_name" value="zhihang_uav1_mission"/>
+    <arg name="watchdog_node_name" value="zhihang_uav1_safety_watchdog"/>
+    <arg name="probe_node_name" value="zhihang_uav1_interface_probe"/>
+  </include>
+
+  <include file="$(find zhihang_single_uav)/launch/uav_shadow_instance.launch">
+    <arg name="config" value="$(arg config)"/>
+    <arg name="run_probe" value="$(arg run_probe)"/>
+    <arg name="uav_id" value="2"/>
+    <arg name="team_ns" value="/team/uav2"/>
+    <arg name="vehicle_ns" value="/standard_vtol_2"/>
+    <arg name="command_ns" value="/xtdrone/standard_vtol_2"/>
+    <arg name="mission_node_name" value="zhihang_uav2_mission"/>
+    <arg name="watchdog_node_name" value="zhihang_uav2_safety_watchdog"/>
+    <arg name="probe_node_name" value="zhihang_uav2_interface_probe"/>
+  </include>
+</launch>

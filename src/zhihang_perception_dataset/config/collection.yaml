@@ -1,0 +1,46 @@
+authorization: GENERATE_DATASET_ONLY
+output_root: /home/exusiai/Desktop/zhihang_team_ws/output/datasets/zhihang_v1
+controlled_target_count: 9600
+flight_target_count: 2400
+jpeg_quality: 85
+minimum_free_gib: 5.0
+seed: 20260713
+camera:
+  width: 1280
+  height: 720
+  fx: 369.502083
+  fy: 369.502083
+  cx: 640.0
+  cy: 360.0
+  near: 0.1
+  link_name: team_capture_camera::link
+sampling:
+  height_min: 8.0
+  height_max: 30.0
+  attitude_jitter_deg: 12.0
+  # Three 30 Hz camera periods: enough for a post-move render while halving
+  # collection time versus the conservative smoke-test value.
+  settle_sec: 0.10
+  target_fraction: 0.75
+  distractor_fraction: 0.125
+  occlusion_fraction: 0.25
+# The collector accepts only these team-owned profiles.  The specialized
+# profiles keep target distance close enough to produce useful image sizes;
+# they are development data, not competition-world edits.
+flight_clone_profiles:
+  all:
+    prius_hybrid: [10.0, 4.0]
+    car_lexus: [19.0, 8.0]
+    car_opel: [20.0, 11.0]
+    person_white: [27.0, 11.0]
+    prius_hybrid_camo: [31.0, 10.0]
+    fire_truck: [30.0, 0.0]
+    suv_camo: [30.0, -10.0]
+    person_red: [20.0, -11.0]
+  suv_near:
+    suv_camo: [23.0, 0.0]
+  person_red_near:
+    person_red: [22.0, 2.0]
+  suv_red_near:
+    suv_camo: [24.0, -4.0]
+    person_red: [24.0, 4.0]
