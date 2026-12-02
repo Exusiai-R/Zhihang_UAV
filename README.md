@@ -1,30 +1,15 @@
-# Zhihang UAV — Multi-UAV Perception and Mission Coordination
+# Zhihang UAV
 
-A ROS Noetic project for three simulated VTOL aircraft performing coverage search,
-visual target localization, cross-UAV fusion, and autonomous return and landing.
-It combines a Python mission stack with PX4/MAVROS, Gazebo/XTDrone, and an
-eight-class ONNX detector served by a remote GPU.
+Zhihang UAV is a ROS Noetic workspace for three simulated VTOL aircraft. It runs
+coverage search, visual target localization, fusion across aircraft, and return
+and landing through PX4/MAVROS and Gazebo/XTDrone. An eight-class ONNX detector
+runs on a remote GPU.
 
-The repository includes application code, deployment scripts, model weights,
-and evidence from one recorded simulation campaign. Start with the
-[results and limitations](#recorded-results-and-limitations) or the
+The repository contains the Python mission stack, data collection and annotation
+tools, detector training support, deployment scripts, model weights, and one
+recorded simulation campaign. See the
+[results and limitations](#recorded-results-and-limitations) and
 [Chinese final report](reports/最终成果报告.md).
-
-## Project scope and personal contribution
-
-Ran Zhang's work in this project covers:
-
-- Integrating the three-UAV ROS/PX4/MAVROS/Gazebo workflow for search, perception,
-  target fusion, and mission recovery.
-- Collecting and annotating simulation images, training an eight-class detector,
-  and deploying asynchronous remote CUDA inference through ONNX Runtime.
-- Aligning image detections with vehicle poses, implementing geometric target
-  localization and Kalman-filter-based tracking, and evaluating recorded runs.
-
-PX4, MAVROS, Gazebo, XTDrone, and the detector framework are upstream components.
-The project-specific work is the perception, coordination, fusion, integration,
-and evaluation built around them. This repository documents the simulation
-system; the results below do not establish physical-flight performance.
 
 ## System overview
 
@@ -45,47 +30,18 @@ flowchart TD
 | Mission execution | Coverage routes, staged fleet dispatch, mission health checks, return and landing |
 | Perception | Three latest-frame queues, remote GPU inference, model identity checks and stale-result rejection |
 | Localization | Camera intrinsics/extrinsics, interpolated vehicle poses, ray intersection with a horizontal plane |
-| Fusion | Class-aware static association and confirmation; constant-velocity dynamic tracking |
+| Fusion | Class-aware static association and confirmation; constant-velocity Kalman tracking |
 | Evaluation | Separate recorded target-truth data, offline matching, synchronization audits and run manifests |
 
 The [formal launcher](scripts/start_team_competition.sh) supports remote CUDA,
-local CUDA, and local CPU backends. The recorded campaign used **Windows remote
-CUDA**. Local CUDA availability is checked explicitly before dispatch.
+local CUDA, and local CPU backends. The recorded run used Windows remote CUDA.
+The launcher checks local CUDA availability before dispatch.
 
-## Recorded results and limitations
+## Requirements
 
-These figures describe **one simulation run**, `20260815T120025Z`, using the
-epoch-60 ONNX model and a Windows RTX 5070 Ti inference host. The run manifest
-records source commit `7010fa6c6e76218d9e2a38683c02187592a66bde`; these are
-historical results, not a fresh test of the current branch.
-
-| Measurement | Recorded result |
-| --- | --- |
-| Static targets confirmed | 6 of 6 |
-| Static localization error | Median **2.77 m**; P90 **6.86 m** |
-| Static duplicates / incorrect merges | 0 / 0 |
-| Red-person track | 15 associated samples; 0 ID switches and 0 fragments |
-| Image/pose synchronization validity | 99.95%; pose-gap P95 36.31 ms |
-| Per-UAV terminal summaries | All three report `COMPLETE`, landed and disarmed |
-
-Sources: [offline metrics](evidence/离线核验/report.json),
-[flight summaries](evidence/飞行摘要/), [run manifest](evidence/run_manifest.json),
-and [final report](reports/最终成果报告.md).
-
-**Overall acceptance did not pass:** the campaign runner hit its disk-reserve
-limit, and offline acceptance failed because a reliable SUV trajectory was missing.
-The flight summaries and both verdicts remain available in the evidence.
-
-The historical maps retain an unreliable SUV line from weak-candidate completion;
-the current formal launcher disables that fallback. Localization assumes a
-horizontal ground plane. Repeated-trial statistics, terrain generalization, and
-physical-flight validation remain outside the evidence reported here.
-
-## Environment and dependencies
-
-The documented simulation environment is **Ubuntu 20.04 + ROS Noetic**, with the
-competition-provided PX4/XTDrone/Gazebo world and MAVROS interfaces. Install that
-environment separately; this repository is a separate catkin workspace.
+The simulation requires Ubuntu 20.04, ROS Noetic, and the competition-provided
+PX4/XTDrone/Gazebo world with its MAVROS interfaces. Install the simulator
+separately and build this repository as its own catkin workspace.
 
 - Build tooling: `catkin_tools` and dependencies declared in each `package.xml`.
 - ROS runtime: Python 3.8 with access to `rospy`, `cv_bridge`, NumPy and OpenCV.
@@ -93,13 +49,13 @@ environment separately; this repository is a separate catkin workspace.
   [collector/runtime lock file](src/zhihang_perception_dataset/requirements-collector.lock).
 - Remote inference host: Windows, Python 3.11, an NVIDIA CUDA-capable GPU, and the
   [pinned server dependencies](upper_host_cuda/requirements-windows-cuda.txt).
-- A full recorded run needs substantial free disk space; the usage guide asks
-  for at least 12 GB before starting.
+- Reserve at least 12 GB of free disk space before a full recorded run, as
+  specified in the usage guide.
 
-The official simulator assets and raw ROS bags are not included in this checkout.
-The checked-in JSON reports can be inspected without running ROS.
+The checkout excludes the official simulator assets and raw ROS bags. The JSON
+reports can be read without ROS.
 
-## Build and inspect
+## Build
 
 From the repository root, in a clean ROS Noetic shell:
 
@@ -111,17 +67,17 @@ catkin build --no-status --summarize -j2
 source devel/setup.bash
 ```
 
-Use `catkin build` consistently in this workspace. After starting the official
-simulation and communication/pose bridges, the observer-only entry point is:
+Use `catkin build` throughout this workspace. Once the official simulation and
+communication/pose bridges are running, start the observers with:
 
 ```bash
 roslaunch zhihang_single_uav three_uav_shadow.launch
 ```
 
-It publishes status and shadow setpoints. The separate formal launcher below
-starts the full mission and dispatches the simulated aircraft.
+The observers publish status and shadow setpoints. The formal launcher starts
+the full mission and dispatches the simulated aircraft.
 
-## Run the documented remote-GPU configuration
+## Run with remote GPU inference
 
 1. On the Windows GPU host, open PowerShell in `upper_host_cuda/`:
 
@@ -133,8 +89,8 @@ starts the full mission and dispatches the simulated aircraft.
    The server uses `model/yolo26s_realview_v2_epoch60.onnx` and TCP port 8765.
    See the [server guide](upper_host_cuda/README.md) for its health endpoint.
 
-2. On Ubuntu, make the model available at the location required by the formal
-   launcher. The tracked copy currently lives under `upper_host_cuda/model/`:
+2. On Ubuntu, copy the model from `upper_host_cuda/model/` to the directory
+   expected by the formal launcher:
 
    ```bash
    MODEL_DIR="train_result/8.11/zhihang_model8_v2_realview_train_result_20260811/models"
@@ -145,11 +101,11 @@ starts the full mission and dispatches the simulated aircraft.
 
    Expected SHA256:
    `d17a08d93d28d7f988d4f548f2a65ea3ec8ec3013013361132a771577d435fc9`.
-   The launcher enforces this identity before dispatch.
+   The launcher checks the model hash before dispatch.
 
-3. Prepare a ROS-compatible Python environment using the lock file above.
-   Pass its interpreter explicitly with `--python`; the original deployment
-   used `~/zhihang_envs/dataset_py38/bin/python3`.
+3. Prepare a ROS-compatible Python environment using the lock file above and
+   pass its interpreter with `--python`. The recorded deployment used
+   `~/zhihang_envs/dataset_py38/bin/python3`.
 
 4. From the built workspace, start the official simulator and scoring recorder,
    then the team stack. Replace `WINDOWS_HOST` with the inference host address:
@@ -163,36 +119,65 @@ starts the full mission and dispatches the simulated aircraft.
      --python "$HOME/zhihang_envs/dataset_py38/bin/python3"
    ```
 
-   The deployment script uses `~/PX4_Firmware` and `~/XTDrone` by default
-   (`PX4_ROOT` and `XTDRONE_ROOT` override them). It restarts existing simulation
-   processes. Use a dedicated simulation session and archive an existing
-   `score1.bag` before a new run.
+   The deployment script defaults to `~/PX4_Firmware` and `~/XTDrone`; set
+   `PX4_ROOT` and `XTDRONE_ROOT` to use other locations. It restarts existing
+   simulation processes, so use a dedicated session and archive any existing
+   `score1.bag` before starting.
 
-The formal launcher checks simulation prerequisites, the active scoring recorder,
-model identity, and fleet readiness before starting the mission. Keep development
-truth-sampling processes closed for this mode. After all aircraft are landed and
-disarmed, `bash deploy/deploy_zhihang.sh stop` closes the simulation and recorder.
+The launcher checks the simulator, scoring recorder, model identity, and fleet
+readiness before dispatch. Development truth-sampling processes must be stopped
+in this mode. Once all aircraft have landed and disarmed,
+`bash deploy/deploy_zhihang.sh stop` closes the simulation and recorder.
 
-For the complete procedure, see [正式启动流程](deploy/正式启动流程.md) and
-[软件使用说明](reports/04_软件使用说明.md). The
-[local CUDA guide](docs/LOCAL_CUDA_DEPLOYMENT.md) describes the alternative backend;
-its environment compatibility must be checked separately.
+See [正式启动流程](deploy/正式启动流程.md) and
+[软件使用说明](reports/04_软件使用说明.md) for the full procedure. The
+[local CUDA guide](docs/LOCAL_CUDA_DEPLOYMENT.md) covers the local backend, which
+requires a separate environment compatibility check.
 
-## Tests and evidence
+## Tests
 
-The packages include algorithm tests, ROS integration tests, and fault-injection
-tools. For example, in the built ROS workspace:
+The packages contain algorithm and ROS integration tests, with fault-injection
+tools under the tools directory. To test fusion in a built ROS workspace:
 
 ```bash
 catkin test zhihang_target_fusion --no-status
 catkin_test_results build/zhihang_target_fusion
 ```
 
-The [offline evaluator](tools/offline_eval/README.md) accepts closed team/truth
-bags and their run manifest. Raw bags must be supplied separately to recompute
-the reported metrics.
+The [offline evaluator](tools/offline_eval/README.md) takes closed team/truth
+bags and their run manifest. Supply the raw bags separately to recompute the
+recorded metrics.
 
-## Repository guide
+## Recorded results and limitations
+
+Run `20260815T120025Z` used the epoch-60 ONNX model on a Windows RTX 5070 Ti
+inference host. Its recorded source commit is
+`7010fa6c6e76218d9e2a38683c02187592a66bde`. The results below come from this
+single run and apply to that revision.
+
+| Measurement | Recorded result |
+| --- | --- |
+| Static targets confirmed | 6 of 6 |
+| Static localization error | Median 2.77 m; P90 6.86 m |
+| Static duplicates / incorrect merges | 0 / 0 |
+| Red-person track | 15 associated samples; 0 ID switches and 0 fragments |
+| Image/pose synchronization validity | 99.95%; pose-gap P95 36.31 ms |
+| Per-UAV terminal summaries | All three report `COMPLETE`, landed and disarmed |
+
+Sources: [offline metrics](evidence/离线核验/report.json),
+[flight summaries](evidence/飞行摘要/), [run manifest](evidence/run_manifest.json),
+and [final report](reports/最终成果报告.md).
+
+Overall acceptance failed. The campaign runner hit its disk-reserve limit, and
+offline evaluation failed because it found no reliable SUV trajectory. The
+flight summaries and both verdicts are retained with the run evidence.
+
+The maps include an unreliable SUV line produced by weak-candidate completion.
+The current formal launcher disables that fallback. Localization assumes a
+horizontal ground plane. No repeated-trial statistics, terrain-generalization
+tests, or physical-flight results are included.
+
+## Repository layout
 
 | Path | Contents |
 | --- | --- |
@@ -203,17 +188,18 @@ the reported metrics.
 | [evidence/](evidence/) | Run manifests, logs, per-UAV summaries and offline metrics |
 | [reports/](reports/) | Chinese design, test, usage and final reports; situation maps |
 
-Earlier implementation documents remain available:
+Development documents:
 [training workplan](docs/UPPER_HOST_TRAINING_WORKPLAN.md),
 [development plan](docs/LOWER_HOST_NEXT_DEVELOPMENT_PLAN.md), and
 [implementation status](docs/LOWER_HOST_IMPLEMENTATION_STATUS.md).
-Some package READMEs describe earlier development stages; use the formal launcher
-and recorded report above for the documented campaign configuration.
+Some package READMEs describe older development stages. The formal launcher and
+final report specify the recorded campaign configuration.
 
-## Attribution and licensing
+## Dependencies and license
 
-This project depends on ROS Noetic, PX4, MAVROS, Gazebo/XTDrone, Ultralytics,
+Upstream dependencies include ROS Noetic, PX4, MAVROS, Gazebo/XTDrone, Ultralytics,
 ONNX Runtime, NumPy and OpenCV. Their authors retain the rights to their work.
-The project package manifests currently declare `Proprietary`; this repository
-does not grant a separate open-source license for the team code or model.
+The package manifests declare `Proprietary`. This repository grants no separate
+open-source license for the team code or model.
+
 
