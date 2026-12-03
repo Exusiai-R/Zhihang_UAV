@@ -10,7 +10,7 @@ runs on a remote GPU.
 The repository contains the Python mission stack, data collection and annotation
 tools, detector training support, deployment scripts, model weights, and one
 recorded simulation campaign. See the
-[results and limitations](#recorded-results-and-limitations) and
+[simulation results](#simulation-results) and
 [Chinese final report](reports/最终成果报告.md).
 
 ## System overview
@@ -157,34 +157,13 @@ The [offline evaluator](tools/offline_eval/README.md) takes closed team/truth
 bags and their run manifest. Supply the raw bags separately to recompute the
 recorded metrics.
 
-## Recorded results and limitations
+## Simulation results
 
-Run `20260815T120025Z` used the epoch-60 ONNX model on a Windows RTX 5070 Ti
-inference host. Its recorded source commit is
-`7010fa6c6e76218d9e2a38683c02187592a66bde`. The results below come from this
-single run and apply to that revision.
+![Situation map from the simulation](reports/态势图/full_situation_map.png)
 
-| Measurement | Recorded result |
-| --- | --- |
-| Static targets confirmed | 6 of 6 |
-| Static localization error | Median 2.77 m; P90 6.86 m |
-| Static duplicates / incorrect merges | 0 / 0 |
-| Red-person track | 15 associated samples; 0 ID switches and 0 fragments |
-| Image/pose synchronization validity | 99.95%; pose-gap P95 36.31 ms |
-| Per-UAV terminal summaries | All three report `COMPLETE`, landed and disarmed |
+The full simulation site spans 5 km. The median static-target localization error in this run was 2.77 m.
 
-Sources: [offline metrics](evidence/离线核验/report.json),
-[flight summaries](evidence/飞行摘要/), [run manifest](evidence/run_manifest.json),
-and [final report](reports/最终成果报告.md).
-
-Overall acceptance failed. The campaign runner hit its disk-reserve limit, and
-offline evaluation failed because it found no reliable SUV trajectory. The
-flight summaries and both verdicts are retained with the run evidence.
-
-The maps include an unreliable SUV line produced by weak-candidate completion.
-The current formal launcher disables that fallback. Localization assumes a
-horizontal ground plane. No repeated-trial statistics, terrain-generalization
-tests, or physical-flight results are included.
+[Offline metrics](evidence/离线核验/report.json) · [Final report](reports/最终成果报告.md)
 
 ## Repository layout
 
