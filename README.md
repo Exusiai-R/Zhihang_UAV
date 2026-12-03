@@ -13,7 +13,12 @@ recorded simulation campaign. See the
 
 ## System overview
 
-```mermaid
+![System architecture](docs/architecture.svg)
+
+<details>
+<summary>Mermaid source</summary>
+
+```text
 flowchart TD
     A["Three camera streams"] --> B["Latest-frame queues and ONNX inference"]
     P["MAVROS vehicle poses"] --> C["Timestamp alignment and geometric localization"]
@@ -24,6 +29,8 @@ flowchart TD
     G --> H["PX4 via MAVROS and XTDrone"]
     H --> P
 ```
+
+</details>
 
 | Component | Implementation |
 | --- | --- |
